@@ -1,0 +1,174 @@
+---
+title: "Taller CIP Mini-Me"
+subtitle: "IA aplicada a la ciencia de datos"
+tipo: "Reporte de evento"
+author:
+  - name: "Equipo {{< var cip.unidad >}}"
+    affiliations: "{{< var cip.sigla >}}"
+date: 2026-11-30
+date-format: "D [de] MMMM [de] YYYY"
+lang: es
+
+# Cifras del Mentimeter (informe de Luciano Aguirre). Se escriben una sola vez aquí y el
+# texto las lee con {{< meta datos.clave >}}: así el resumen, las tarjetas y el gráfico
+# no se contradicen.
+datos:
+  respuestas-pre: 21
+  respuestas-post: 26
+  gusto: "26 de 26"
+  uso: "91 %"
+  uso-detalle: "21 de 23"
+  ia-diaria: "79 %"
+  ia-diaria-detalle: "15 de 19"
+  confianza-pre: { si: 14, tal-vez: 57, "no": 29 }
+  confianza-post: { si: 23, tal-vez: 65, "no": 12 }
+
+ficha:
+  - etiqueta: Fecha
+    valor: "Martes 24 de noviembre de 2026, de 8:10 a 13:00"
+  - etiqueta: Lugar
+    valor: "Auditorio del {{< var cip.sigla >}}, {{< var cip.sede >}}"
+  - etiqueta: Organiza
+    valor: "Unidad {{< var cip.unidad >}} del {{< var cip.sigla >}}"
+  - etiqueta: Participantes
+    valor: "Investigadores del {{< var cip.sigla >}}; {{< meta datos.respuestas-post >}} respondieron la encuesta final"
+  - etiqueta: Aliado
+    valor: "Allen Institute for AI (Ai2): Asta, Theorizer y AutoDiscovery"
+  - etiqueta: Herramienta
+    valor: "{{< var enlaces.mini-me >}}, de acceso abierto"
+
+abstract: |
+  El 24 de noviembre de 2026, {{< var cip.unidad >}} capacitó a investigadores del CIP en
+  Mini-Me, su asistente de IA para preparar, analizar y contextualizar datos. En una mañana, los
+  participantes limpiaron y analizaron un ensayo real de papa, buscaron literatura y generaron
+  hipótesis con herramientas de Ai2, y lo aplicaron en un reto por equipos. Las
+  {{< meta datos.respuestas-post >}} personas que respondieron la encuesta final dijeron que les
+  gustó el taller, y {{< meta datos.uso-detalle >}} ({{< meta datos.uso >}}) usarían Mini-Me en su
+  trabajo. Lo pendiente es la confianza en sus resultados y la velocidad de la herramienta.
+
+ia-declaracion: "{{< var ia.base >}} Se redactó con Claude (Anthropic) a partir de la agenda y las presentaciones del taller, la nota del CIP sobre el evento y el informe de resultados del Mentimeter. Lo revisó «nombre»."
+
+pie: "{{< var cip.unidad >}} · {{< var cip.nombre >}}"
+borrador: true
+format: cip-reporte-typst
+---
+
+# Contexto y objetivo
+
+Limpiar datos es una tarea larga que se repite en casi todos los programas del CIP: nombres
+inconsistentes, duplicados, unidades mezcladas y revisión bibliográfica. {{< var cip.unidad >}}
+desarrolló Mini-Me para que los investigadores dediquen menos tiempo a preparar datos y más a
+generar conocimiento ([nota del CIP](https://cipotato.org/es/resumen-eventos/cip-mini-me-una-nueva-herramienta-para-el-analisis-de-datos/)).
+
+El objetivo del taller fue que cada participante pasara, en un día, de un archivo crudo a un
+documento con una pregunta, datos, una visualización, respaldo bibliográfico y una conclusión
+verificada. El mensaje que guió cada bloque fue que **la IA acelera las tareas, pero el criterio
+científico sigue en manos del investigador**.
+
+# Qué se hizo
+
+El taller alternó presentaciones cortas con práctica en Mini-Me y cerró con un reto por equipos.
+
+| Hora | Bloque | Qué se hizo |
+|----|-----------|----------------------------|
+| 8:10 | Apertura | Bienvenida y Mentimeter pre-taller |
+| 8:20 | El viaje de los datos | Presentación: por qué los datos se rompen en el camino y cómo ayuda la IA en cada etapa |
+| 8:55 | Manos a la obra | Limpieza, diagnóstico y ANOVA de un ensayo de rendimiento: 30 genotipos en 3 localidades |
+| 10:05 | De la pregunta al conocimiento | Presentación de Asta, Theorizer y AutoDiscovery, de Ai2 |
+| 10:25 | Mini-Me con Ai2 | Demostración y práctica: búsqueda bibliográfica y generación de teorías |
+| 11:20 | Reto Mini-Me | Equipos de 2 o 3 respondieron una pregunta con datos, literatura y teorías |
+| 12:30 | Pitches y cierre | Pitches de 5 minutos, Mentimeter post-taller y voto del público |
+
+Los equipos del reto eligieron una de cuatro temáticas, todas con datos reales y públicos del CIP.
+Los archivos se ensuciaron de forma controlada, para que la limpieza tuviera una respuesta conocida.
+
+| Temática | Datos |
+|------|------------------------|
+| Morfología | Banco de germoplasma, 2014: 70 variedades de 22 países |
+| Mejoramiento | Ensayo de estabilidad PTYL200911: 30 genotipos en Ccasapata, Ccollpaccasa y La Victoria |
+| Tizón tardío | Ensayo de fungicidas en 3 localidades de Kenia |
+| Consumidores | Encuesta de 2015 a 114 personas en Lima sobre papas nativas de color |
+
+```{=typst}
+#v(4pt)
+#grid(
+  columns: 2,
+  column-gutter: 8pt,
+  marcador-foto(alto: 4.5cm)[Participantes trabajando con Mini-Me],
+  marcador-foto(alto: 4.5cm)[Pitches del Reto Mini-Me],
+)
+```
+
+`#pendiente[cuántos equipos presentaron y cuál ganó el voto del público]`{=typst}
+
+# Resultados
+
+El taller gustó y generó intención de uso. La confianza en las conclusiones de la herramienta, en
+cambio, quedó condicionada. Las cifras vienen del Mentimeter pre-taller (19 a 21 respuestas por
+pregunta) y post-taller (23 a {{< meta datos.respuestas-post >}}).
+
+```{=typst}
+#cifras(
+  ("{{< meta datos.gusto >}}", "dijeron que les gustó el taller"),
+  ("{{< meta datos.uso >}}", "usaría Mini-Me en su trabajo ({{< meta datos.uso-detalle >}})"),
+  ("{{< meta datos.ia-diaria >}}", "ya usaba IA a diario antes del taller ({{< meta datos.ia-diaria-detalle >}})"),
+)
+```
+
+## Mini-Me responde a la necesidad declarada
+
+Antes del taller, analizar, encontrar y limpiar datos fueron las etapas que más tiempo consumían, y
+limpieza de datos fue el tema con menor conocimiento declarado (2,9 de 5). Después, limpieza y
+análisis de datos encabezaron el ranking de funcionalidades favoritas. El análisis de datos fue el
+uso previsto más mencionado (12 de 28 respuestas), seguido de la búsqueda de literatura (9).
+
+## La confianza mejora, pero no se consolida
+
+```{=typst}
+#barras-proporcion(
+  (
+    ("Antes, en la IA · n = {{< meta datos.respuestas-pre >}}",
+      ({{< meta datos.confianza-pre.si >}}, {{< meta datos.confianza-pre.tal-vez >}}, {{< meta datos.confianza-pre.no >}})),
+    ("Después, en Mini-Me · n = {{< meta datos.respuestas-post >}}",
+      ({{< meta datos.confianza-post.si >}}, {{< meta datos.confianza-post.tal-vez >}}, {{< meta datos.confianza-post.no >}})),
+  ),
+  ("Sí confiaría", "Tal vez", "No confiaría"),
+  (cip-verde, cip-azul, cip-tierra),
+  ancho-etiqueta: 4.4cm,
+)
+```
+
+El «No» bajó de {{< meta datos.confianza-pre.no >}} % a {{< meta datos.confianza-post.no >}} %,
+pero «Tal vez» siguió siendo la respuesta mayoritaria. La pregunta previa era sobre la IA en
+general y la posterior sobre Mini-Me, así que esto es una tendencia y no un efecto medido del
+taller. Los participantes ven a Mini-Me como un apoyo, no como fuente de conclusiones finales.
+
+## Evaluación de la herramienta
+
+| Atributo | Promedio (1 a 5) |
+|---|--:|
+| Es fácil de usar | 3,8 |
+| Cumple con mis expectativas | 3,3 |
+| Tiene una interfaz atractiva | 3,1 |
+| Funciona bien | 3,0 |
+
+Ningún atributo llegó a 4. La velocidad fue la mejora más pedida (9 de 14 sugerencias); le siguieron
+el acceso gratuito (2), un checklist de prompts, orientación sobre protocolos de seguridad y más
+colores (1 cada una).
+
+# Próximos pasos
+
+1. **Mejorar el rendimiento.** Es la mejora más pedida y probablemente explica el 3,0 en «Funciona bien».
+2. **Construir confianza con transparencia.** Mostrar los pasos, el código y las fuentes detrás de cada resultado.
+3. **Documentar casos de uso del CIP** en limpieza y análisis de datos, donde el valor fue más claro.
+4. **Publicar guías de uso:** un checklist de prompts y orientación sobre seguridad de datos.
+5. **Comunicar que Mini-Me es gratuito y de acceso abierto**, como lo preguntaron dos personas.
+6. **Repetir la medición** en el próximo taller con la misma pregunta de confianza antes y después.
+7. **Escalar** la herramienta a otros programas y automatizar otros flujos de trabajo.
+
+# Materiales
+
+{{< include /_comun/_materiales-mini-me.qmd >}}
+
+- [Nota del CIP sobre el evento](https://cipotato.org/es/resumen-eventos/cip-mini-me-una-nueva-herramienta-para-el-analisis-de-datos/)
+- [Informe de resultados del Mentimeter](https://claude.ai/artifact/B8t35AigVybBYV7ZKx12H5), de Luciano Aguirre

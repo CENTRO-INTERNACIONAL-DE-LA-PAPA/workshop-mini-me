@@ -1,0 +1,27 @@
+# Valores compartidos por todos los reportes de esta carpeta.
+# Se usan con {{< var clave >}} o {{< var grupo.clave >}} en el front matter, el texto
+# y los bloques ```{=typst}```. Cambiar algo aquí lo cambia en todos los reportes.
+#
+# Ojo: dentro del front matter un {{< var >}} no sirve como URL de un link
+# ([texto]({{< var url >}}) sale roto). Para links en el front matter usa las
+# entradas de `enlaces`, que ya traen el link completo en markdown.
+
+cip:
+  nombre: "Centro Internacional de la Papa"
+  sigla: "CIP"
+  unidad: "Digital & Data"
+  sede: "Lima, Perú"
+
+url:
+  cip: "https://cipotato.org"
+  mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-v2"
+  taller-mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/workshop-mini-me"
+
+enlaces:
+  mini-me: "[Mini-Me](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-v2)"
+  taller-mini-me: "[materiales del taller](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/workshop-mini-me)"
+
+# Primera frase de la declaración de uso de IA que pide la política de CIP.
+# Cada reporte la completa con sus fuentes y con quién lo revisó.
+ia:
+  base: "Partes de este reporte se prepararon con ayuda de IA generativa y fueron revisadas por personas del equipo antes de su difusión."

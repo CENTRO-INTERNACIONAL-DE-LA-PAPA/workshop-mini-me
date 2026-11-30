@@ -1,0 +1,6 @@
+project:
+  type: default
+  output-dir: _output
+  render:
+    - plantilla.qmd
+    - taller-mini-me-2026/reporte_taller_mini_me.qmd

@@ -1,0 +1,8 @@
+/.quarto/
+/_output/
+**/*.typ
+!_extensions/**/*.typ
+**/cip-logo.png
+!_extensions/**/cip-logo.png
+
+**/*.quarto_ipynb
