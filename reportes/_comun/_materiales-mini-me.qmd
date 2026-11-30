@@ -1,2 +1,0 @@
-- [Mini-Me, código abierto]({{< var url.mini-me >}})
-- [Materiales del taller Mini-Me]({{< var url.taller-mini-me >}}): presentaciones, guía paso a paso, agenda, reto y datasets

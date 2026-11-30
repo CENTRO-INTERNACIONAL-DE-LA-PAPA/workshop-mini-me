@@ -1,27 +1,31 @@
-# Valores compartidos por todos los reportes de esta carpeta.
-# Se usan con {{< var clave >}} o {{< var grupo.clave >}} en el front matter, el texto
-# y los bloques ```{=typst}```. Cambiar algo aquí lo cambia en todos los reportes.
+# Values shared by every report in this folder.
+# Use them with {{< var key >}} or {{< var group.key >}} in the front matter, the body
+# and ```{=typst}``` blocks. Changing a value here changes it in every report.
 #
-# Ojo: dentro del front matter un {{< var >}} no sirve como URL de un link
-# ([texto]({{< var url >}}) sale roto). Para links en el front matter usa las
-# entradas de `enlaces`, que ya traen el link completo en markdown.
+# Note: inside the front matter, a {{< var >}} cannot be a link URL
+# ([text]({{< var url.x >}}) comes out broken). For links in the front matter use the
+# `links` entries, which hold the whole markdown link.
 
 cip:
-  nombre: "Centro Internacional de la Papa"
-  sigla: "CIP"
-  unidad: "Digital & Data"
-  sede: "Lima, Perú"
+  name: "International Potato Center"
+  acronym: "CIP"
+  unit: "Digital & Data"
+  location: "Lima, Peru"
 
 url:
   cip: "https://cipotato.org"
   mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-desktop"
-  taller-mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/workshop-mini-me"
+  workshop-mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/workshop-mini-me"
 
-enlaces:
-  mini-me: "[Mini-Me](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-desktop)"
-  taller-mini-me: "[materiales del taller](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/workshop-mini-me)"
+links:
+  mini-me: "[Mini-Me Desktop](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-desktop)"
+  workshop-mini-me: "[workshop materials](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/workshop-mini-me)"
 
-# Primera frase de la declaración de uso de IA que pide la política de CIP.
-# Cada reporte la completa con sus fuentes y con quién lo revisó.
-ia:
-  base: "Partes de este reporte se prepararon con ayuda de IA generativa y fueron revisadas por personas del equipo antes de su difusión."
+# First sentence of the generative-AI disclosure required by CIP policy.
+# Each report completes it with its tools, sources and reviewer.
+ai:
+  base: "Parts of this report were prepared with the help of generative AI and were reviewed by members of the team before release."
+
+# Closing notice, printed at the foot of the last page. Adjust it if the report is an
+# output of a specific CGIAR program or has a different license.
+disclaimer: "This publication has not been independently peer-reviewed. Any opinions expressed here belong to the author(s) and are not necessarily representative of or endorsed by CIP or CGIAR. In line with the principles of the CGIAR Open and FAIR Data Assets Policy, this publication is available under a CC BY 4.0 license. We thank all funders who supported this work through their contributions to the CGIAR Trust Fund."

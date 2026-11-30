@@ -6,8 +6,8 @@ $endif$
 $if(subtitle)$
   subtitle: [$subtitle$],
 $endif$
-$if(tipo)$
-  tipo: [$tipo$],
+$if(report-type)$
+  tipo: [$report-type$],
 $endif$
 $if(by-author)$
   authors: (
@@ -28,23 +28,32 @@ $endif$
 $if(abstract)$
   abstract: [$abstract$],
 $endif$
-$if(abstract-title)$
-  abstract-title: [$abstract-title$],
+$if(summary-title)$
+  abstract-title: [$summary-title$],
 $endif$
-$if(ficha)$
+$if(info)$
   ficha: (
-$for(ficha)$
-    ([$it.etiqueta$], [$it.valor$]),
+$for(info)$
+    ([$it.label$], [$it.value$]),
 $endfor$
   ),
 $endif$
-$if(ia-declaracion)$
-  ia-declaracion: [$ia-declaracion$],
+$if(keywords)$
+  keywords: ($for(keywords)$[$keywords$],$endfor$),
 $endif$
-$if(pie)$
-  pie: [$pie$],
+$if(body-columns)$
+  columnas: $body-columns$,
 $endif$
-$if(borrador)$
+$if(ai-disclosure)$
+  ia-declaracion: [$ai-disclosure$],
+$endif$
+$if(disclaimer)$
+  aviso: [$disclaimer$],
+$endif$
+$if(footer)$
+  pie: [$footer$],
+$endif$
+$if(draft)$
   borrador: true,
 $endif$
 $if(mainfont)$

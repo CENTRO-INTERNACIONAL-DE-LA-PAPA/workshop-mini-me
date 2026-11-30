@@ -1,0 +1,129 @@
+---
+# ---------------------------------------------------------------------------
+# REPORT TEMPLATE · Digital & Data · CIP
+# Copy this file into a new folder inside reportes/ and replace everything in
+# «guillemets». Outside reportes/, also copy the _extensions/ folder next to
+# your .qmd: it holds the cip-reporte-typst format.
+#
+# {{< var key >}}  reads a value shared by every report (_variables.yml).
+# {{< meta key >}} reads a value from this front matter, for example from `data`.
+# ---------------------------------------------------------------------------
+title: "«Report title»"
+subtitle: "«Subtitle: what it was and what for»"
+report-type: "Technical report"     # Technical report · Workshop report · Progress report...
+author:
+  - name: "«First Last»"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "«First Last»"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+date: 2026-01-01
+date-format: "D MMMM YYYY"
+lang: en
+keywords: ["«keyword»", "«keyword»"]
+
+# Numbers that appear more than once (summary, cards, body) are written once here and
+# read with {{< meta data.key >}}, so they never contradict each other.
+data:
+  participants: 30
+  satisfaction: "90%"
+
+# INFO column next to the executive summary. The date and keywords are added on their own.
+info:
+  - label: Venue
+    value: "«venue»"
+  - label: Organized by
+    value: "{{< var cip.unit >}}, {{< var cip.acronym >}}"
+  - label: Participants
+    value: "{{< meta data.participants >}} «profile»"
+  - label: Tool
+    value: "{{< var links.mini-me >}}"   # in the front matter, links come from `links`
+
+# The essentials in one paragraph: what was done, with whom, the main result and what follows.
+abstract: |
+  «Executive summary. The first sentence states the result, not "this document describes…".»
+
+# CIP policy: disclose the use of generative AI. Delete only if none was used.
+ai-disclosure: "{{< var ai.base >}} «Tool and model, from which sources, and who reviewed it.»"
+disclaimer: "{{< var disclaimer >}}"
+footer: "{{< var cip.unit >}} · {{< var cip.name >}}"
+
+body-columns: 2         # 1 or 2 columns for the body
+draft: true             # DRAFT watermark; remove it or set it to false to publish
+format: cip-reporte-typst
+---
+
+<!--
+Rules for a clear report:
+- Each section opens with its conclusion, in one sentence with its number.
+- Short sentences (under 25 words), paragraphs of three sentences at most.
+- A number is shown in one place: in the text, in a table or in a chart.
+  If it also goes in the summary, write it in `data` and read it with the meta shortcode.
+- Anything still to confirm goes in `pendiente[...]`, so it is easy to find before release.
+-->
+
+# Background
+
+«Why the work was done and the problem it addresses.»
+
+# Objectives
+
+«What it set out to achieve.»
+
+# Methodology
+
+«How it was done. Tables for agendas, datasets or tools.»
+
+| Time | Session | What happened |
+|---|---|---|
+| «08:00» | «Opening» | «One line» |
+| «09:00» | «Session 1» | «One line» |
+
+```{=typst}
+#figura-ancha(marcador-foto[«Caption 1»], [«Figure caption.»])
+```
+
+For a real photo: `![«Caption»](img/«photo».jpg){width=100%}`, or across both columns:
+`#figura-ancha(image("img/«photo».jpg", width: 100%), [«Caption.»])` in a Typst block.
+
+# Results
+
+«What came out. Key numbers first.»
+
+```{=typst}
+#cifras(
+  ("{{< meta data.participants >}}", "participants"),
+  ("{{< meta data.satisfaction >}}", "«what number 2 measures»"),
+)
+```
+
+```{=typst}
+#barras-proporcion(
+  (("«Before · n = 00»", (20, 50, 30)), ("«After · n = 00»", (30, 55, 15))),
+  ("«Yes»", "«Maybe»", "«No»"),
+  (cip-verde, cip-azul, cip-tierra),
+)
+```
+
+```{=typst}
+#logro[«Something that worked and is worth repeating.»]
+#alerta[«Something that failed or needs care next time.»]
+#nota[«A note on method or interpretation.» #pendiente[«missing data»]]
+```
+
+# Lessons learned and next steps
+
+1. «Actionable recommendation, with an owner if known.»
+2. «Another one.»
+
+# Conclusion
+
+«Two or three sentences.»
+
+# Resources
+
+<!-- Blocks repeated across reports live in _shared/ and are inserted with include.
+The path starts at / (the reportes/ folder) and the include sits alone between blank lines. -->
+
+{{< include /_shared/_mini-me-resources.qmd >}}
+
+- «[Another resource](https://…)»

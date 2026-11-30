@@ -1,5 +1,8 @@
 // ---------------------------------------------------------------------------
-// Plantilla de reportes de Digital & Data · Centro Internacional de la Papa.
+// Plantilla de reportes de Digital & Data · International Potato Center (CIP).
+// El diseño sigue a los Technical Reports de CGIAR: etiqueta de tipo arriba a la
+// derecha, autores con afiliaciones en superíndice, columna INFO junto al
+// Executive summary, cuerpo a una o dos columnas y aviso legal al final.
 //
 // PALETA PROVISIONAL, la misma de manual/_brand.typ y presentacion/estilo.scss.
 // Cuando Comunicaciones entregue el manual de marca, cambiar los seis colores
@@ -34,9 +37,9 @@
   ],
 )
 
-#let nota(cuerpo) = caja(cip-azul, "nota", cuerpo)
-#let logro(cuerpo) = caja(cip-verde, "lo que funcionó", cuerpo)
-#let alerta(cuerpo) = caja(cip-tierra, "atención", cuerpo)
+#let nota(cuerpo, titulo: "note") = caja(cip-azul, titulo, cuerpo)
+#let logro(cuerpo, titulo: "what worked") = caja(cip-verde, titulo, cuerpo)
+#let alerta(cuerpo, titulo: "watch out") = caja(cip-tierra, titulo, cuerpo)
 
 // Marca visible para lo que falta confirmar en un borrador. Buscar y borrar antes de publicar.
 #let pendiente(cuerpo) = box(
@@ -44,10 +47,10 @@
   inset: (x: 3pt, y: 1pt),
   outset: (y: 2pt),
   radius: 2pt,
-  text(fill: cip-tierra, size: 0.9em, weight: "bold")[por confirmar: #cuerpo],
+  text(fill: cip-tierra, size: 0.9em, weight: "bold")[to be confirmed: #cuerpo],
 )
 
-// Fila de cifras clave. Uso: #cifras(("26", "participantes"), ("91 %", "usaría Mini-Me"))
+// Fila de cifras clave. Uso: #cifras(("26", "participants"), ("91 %", "would use Mini-Me"))
 #let cifras(..items) = {
   let lista = items.pos()
   block(
@@ -57,14 +60,14 @@
     // Las celdas de una fila de grid comparten alto, así que las tarjetas quedan parejas.
     grid(
       columns: (1fr,) * lista.len(),
-      column-gutter: 8pt,
+      column-gutter: 6pt,
       fill: cip-suave,
-      inset: (x: 10pt, y: 9pt),
+      inset: (x: 8pt, y: 8pt),
       ..lista.map(((valor, etiqueta)) => {
         set par(justify: false, leading: 0.5em)
-        text(size: 20pt, weight: "bold", fill: cip-azul, valor)
+        text(size: 17pt, weight: "bold", fill: cip-azul, valor)
         v(-6pt)
-        text(size: 8.5pt, etiqueta)
+        text(size: 8pt, etiqueta)
       }),
     ),
   )
@@ -77,12 +80,24 @@
   fill: cip-suave,
   stroke: (paint: cip-borde, thickness: 1pt, dash: "dashed"),
   radius: 3pt,
-  align(center + horizon, text(size: 9pt, fill: cip-azul)[*Foto pendiente* \ #pie]),
+  align(center + horizon, text(size: 9pt, fill: cip-azul)[*Photo pending* \ #pie]),
+)
+
+// Figura a todo el ancho de la página, aunque el cuerpo vaya a dos columnas.
+// Flota arriba (o abajo) de la página donde se llama.
+//   #figura-ancha(image("img/foto.jpg", width: 100%), [Pie de foto.])
+//   #figura-ancha(marcador-foto[Pie], [Pie de foto.], lugar: bottom)
+#let figura-ancha(cuerpo, pie, lugar: top) = place(
+  lugar,
+  float: true,
+  scope: "parent",
+  clearance: 14pt,
+  figure(cuerpo, caption: pie, kind: image),
 )
 
 // Barras al 100 % (encuestas, Likert, Mentimeter). Cada fila suma 100.
-//   filas:      (("Antes · n = 21", (14, 57, 29)), ("Después · n = 26", (23, 65, 12)))
-//   categorias: ("Sí", "Tal vez", "No")
+//   filas:      (("Before · n = 21", (14, 57, 29)), ("After · n = 26", (23, 65, 12)))
+//   categorias: ("Yes", "Maybe", "No")
 //   colores:    (cip-verde, cip-azul, cip-tierra)
 #let barras-proporcion(filas, categorias, colores, ancho-etiqueta: 3.4cm, alto: 18pt) = block(
   width: 100%,
@@ -96,7 +111,10 @@
       align: (right + horizon, left + horizon),
       ..filas
         .map(((etiqueta, valores)) => (
-          text(size: 9pt, weight: "bold", etiqueta),
+          {
+            set par(justify: false, leading: 0.45em)
+            text(size: 8.5pt, weight: "bold", etiqueta)
+          },
           stack(
             dir: ltr,
             ..valores
@@ -105,8 +123,8 @@
                 width: v * 1%,
                 height: alto,
                 fill: c,
-                align(center + horizon, if v >= 8 {
-                  text(size: 8.5pt, fill: white, weight: "bold")[#v %]
+                align(center + horizon, if v >= 9 {
+                  text(size: 8pt, fill: white, weight: "bold")[#v%]
                 }),
               )),
           ),
@@ -115,14 +133,33 @@
     )
     v(2pt)
     pad(left: ancho-etiqueta + 8pt, {
-      set text(size: 8.5pt)
+      set text(size: 8pt)
+      set par(justify: false)
       categorias
         .zip(colores)
         .map(((cat, c)) => box[#box(width: 8pt, height: 8pt, fill: c, baseline: 1pt) #cat])
-        .join(h(12pt))
+        .join(h(10pt))
     })
   },
 )
+
+// Cierre (declaración de IA y aviso legal). La plantilla lo pone al pie de la última
+// página. Un reporte con anexos a una columna lo pone antes, al final del cuerpo:
+//   ```{=typst}
+//   #cierre-aqui()
+//   #set page(columns: 1)
+//   ```
+// Hace falta porque un `#set page` del cuerpo no alcanza al cierre de la plantilla, que
+// entonces abriría una página nueva solo para él.
+#let cip-cierre = state("cip-cierre", none)
+#let cip-cierre-colocado = state("cip-cierre-colocado", false)
+#let cierre-aqui(scope: "parent") = context {
+  let bloque = cip-cierre.get()
+  if bloque != none {
+    place(bottom, float: true, scope: scope, clearance: 12pt, bloque)
+    cip-cierre-colocado.update(true)
+  }
+}
 
 // --- La plantilla ------------------------------------------------------------
 
@@ -132,15 +169,18 @@
   tipo: none,
   authors: none,
   date: none,
-  lang: "es",
+  lang: "en",
   abstract: none,
-  abstract-title: [En breve],
+  abstract-title: [Executive summary],
   ficha: none,
+  keywords: none,
+  columnas: 1,
   ia-declaracion: none,
-  pie: [Digital & Data · Centro Internacional de la Papa],
+  aviso: none,
+  pie: [Digital & Data · International Potato Center],
   borrador: false,
   font: none,
-  fontsize: 10.5pt,
+  fontsize: 10pt,
   sectionnumbering: none,
   toc: false,
   doc,
@@ -149,33 +189,38 @@
 
   set document(title: title) if title != none
   set text(lang: lang, font: fuentes, size: fontsize, fill: cip-gris)
-  set par(justify: true, leading: 0.68em, spacing: 1.05em)
+  set par(justify: true, leading: 0.62em, spacing: 0.95em)
 
   set page(
+    columns: columnas,
     header: context {
       if counter(page).get().first() > 1 {
-        set text(size: 8pt, fill: cip-gris)
+        set text(size: 7.5pt, fill: cip-gris)
         grid(
           columns: (1fr, auto),
           align: (left + horizon, right + horizon),
-          title, image("cip-logo.png", height: 0.55cm),
+          title,
+          if tipo != none { text(weight: "bold", fill: cip-azul, upper(tipo)) },
         )
-        v(-4pt)
+        v(-5pt)
         line(length: 100%, stroke: 0.5pt + cip-borde)
       }
     },
     footer: context {
-      set text(size: 8pt, fill: cip-gris)
+      set text(size: 7.5pt, fill: cip-gris)
+      line(length: 100%, stroke: 0.5pt + cip-borde)
+      v(-5pt)
       grid(
         columns: (1fr, auto),
         pie,
-        counter(page).display("1 / 1", both: true),
+        counter(page).display("1"),
       )
     },
     background: if borrador {
-      rotate(-35deg, text(size: 90pt, weight: "bold", fill: cip-borde.transparentize(45%))[BORRADOR])
+      rotate(-35deg, text(size: 110pt, weight: "bold", fill: cip-borde.transparentize(50%))[DRAFT])
     },
   )
+  set columns(gutter: 16pt)
 
   // Títulos: el nivel 1 abre bloque con un filete de color, igual que el manual.
   set heading(numbering: sectionnumbering)
@@ -185,124 +230,161 @@
   }
   show heading.where(level: 1): it => block(
     width: 100%,
-    above: 1.5em,
-    below: 0.9em,
-    inset: (bottom: 5pt),
-    stroke: (bottom: 1.2pt + cip-azul),
-    text(fill: cip-azul, weight: "bold", size: 14pt, { numero(it); it.body }),
+    above: 1.4em,
+    below: 0.8em,
+    inset: (bottom: 4pt),
+    stroke: (bottom: 1pt + cip-azul),
+    sticky: true,
+    {
+      set par(justify: false)
+      text(fill: cip-azul, weight: "bold", size: 12.5pt, { numero(it); it.body })
+    },
   )
   show heading.where(level: 2): it => block(
-    above: 1.3em,
-    below: 0.7em,
-    text(fill: cip-azul, weight: "bold", size: 11.5pt, { numero(it); it.body }),
+    above: 1.2em,
+    below: 0.65em,
+    sticky: true,
+    {
+      set par(justify: false)
+      text(fill: cip-azul, weight: "bold", size: 10.5pt, { numero(it); it.body })
+    },
   )
   show heading.where(level: 3): it => block(
-    above: 1.1em,
-    below: 0.6em,
+    above: 1em,
+    below: 0.55em,
+    sticky: true,
     text(fill: cip-gris, weight: "bold", size: fontsize, it.body),
   )
 
   show link: it => text(fill: cip-azul, it)
 
   set table(
-    inset: (x: 6pt, y: 5pt),
+    inset: (x: 5pt, y: 4pt),
     stroke: (x, y) => (
       top: if y <= 1 { 0.6pt + cip-borde } else { 0pt },
       bottom: 0.6pt + cip-borde,
     ),
   )
   show table.cell.where(y: 0): set text(weight: "bold", fill: cip-azul)
-  show table: set text(size: 0.92em)
+  show table: set text(size: 0.88em)
   show table: set par(justify: false)
+  // Quarto mete las tablas con leyenda en una figura, que centra el contenido de las celdas.
+  show figure.where(kind: "quarto-float-tbl"): set align(left)
 
-  show figure.caption: set text(size: 8.5pt)
-  show figure: set block(spacing: 1.4em)
+  show figure.caption: set text(size: 8pt)
+  show figure: set block(spacing: 1.3em)
+  set list(indent: 0.4em)
+  set enum(indent: 0.4em)
 
-  // --- Primera página ---
-  grid(
-    columns: (1fr, auto),
-    align: (left + horizon, right + horizon),
-    image("cip-logo.png", height: 1.1cm),
-    if tipo != none {
-      box(
-        fill: cip-azul,
-        inset: (x: 8pt, y: 4pt),
-        radius: 2pt,
-        text(fill: white, size: 8pt, weight: "bold", upper(tipo)),
-      )
-    },
-  )
-  v(1cm)
-  {
-    set par(justify: false, leading: 0.5em)
-    if title != none { text(size: 22pt, weight: "bold", fill: cip-azul, title) }
-    if subtitle != none {
-      v(0.15em)
-      text(size: 13pt, subtitle)
+  // --- Primera página: flota sobre las columnas del cuerpo ---
+  let afiliaciones = ()
+  if authors != none {
+    for a in authors {
+      if a.affiliation != [] and a.affiliation not in afiliaciones { afiliaciones.push(a.affiliation) }
     }
   }
-  v(0.5em)
-  {
-    set text(size: 9.5pt)
-    let partes = ()
+  let letra(af) = "abcdefghij".at(afiliaciones.position(x => x == af))
+
+  let portada = {
+    grid(
+      columns: (1fr, auto),
+      align: (left + horizon, right + horizon),
+      image("cip-logo.png", height: 1.05cm),
+      if tipo != none { text(fill: cip-azul, size: 9pt, weight: "bold", tracking: 0.6pt, upper(tipo)) },
+    )
+    v(0.7cm)
+    {
+      set par(justify: false, leading: 0.45em)
+      if title != none { text(size: 21pt, weight: "bold", fill: cip-azul, title) }
+      if subtitle != none {
+        v(0.1em)
+        text(size: 12.5pt, subtitle)
+      }
+    }
     if authors != none and authors != () {
-      partes.push(authors.map(a => if a.affiliation != [] { [#a.name (#a.affiliation)] } else { a.name }).join(", "))
+      v(0.35em)
+      text(size: 10pt, authors
+        .map(a => if a.affiliation != [] { [#a.name#super(letra(a.affiliation))] } else { a.name })
+        .join(", ", last: ", and "))
+      if afiliaciones.len() > 0 {
+        linebreak()
+        text(size: 8pt, afiliaciones.enumerate().map(((i, af)) => [#super("abcdefghij".at(i)) #af]).join(h(1em)))
+      }
     }
-    if date != none { partes.push(date) }
-    partes.join([ #h(0.3em)·#h(0.3em) ])
-  }
-  v(0.2em)
-  line(length: 100%, stroke: 0.6pt + cip-borde)
+    v(0.4em)
 
-  if ficha != none {
-    block(
-      width: 100%,
-      fill: cip-suave,
-      inset: 10pt,
-      radius: 3pt,
-      spacing: 12pt,
-      grid(
-        columns: (1fr,) * calc.min(ficha.len(), 3),
-        column-gutter: 12pt,
-        row-gutter: 10pt,
-        ..ficha.map(((etiqueta, valor)) => {
-          set par(justify: false, leading: 0.55em)
-          text(size: 7.5pt, weight: "bold", fill: cip-azul, upper(etiqueta))
-          linebreak()
-          text(size: 9pt, valor)
-        }),
-      ),
-    )
+    // Columna INFO (ficha + palabras clave) junto al resumen ejecutivo.
+    let pares = if ficha != none { ficha } else { () }
+    if date != none { pares = (([Date], date),) + pares }
+    if keywords != none and keywords != () { pares.push(([Keywords], keywords.join(", "))) }
+    let info = if pares.len() > 0 {
+      block(width: 100%, fill: cip-suave, inset: 9pt, radius: 3pt, {
+        text(size: 7.5pt, weight: "bold", fill: cip-azul, tracking: 0.5pt)[INFO]
+        v(1pt)
+        set par(justify: false, leading: 0.45em)
+        for (etiqueta, valor) in pares {
+          block(above: 7pt, below: 0pt, {
+            text(size: 7pt, weight: "bold", fill: cip-azul, upper(etiqueta))
+            linebreak()
+            text(size: 8.5pt, valor)
+          })
+        }
+      })
+    }
+    let resumen = if abstract != none {
+      block(width: 100%, {
+        text(size: 7.5pt, weight: "bold", fill: cip-verde, tracking: 0.5pt, upper(abstract-title))
+        v(-3pt)
+        set text(size: 9.5pt)
+        abstract
+      })
+    }
+    line(length: 100%, stroke: 0.6pt + cip-borde)
+    v(2pt)
+    if info != none and resumen != none {
+      grid(columns: (4.6cm, 1fr), column-gutter: 14pt, info, resumen)
+    } else if info != none { info } else if resumen != none { resumen }
+    v(2pt)
+    line(length: 100%, stroke: 0.6pt + cip-borde)
   }
 
-  if abstract != none {
-    block(
-      width: 100%,
-      stroke: (left: 3pt + cip-verde),
-      inset: (left: 10pt, y: 4pt),
-      spacing: 14pt,
-      [
-        #text(fill: cip-verde, weight: "bold", size: 8pt, upper(abstract-title))
-        #v(-4pt)
-        #abstract
-      ],
-    )
+  if columnas > 1 {
+    place(top, float: true, scope: "parent", clearance: 14pt, block(width: 100%, portada))
+  } else {
+    portada
+    v(6pt)
   }
 
   if toc {
-    outline(title: [Contenido], depth: 2, indent: 1.2em)
+    outline(title: [Contents], depth: 2, indent: 1.2em)
   }
 
-  doc
-
-  if ia-declaracion != none {
-    v(1.5em)
-    block(
+  // El cierre se arma antes del cuerpo para que #cierre-aqui() pueda usarlo.
+  let cierre = ()
+  if ia-declaracion != none { cierre.push([*Use of generative AI.* #ia-declaracion]) }
+  if aviso != none { cierre.push(aviso) }
+  if cierre.len() > 0 {
+    cip-cierre.update(block(
       width: 100%,
       breakable: false,
       stroke: (top: 0.6pt + cip-borde),
       inset: (top: 6pt),
-      text(size: 8pt)[*Uso de inteligencia artificial.* #ia-declaracion],
-    )
+      {
+        set text(size: 7pt)
+        set par(leading: 0.5em, spacing: 0.6em)
+        cierre.join(parbreak())
+      },
+    ))
+  }
+
+  doc
+
+  // Si el cuerpo no lo colocó con #cierre-aqui(), va al pie de la última página.
+  context if not cip-cierre-colocado.final() {
+    let bloque = cip-cierre.get()
+    if bloque != none {
+      place(bottom, float: true, scope: if columnas > 1 { "parent" } else { "column" }, clearance: 12pt, bloque)
+    }
   }
 }
+

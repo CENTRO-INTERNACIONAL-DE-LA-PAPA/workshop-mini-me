@@ -1,0 +1,2 @@
+- [Mini-Me Desktop, open-source code]({{< var url.mini-me >}})
+- [Mini-Me workshop materials]({{< var url.workshop-mini-me >}}): presentations, step-by-step guide, agenda, challenge brief and datasets (in Spanish)
