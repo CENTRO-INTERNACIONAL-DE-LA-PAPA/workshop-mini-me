@@ -1,0 +1,22 @@
+title: CIP Report
+author: Digital & Data · International Potato Center
+version: 2.0.0
+quarto-required: ">=1.5.0"
+contributes:
+  formats:
+    typst:
+      template-partials:
+        - typst-template.typ
+        - typst-show.typ
+      format-resources:
+        - cip-logo.png
+      papersize: a4
+      margin:
+        top: 2.1cm
+        bottom: 2cm
+        x: 1.9cm
+      fontsize: 10pt
+      lang: en
+      section-numbering: "1."
+      fig-cap-location: bottom
+      tbl-cap-location: top

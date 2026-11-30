@@ -1,0 +1,557 @@
+---
+title: "CIP Mini-Me Workshop: Applied AI for Data Science"
+subtitle: "Report on the hands-on training for CIP researchers, 24 November 2026"
+report-type: "Workshop report"
+author:
+  - name: "{{< var cip.unit >}} team"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+date: 2026-11-30
+date-format: "D MMMM YYYY"
+lang: en
+keywords: ["Artificial intelligence", "Data cleaning", "Capacity building", "Agricultural research", "Mini-Me"]
+
+# Mentimeter figures (Annex A). Written once here and read with {{< meta data.key >}},
+# so the summary, the cards, the chart and the text never contradict each other.
+data:
+  answers-pre: 21
+  answers-post: 26
+  liked: "100%"
+  liked-detail: "26 of 26"
+  would-use: "91%"
+  would-use-detail: "21 of 23"
+  daily-ai: "79%"
+  daily-ai-detail: "15 of 19"
+  trust-pre: { "yes": 14, maybe: 57, "no": 29 }
+  trust-post: { "yes": 23, maybe: 65, "no": 12 }
+
+info:
+  - label: Event date
+    value: "24 November 2026, 8:10–13:00"
+  - label: Venue
+    value: "{{< var cip.acronym >}} auditorium, {{< var cip.location >}}"
+  - label: Format
+    value: "In person, delivered in Spanish"
+  - label: Participants
+    value: "{{< var cip.acronym >}} researchers; {{< meta data.answers-post >}} answered the final survey"
+  - label: Organized by
+    value: "{{< var cip.unit >}} unit, {{< var cip.acronym >}}"
+  - label: Tools
+    value: "{{< var links.mini-me >}} and Ai2's Asta, Theorizer and AutoDiscovery"
+
+abstract: |
+  Preparing data before it can be analyzed takes up a large share of research time across CIP
+  programs. On 24 November 2026, the {{< var cip.unit >}} unit trained CIP researchers in Mini-Me,
+  an open-source AI assistant it developed to help prepare, analyze and contextualize research
+  data. During a five-hour, hands-on session held in Spanish, participants cleaned and analyzed a
+  real multi-location potato yield trial, searched the literature and generated hypotheses with
+  research tools from the Allen Institute for AI (Ai2), and then applied the full workflow in a
+  team challenge built on four public CIP datasets. All analyses were run with the researcher in
+  the loop: participants reviewed and approved every command the assistant proposed. Pre- and
+  post-workshop Mentimeter surveys show strong reception: all {{< meta data.answers-post >}}
+  respondents to the final survey liked the workshop, and {{< meta data.would-use-detail >}}
+  ({{< meta data.would-use >}}) would use Mini-Me in their work, mainly for data cleaning and
+  analysis, the stages they had reported as the most time-consuming. Trust in AI-generated
+  conclusions remains conditional, and speed is the most requested improvement. This report
+  describes the workshop design, the activities and the survey results, and sets out next steps
+  for the tool and for future trainings.
+
+ai-disclosure: "{{< var ai.base >}} This report was drafted with Claude (Anthropic) from the workshop agenda and presentations, the CIP news article on the event and the Mentimeter results report by Luciano Aguirre. It was reviewed by «name»."
+disclaimer: "{{< var disclaimer >}}"
+footer: "{{< var cip.unit >}} · {{< var cip.name >}}"
+
+body-columns: 2
+draft: true
+format: cip-reporte-typst
+---
+
+# Background
+
+Before research data can be analyzed, it usually has to be cleaned: inconsistent names,
+duplicated records, mixed units and impossible values must be found and fixed, and each decision
+documented. The task repeats in almost every CIP program and is often done by domain scientists
+without formal training in data science. Reviewing the literature that frames a result is just as
+demanding: on genotype-by-environment interaction in potato alone, a search run for the workshop
+found 224 articles, and 1,836 articles on potato yield were published in 2025.
+
+The {{< var cip.unit >}} unit developed **Mini-Me** to give that time back to researchers. Mini-Me
+is an AI assistant that runs as a desktop application and follows the data life cycle: it
+explores and validates a dataset against its data dictionary, recommends and applies cleaning
+steps, suggests suitable analyses, runs them, and produces visualizations and reports. Each
+stage is handled by a specialized subagent. Through integrations with tools from the Allen
+Institute for AI (Ai2), it also searches and reads scientific literature and proposes hypotheses
+grounded in it.
+
+Mini-Me works in a human-in-the-loop configuration. Every command it proposes is shown to the
+user, who approves or rejects it, and every result comes with the code, files and decisions
+behind it so it can be checked. The technology is CIP intellectual property and is released as
+open source ([news article](https://cipotato.org/es/resumen-eventos/cip-mini-me-una-nueva-herramienta-para-el-analisis-de-datos/)).
+
+# Objectives
+
+The workshop aimed to take each participant, in a single day, from a raw data file to a short
+document with a research question, cleaned data, a visualization, literature support and a
+verified conclusion. By the end, participants were expected to be able to:
+
+1. Name the stages of the data life cycle and the Mini-Me subagent that supports each one.
+2. Detect and document quality problems in a real dataset from their field.
+3. Tell apart exploratory, diagnostic and predictive analysis.
+4. Search and read literature with Ai2's Asta, and know when to use Theorizer (hypotheses) and
+   AutoDiscovery (open-ended data exploration).
+5. Verify an AI result by checking its sources, code, files and execution status.
+6. Identify at least one error or limitation of the AI during the day.
+
+One message ran through every session: **AI speeds up tasks, but the researcher remains
+responsible for the question, the data, the evidence and the interpretation.**
+
+# Workshop design
+
+## Format and participants
+
+The workshop took place on Tuesday 24 November 2026, from 8:10 to 13:00, in the CIP auditorium in
+Lima. It was held in person and in Spanish. Participants were CIP researchers who brought their
+own laptops with Mini-Me Desktop installed and signed in beforehand, so no setup time was needed
+on the day. `#pendiente[total number of participants]`{=typst}
+
+## Agenda
+
+The day alternated short narrative presentations with guided practice and closed with a team
+challenge (Table 1).
+
+| Time | Session | Content |
+|----|-----------|----------------|
+| 8:10 | Opening | Welcome and pre-workshop survey |
+| 8:20 | The data journey | Presentation on the data life cycle |
+| 8:55 | Hands-on: the data cycle | Cleaning, diagnosis and analysis of a yield trial |
+| 10:05 | From question to knowledge | Presentation of Ai2's research tools |
+| 10:25 | Mini-Me with Ai2 tools | Demo and practice: literature and theories |
+| 11:20 | Mini-Me Challenge | Teams answer a research question |
+| 12:30 | Pitches | Five-minute team presentations |
+| 12:50 | Closing | Post-workshop survey |
+
+: Workshop agenda, excluding breaks. {#tbl-agenda}
+
+## Datasets
+
+All exercises used real, public CIP data cleared for the workshop. Participants were asked not
+to use their own data, which may be sensitive and could not be checked by the facilitators. Four
+thematic packages were prepared (Table 2).
+
+| Theme | Source |
+|-----|------------------|
+| Morphology | Genebank, 2014: 70 varieties from 22 countries |
+| Breeding | Stability trial PTYL200911: 30 genotypes, 3 replicates, 3 locations (Ccasapata, Ccollpaccasa, La Victoria) |
+| Late blight | Fungicide trial in 3 locations in Kenya: control, conventional and phosphonates |
+| Consumers | 2015 survey of 114 consumers in Lima on colored native potatoes |
+
+: Datasets used in the workshop. {#tbl-datasets}
+
+Each package was built with a reproducible pipeline. The original file was normalized, and its
+data dictionary was completed with units, valid ranges and the role of each column. The clean
+file was then **deliberately corrupted** with a fixed random seed: spelling variants of category
+names, stray spaces and inconsistent capitalization, mixed units, impossible values, inconsistent
+date formats, blank cells and duplicated rows. Every change was logged (479 in the breeding
+trial alone), so the facilitators knew the right answer to every cleaning decision and could
+score how much of the damage a team repaired. The participants' dictionary also listed columns
+that leak the outcome as ordinary predictors, to test whether analyses would catch them.
+
+## Evaluation
+
+Participants answered an anonymous Mentimeter survey at the opening and another at the close.
+The pre-workshop survey covered AI use, self-rated knowledge, the most time-consuming stages of
+data work, literature search habits and trust in AI conclusions. The post-workshop survey covered
+satisfaction, ratings of Mini-Me, favorite features, trust in its conclusions, intended uses and
+requested improvements. Luciano Aguirre analyzed the results; his full report is in Annex A.
+
+# Workshop activities
+
+## The data journey
+
+The opening presentation followed Isabel, a CIP potato breeder who returns from the field with a
+trial of 30 genotypes in 3 locations and one question: which genotypes yield the most, and do
+they do so everywhere? Her file arrives with the problems participants would meet later in the
+day: location names spelled in several ways, a repeated row, heights in feet.
+
+The story walked through the data life cycle. Preparation is a loop of exploring, validating
+against the data dictionary and cleaning, repeated until the data can be trusted; it is where most
+time goes and where Mini-Me saves the most. Analysis moves from descriptive (what happened) to
+diagnostic (why: genotype or location?) and predictive (what will happen in a new location).
+Mini-Me deliberately stops before prescriptive analysis. Every stage ends in a report, and
+communicating it remains the researcher's job.
+
+## Hands-on: the data cycle
+
+Participants then made Isabel's journey themselves with the breeding trial PTYL200911, following
+a step-by-step guide with ten ready-to-paste instructions. They created a project in Mini-Me,
+loaded the file and learned to review and approve each command before it ran. Mini-Me then:
+
+1. described the structure and dimensions of the dataset;
+2. listed inconsistencies and missing data;
+3. recommended cleaning steps and wrote a data quality report;
+4. cleaned and standardized the data into a curated dataset;
+5. explored the curated data and ranked genotypes by adjusted yield;
+6. proposed suitable analyses for the research question;
+7. ran a combined analysis of variance (ANOVA) of adjusted yield (t/ha) with genotype and
+   location as factors.
+
+The session closed with a group discussion: did the top genotypes in the ranking match those in
+the ANOVA, and what did the genotype-by-location interaction mean for Isabel's question?
+
+## From question to knowledge
+
+The second presentation returned to Isabel, whose diagnosis showed that location weighs as much
+as genotype. To learn whether this is expected, she has to turn to a literature no one can read
+in full: at one paper per hour, the 224 articles on her topic would take almost six weeks. The
+session introduced the Ai2 tools that read alongside the researcher. Paper Finder searches
+millions of articles and explains why each result matters. PDF librarian reads the selected
+papers and finds the passages that answer the question. Theorizer proposes testable hypotheses
+from that evidence. AutoDiscovery explores a dataset on its own when the researcher does not know
+where to start. The closing message was that **AI searches, reads and proposes; the researcher
+decides what counts as evidence.**
+
+## Mini-Me with Ai2 tools
+
+Facilitators first demonstrated the tools on screen, and participants then repeated the steps on
+their own laptops. They ran a literature search on the trial's research question from Mini-Me
+and generated literature-based theories with its hypothesis-generation subagent.
+
+```{=typst}
+#figura-ancha(
+  image("img/group-photo.jpg", width: 100%),
+  [Participants and facilitators of the CIP Mini-Me workshop in the CIP auditorium, Lima, 24 November 2026.],
+)
+```
+
+## Mini-Me Challenge
+
+In the last block, teams of two or three chose one of the four themes and a research question,
+and had 70 minutes to answer it with Mini-Me using three sources of evidence: the data, the
+literature and Theorizer's hypotheses. Each team split three roles. The *data pilot* ran the cycle
+in Mini-Me. The *librarian* searched and verified the literature and launched Theorizer. The
+*auditor* checked every command against the data dictionary, logged the AI's mistakes and kept
+time.
+
+The rules reinforced the day's message. Teams had to start from the corrupted file, review every
+command before approving it and open every cited source; a reference that did not exist counted
+as an AI error worth reporting. Theorizer's hypotheses were treated as proposals to test, not as
+conclusions. Volunteer teams presented their findings in five-minute pitches.
+`#pendiente[how many teams pitched and their topics]`{=typst}
+
+```{=typst}
+#figure(
+  marcador-foto(alto: 5cm)[Mini-Me Desktop screenshot],
+  caption: [The Mini-Me Desktop interface.],
+  kind: image,
+)
+```
+
+# Results
+
+The workshop was well received and created a clear intention to adopt Mini-Me. Trust in its
+conclusions, however, remains conditional. Figures come from the pre-workshop survey (19 to 21
+answers per question) and the post-workshop survey (23 to {{< meta data.answers-post >}}).
+
+```{=typst}
+#cifras(
+  ("{{< meta data.liked >}}", "liked the workshop ({{< meta data.liked-detail >}})"),
+  ("{{< meta data.would-use >}}", "would use Mini-Me at work ({{< meta data.would-use-detail >}})"),
+  ("{{< meta data.daily-ai >}}", "used AI daily before the workshop ({{< meta data.daily-ai-detail >}})"),
+)
+```
+
+## Participant profile
+
+Participants arrived as frequent AI users with a clear bottleneck in data work. Of 19
+respondents, 15 used AI daily and the other 4 weekly, and AI was already the most cited tool for
+finding literature (19 mentions, ahead of Google Scholar with 14). Self-rated knowledge was
+intermediate: 3.6 out of 5 for the scientific method, 3.1 for data analysis, 3.0 for AI and 2.9
+for data cleaning, the lowest. Analyzing, finding and cleaning data were ranked the most
+time-consuming stages of their work. When asked what they expected from AI, respondents mostly
+named automating repetitive tasks, finding reliable literature, and cleaning and analyzing data.
+
+## Satisfaction and ratings
+
+All 26 respondents to the final survey said they liked the workshop, and 21 of 23 would use
+Mini-Me in their work. Ease of use was Mini-Me's strongest attribute, while performance and
+interface were rated neutral (Table 3).
+
+| Attribute | Mean (1–5) |
+|-------------------|---:|
+| It is easy to use | 3.8 |
+| It meets my expectations | 3.3 |
+| It has an attractive interface | 3.1 |
+| It works well | 3.0 |
+
+: Ratings of Mini-Me in the post-workshop survey. {#tbl-ratings}
+
+Data cleaning was the favorite feature, followed by data analysis, data visualization, literature
+search, hypothesis generation and report generation. In open answers on how they would use
+Mini-Me, data analysis was mentioned most (12 of 28 answers), followed by literature search (9)
+and data cleaning and curation (7).
+
+## Trust in AI conclusions
+
+```{=typst}
+#barras-proporcion(
+  (
+    ("Before (AI) · n = {{< meta data.answers-pre >}}",
+      ({{< meta data.trust-pre.yes >}}, {{< meta data.trust-pre.maybe >}}, {{< meta data.trust-pre.no >}})),
+    ("After (Mini-Me) · n = {{< meta data.answers-post >}}",
+      ({{< meta data.trust-post.yes >}}, {{< meta data.trust-post.maybe >}}, {{< meta data.trust-post.no >}})),
+  ),
+  ("Yes", "Maybe", "No"),
+  (cip-verde, cip-azul, cip-tierra),
+  ancho-etiqueta: 2.3cm,
+)
+```
+
+Open distrust fell from {{< meta data.trust-pre.no >}}% to {{< meta data.trust-post.no >}}%, and
+full trust rose from {{< meta data.trust-pre.yes >}}% to {{< meta data.trust-post.yes >}}%, but
+"maybe" remained the majority answer. The pre-workshop question asked about AI in general and the
+post-workshop question about Mini-Me, so this is a trend rather than a measured effect of the
+workshop. Participants see Mini-Me as support, not as a source of final conclusions, which is
+the stance the workshop promoted.
+
+## Requested improvements
+
+Speed was by far the most requested improvement (9 of 14 suggestions), consistent with the 3.0
+rating for "it works well". Two participants asked whether Mini-Me would be free to use, and
+single suggestions asked for a prompt checklist, guidance on data security protocols and more
+colors in the interface.
+
+## Fit between needs and tool
+
+Mini-Me's strongest features match the needs participants reported before the workshop
+(Table 4). The open gap is performance.
+
+| Before: need | After: response |
+|-----------|-----------|
+| Analyzing, finding and cleaning data are the slowest stages | Data cleaning and analysis are the favorite features |
+| Data cleaning has the lowest self-rated knowledge (2.9) | Data cleaning ranks first among features |
+| 4.6 hours a day on literature review at project start | Literature search is the second intended use, but fourth among features |
+| AI is expected to automate tasks and save time | Speed is the top request; "it works well" scores 3.0 |
+
+: Needs reported before the workshop and responses after it. {#tbl-fit}
+
+# Lessons learned and next steps
+
+The survey results point to seven next steps:
+
+1. **Improve performance.** Faster responses are the most requested change and likely explain
+   the neutral rating for "it works well".
+2. **Build trust through transparency.** Make the steps, code and sources behind each result
+   easier to inspect, so users can verify them.
+3. **Document CIP use cases** for data cleaning and analysis, where the value was clearest.
+4. **Publish usage guides,** including a prompt checklist and guidance on data security.
+5. **Communicate that Mini-Me is free and open source,** since participants asked about cost.
+6. **Measure again with identical questions.** Ask the same trust question before and after the
+   next workshop to compare precisely.
+7. **Scale up** the tool to other CIP programs and automate other research workflows.
+
+# Conclusion
+
+The CIP Mini-Me workshop showed that researchers can take a real, deliberately flawed dataset
+through cleaning, analysis, literature review and hypothesis generation in one morning, with the
+AI doing the repetitive work and the researcher keeping control of every decision. Participants
+valued the tool most where they lose the most time, in data cleaning and analysis, and almost all
+would use it in their work. Making Mini-Me faster and its reasoning easier to verify is the next
+step toward turning that intention into everyday use across CIP.
+
+# Resources
+
+{{< include /_shared/_mini-me-resources.qmd >}}
+
+- [CIP news article on the workshop](https://cipotato.org/es/resumen-eventos/cip-mini-me-una-nueva-herramienta-para-el-analisis-de-datos/) (in Spanish)
+- Annex A: Mentimeter survey results
+
+```{=typst}
+#cierre-aqui()
+#set page(columns: 1)
+```
+
+# Annex A. Mentimeter survey results {.unnumbered}
+
+Prepared by Luciano Aguirre from the pre- and post-workshop Mentimeter surveys of 24 November
+2026. Translated from Spanish; quoted answers are translations. Groupings of open answers are the
+author's own.
+
+## Executive summary {.unnumbered}
+
+The workshop was well received and created an intention to adopt Mini-Me: 26 of 26 participants
+said they liked it, and 21 of 23 (91%) would use Mini-Me in their work. Trust, however, remains
+conditional: "maybe" was the majority answer both before (57%) and after (65%).
+
+- **An audience of heavy AI users.** 15 of 19 use AI daily, and AI is already the most cited tool
+  for finding literature (19 mentions, ahead of Google Scholar with 14).
+- **A clear need in data work.** Analyzing, finding and cleaning data are the most time-consuming
+  stages, and data cleaning is the topic with the lowest self-rated knowledge (2.9 of 5).
+- **Mini-Me answers that need.** Data cleaning tops the ranking of favorite features, and data
+  analysis is the most mentioned intended use (12 of 28 answers).
+- **Trust improves but does not consolidate.** "No" falls from 29% (about AI in general) to 12%
+  (about Mini-Me); "yes" rises from 14% to 23%.
+- **Speed is the priority improvement.** 9 of 14 suggestions ask for more speed or fluency; "it
+  works well" is the lowest-rated attribute (3.0 of 5).
+
+## Pre-workshop results {.unnumbered}
+
+Participants arrived using AI daily, but with doubts about its conclusions and with data work as
+their main bottleneck.
+
+### AI use and knowledge {.unnumbered}
+
+79% (15 of 19) use AI daily and the rest (4) weekly; nobody answered "sometimes" or "never".
+Despite this use, self-rated knowledge of AI is intermediate.
+
+| Topic | Mean knowledge (1–5) |
+|---|---:|
+| Scientific method | 3.6 |
+| Data analysis | 3.1 |
+| Artificial intelligence | 3.0 |
+| Data cleaning | 2.9 |
+
+### Most time-consuming stages {.unnumbered}
+
+1. Analyzing data
+2. Finding data and cleaning data (tied)
+3. Interpreting data
+4. Exploring data
+
+### Literature review {.unnumbered}
+
+Participants spend on average 4.6 hours a day on literature review when starting a project. AI is
+the most mentioned tool for finding literature.
+
+| Tool | Mentions |
+|---|---:|
+| AI (Claude, ChatGPT, Gemini, etc.) | 19 |
+| Google Scholar | 14 |
+| Scopus | 12 |
+| Web of Science | 11 |
+| Other | 10 |
+
+### Trust in AI conclusions {.unnumbered}
+
+Of 21 answers, 12 (57%) said "maybe", 6 (29%) "no" and only 3 (14%) "yes". The group uses AI but
+still validates its results.
+
+### What participants expect from AI {.unnumbered}
+
+The 19 open answers fall into four needs:
+
+| Need | Answers | Examples |
+|------------|---:|------------|
+| Automate repetitive tasks and gain efficiency | 6 | "repetitive tasks", "systematize" |
+| Find reliable literature and information | 5 | "find relevant papers", "find references" |
+| Clean, curate and analyze data | 4 | "data cleaning", "ideas for analyzing data" |
+| Organize information and plan | 4 | "plan better", "organize information" |
+
+## Post-workshop results {.unnumbered}
+
+Participants liked Mini-Me and most would use it, above all for data work; criticism focuses on
+speed and visual design.
+
+### Satisfaction and intention to use {.unnumbered}
+
+All 26 respondents said they liked the workshop: 10 answered "yes" and 16 "yes (but in another
+color)". In addition, 21 of 23 (91%) would use Mini-Me in their work.
+
+### Ratings of Mini-Me {.unnumbered}
+
+| Attribute | Mean (1–5) |
+|---|---:|
+| It is easy to use | 3.8 |
+| It meets my expectations | 3.3 |
+| It has an attractive interface | 3.1 |
+| It works well | 3.0 |
+
+No attribute reaches 4. Ease of use is the strength; performance and interface stay at a neutral
+level.
+
+### Favorite features {.unnumbered}
+
+1. Data cleaning
+2. Data analysis
+3. Data visualization
+4. Literature search
+5. Hypothesis generation
+6. Report generation
+
+### Trust in Mini-Me's conclusions {.unnumbered}
+
+Of 26 answers, 17 (65%) said "maybe", 6 (23%) "yes" and 3 (12%) "no". Interest in using Mini-Me
+does not yet mean trusting its results.
+
+### How participants would use Mini-Me {.unnumbered}
+
+The 28 open answers were grouped by theme; one answer can fall into several themes.
+
+| Intended use | Mentions | Examples |
+|------------|---:|------------|
+| Data analysis | 12 | "Automate exploratory data analysis" |
+| Literature and information search | 9 | "Search for papers", "To find sources and generate ideas" |
+| Data cleaning and curation | 7 | "Data curation", "Data cleaning and analysis" |
+| Generating ideas, hypotheses or theories | 4 | "Explore ideas (analyses, theories, hypotheses)" |
+| Writing reports | 3 | "For end-of-year reports" |
+| Visualization | 1 | "To make charts" |
+
+One answer asks to automate data cleaning without having to set up security protocols from
+scratch.
+
+### Requested improvements {.unnumbered}
+
+| Improvement | Answers | Examples |
+|------------|---:|------------|
+| Faster, smoother responses | 9 | "faster answers", "muuuch faster" |
+| Free access | 2 | "make it free", "free to use" |
+| Prompt checklist | 1 | "prompt checklist" |
+| More colors | 1 | "more colors" |
+| Security protocols | 1 | "security protocols" |
+
+## Pre vs post comparison and conclusions {.unnumbered}
+
+Mini-Me matches the needs the group reported before the workshop; the remaining gap is trust in
+its results.
+
+```{=typst}
+#barras-proporcion(
+  (
+    ("Pre-workshop, trust in AI · n = 21", (14, 57, 29)),
+    ("Post-workshop, trust in Mini-Me · n = 26", (23, 65, 12)),
+  ),
+  ("Yes", "Maybe", "No"),
+  (cip-verde, cip-azul, cip-tierra),
+  ancho-etiqueta: 6.2cm,
+)
+```
+
+Open distrust decreased, but most respondents remain in a conditional position. Because the
+questions are not identical, this indicates a trend rather than a measured effect of the workshop.
+
+| Before the workshop (need) | After the workshop (response) |
+|---|---|
+| Analyzing, finding and cleaning data are the slowest stages | Data cleaning and analysis are the favorite features |
+| Data cleaning is the topic with the lowest knowledge (2.9 of 5) | Data cleaning ranks first among features |
+| 4.6 hours a day on literature review | Literature search is the second intended use (9 mentions) but fourth among features |
+| AI is expected to automate tasks and bring efficiency | Speed is the most requested improvement (9 of 14) and "it works well" scores 3.0 of 5 |
+
+**Conclusions**
+
+- Mini-Me has a clear fit in the data workflow (cleaning and analysis), where the group loses the
+  most time.
+- Intention to use (91%) far exceeds full trust (23%): users see it as support, not as a source of
+  final conclusions.
+- Performance and visual design are the weak points: speed, "it works well" (3.0) and interface
+  (3.1).
+
+## Recommendations {.unnumbered}
+
+1. **Prioritize performance.** Reduce response times, the most requested improvement and the
+   likely reason for the 3.0 in "it works well".
+2. **Build trust through transparency.** Show the steps, code and sources behind each result so
+   users can verify them.
+3. **Strengthen data cleaning and analysis.** They are the clearest value for the group; document
+   them with CIP use cases.
+4. **Improve the interface.** Review the color palette and visual design (3.1 of 5).
+5. **Offer usage guides.** Include a prompt checklist and guidance on data security protocols.
+6. **Clarify cost and access.** Two people asked whether it will be free.
+7. **Measure again with identical questions.** At the next workshop, use the same trust question
+   before and after to compare precisely.

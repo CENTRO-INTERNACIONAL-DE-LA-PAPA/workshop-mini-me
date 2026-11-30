@@ -1,0 +1,6 @@
+project:
+  type: default
+  output-dir: _output
+  render:
+    - template.qmd
+    - mini-me-workshop-2026/mini-me-workshop-report.qmd

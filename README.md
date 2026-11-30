@@ -13,6 +13,7 @@ El plan completo, con agenda, milestones y riesgos, está en
 | `scripts/` | El pipeline de preparación de datos |
 | `presentacion/` | Las presentaciones del taller, en Quarto + Reveal.js |
 | `manual/` | Los PDF del taller (guía paso a paso, agenda y reto), en Quarto + Typst |
+| `reportes/` | La plantilla de reportes de Digital & Data y el reporte del taller, en Quarto + Typst |
 | `datasets/` | Los cuatro paquetes del taller (datos reales de CIP, públicos), con sus originales |
 
 ## El pipeline
