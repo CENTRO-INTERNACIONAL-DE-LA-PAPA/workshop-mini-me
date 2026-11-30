@@ -84,15 +84,20 @@
 )
 
 // Figura a todo el ancho de la página, aunque el cuerpo vaya a dos columnas.
-// Flota arriba (o abajo) de la página donde se llama.
-//   #figura-ancha(image("img/foto.jpg", width: 100%), [Pie de foto.])
+// Flota arriba (o abajo) de la página donde se llama. Para citarla en el texto, dale una
+// etiqueta y escribe `@fig-foto`{=typst} en el markdown.
+//   #figura-ancha(image("img/foto.jpg", width: 100%), [Pie de foto.], etiqueta: "fig-foto")
 //   #figura-ancha(marcador-foto[Pie], [Pie de foto.], lugar: bottom)
-#let figura-ancha(cuerpo, pie, lugar: top) = place(
+#let figura-ancha(cuerpo, pie, lugar: top, etiqueta: none) = place(
   lugar,
   float: true,
   scope: "parent",
   clearance: 14pt,
-  figure(cuerpo, caption: pie, kind: image),
+  if etiqueta == none {
+    figure(cuerpo, caption: pie, kind: image)
+  } else {
+    [#figure(cuerpo, caption: pie, kind: image)#label(etiqueta)]
+  },
 )
 
 // Barras al 100 % (encuestas, Likert, Mentimeter). Cada fila suma 100.

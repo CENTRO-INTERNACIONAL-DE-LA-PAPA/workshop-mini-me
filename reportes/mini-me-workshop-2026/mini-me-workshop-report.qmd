@@ -3,7 +3,19 @@ title: "CIP Mini-Me Workshop: Applied AI for Data Science"
 subtitle: "Report on the hands-on training for CIP researchers, 24 November 2026"
 report-type: "Workshop report"
 author:
-  - name: "{{< var cip.unit >}} team"
+  - name: "Piero Palacios"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Luciano Aguirre"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Henry Juarez"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Leroy Mwanzia"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Vilma Hualla"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Victor Suarez"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Christian Velasquez"
     affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
 date: 2026-11-30
 date-format: "D MMMM YYYY"
@@ -13,6 +25,7 @@ keywords: ["Artificial intelligence", "Data cleaning", "Capacity building", "Agr
 # Mentimeter figures (Annex A). Written once here and read with {{< meta data.key >}},
 # so the summary, the cards, the chart and the text never contradict each other.
 data:
+  attendees: 33
   answers-pre: 21
   answers-post: 26
   liked: "100%"
@@ -32,15 +45,15 @@ info:
   - label: Format
     value: "In person, delivered in Spanish"
   - label: Participants
-    value: "{{< var cip.acronym >}} researchers; {{< meta data.answers-post >}} answered the final survey"
+    value: "{{< meta data.attendees >}} attendees from {{< var cip.acronym >}} research and support units; {{< meta data.answers-post >}} answered the final survey"
   - label: Organized by
     value: "{{< var cip.unit >}} unit, {{< var cip.acronym >}}"
   - label: Tools
-    value: "{{< var links.mini-me >}} and Ai2's Asta, Theorizer and AutoDiscovery"
+    value: "{{< var links.mini-me >}}, with Ai2's Asta, Theorizer and AutoDiscovery"
 
 abstract: |
   Preparing data before it can be analyzed takes up a large share of research time across CIP
-  programs. On 24 November 2026, the {{< var cip.unit >}} unit trained CIP researchers in Mini-Me,
+  programs. On 24 November 2026, the {{< var cip.unit >}} unit trained {{< meta data.attendees >}} CIP staff in Mini-Me,
   an open-source AI assistant it developed to help prepare, analyze and contextualize research
   data. During a five-hour, hands-on session held in Spanish, participants cleaned and analyzed a
   real multi-location potato yield trial, searched the literature and generated hypotheses with
@@ -55,7 +68,7 @@ abstract: |
   describes the workshop design, the activities and the survey results, and sets out next steps
   for the tool and for future trainings.
 
-ai-disclosure: "{{< var ai.base >}} This report was drafted with Claude (Anthropic) from the workshop agenda and presentations, the CIP news article on the event and the Mentimeter results report by Luciano Aguirre. It was reviewed by «name»."
+ai-disclosure: "{{< var ai.base >}} This report was drafted with Claude (Anthropic) from the workshop agenda and presentations, the CIP news article on the event and the Mentimeter results report by Luciano Aguirre. It was reviewed by {{< var ai.reviewer >}}."
 disclaimer: "{{< var disclaimer >}}"
 footer: "{{< var cip.unit >}} · {{< var cip.name >}}"
 
@@ -73,18 +86,57 @@ without formal training in data science. Reviewing the literature that frames a 
 demanding: on genotype-by-environment interaction in potato alone, a search run for the workshop
 found 224 articles, and 1,836 articles on potato yield were published in 2025.
 
-The {{< var cip.unit >}} unit developed **Mini-Me** to give that time back to researchers. Mini-Me
-is an AI assistant that runs as a desktop application and follows the data life cycle: it
-explores and validates a dataset against its data dictionary, recommends and applies cleaning
-steps, suggests suitable analyses, runs them, and produces visualizations and reports. Each
-stage is handled by a specialized subagent. Through integrations with tools from the Allen
-Institute for AI (Ai2), it also searches and reads scientific literature and proposes hypotheses
-grounded in it.
+The {{< var cip.unit >}} unit developed **Mini-Me** to give that time back to researchers. The
+technology is CIP intellectual property and is released as open source
+([news article](https://cipotato.org/es/resumen-eventos/cip-mini-me-una-nueva-herramienta-para-el-analisis-de-datos/)).
 
-Mini-Me works in a human-in-the-loop configuration. Every command it proposes is shown to the
-user, who approves or rejects it, and every result comes with the code, files and decisions
-behind it so it can be checked. The technology is CIP intellectual property and is released as
-open source ([news article](https://cipotato.org/es/resumen-eventos/cip-mini-me-una-nueva-herramienta-para-el-analisis-de-datos/)).
+## Mini-Me Desktop
+
+Mini-Me Desktop is a research assistant that runs on the user's Windows computer and is designed
+for researchers who do not program: no terminal or manual installation is needed
+([user manual](https://centro-internacional-de-la-papa.github.io/mini-me-desktop/en/index.html)).
+The user asks questions in plain language in a chat window. A *Coordinator* reads each request
+and hands the work to a team of specialists, each responsible for one stage of the research
+workflow (@tbl-specialists). The user can also address a specialist directly.
+
+| Specialist | What it does |
+|-----------|-------------------|
+| Research Planner | Writes a step-by-step plan for a question, without doing the work |
+| Academic Researcher | Searches scientific papers and summarizes them with references (Asta) |
+| PDF Librarian | Reads the user's PDFs and builds a library searchable by meaning (Asta) |
+| Dataverse Explorer | Finds datasets in the CIP Dataverse |
+| Data Cleaning | Finds missing values, typos and inconsistent names and writes a cleaned copy; the original is never changed |
+| Exploratory Data Analysis | Summaries, unusual values and charts |
+| Diagnostic Analytics | Explains why something happened with comparisons and statistics |
+| Predictive Analytics | Builds and compares predictive models and reports their reliability |
+| Data Voyager | Tests one specific question against the data (Asta) |
+| Hypothesis Generator | Proposes literature-grounded hypotheses with Ai2's Theorizer (Asta) |
+| AutoDiscovery | Explores a dataset on its own through many experiments (Asta) |
+| Report Writer | Combines results into a report with methods, findings, limitations and references |
+
+: Mini-Me Desktop specialists, as described in the user manual. {#tbl-specialists}
+
+The window has three areas (`@fig-home`{=typst}). The left sidebar lists conversations and projects. The
+chat sits in the middle and shows, for each answer, which specialist did the work and how many
+steps it took. On the right, the *Pinboard* tracks the mission of the conversation, the plan,
+completed and pending work, long-running background jobs, and the files and sources produced.
+Every output is saved as an ordinary file in the user's Documents folder, one folder per
+conversation. Users choose the language-model provider (Anthropic, OpenAI, Google, Mistral or a
+compatible service) and use their own API key.
+
+```{=typst}
+#figure(
+  image("img/app-home.png", width: 100%),
+  caption: [Mini-Me Desktop start screen: conversations on the left, chat in the middle and the Pinboard on the right.],
+  kind: image,
+) <fig-home>
+```
+
+Mini-Me works in a human-in-the-loop configuration. Before any program runs on the computer, a
+*Run this on your machine?* window shows the exact command and the user approves or rejects it;
+this setting is on by default. AutoDiscovery, which spends Asta credits, always asks for
+confirmation and shows the credits left. Every result comes with the files and steps behind it,
+so it can be checked.
 
 # Objectives
 
@@ -92,7 +144,7 @@ The workshop aimed to take each participant, in a single day, from a raw data fi
 document with a research question, cleaned data, a visualization, literature support and a
 verified conclusion. By the end, participants were expected to be able to:
 
-1. Name the stages of the data life cycle and the Mini-Me subagent that supports each one.
+1. Name the stages of the data life cycle and the Mini-Me specialist that supports each one.
 2. Detect and document quality problems in a real dataset from their field.
 3. Tell apart exploratory, diagnostic and predictive analysis.
 4. Search and read literature with Ai2's Asta, and know when to use Theorizer (hypotheses) and
@@ -108,14 +160,24 @@ responsible for the question, the data, the evidence and the interpretation.**
 ## Format and participants
 
 The workshop took place on Tuesday 24 November 2026, from 8:10 to 13:00, in the CIP auditorium in
-Lima. It was held in person and in Spanish. Participants were CIP researchers who brought their
-own laptops with Mini-Me Desktop installed and signed in beforehand, so no setup time was needed
-on the day. `#pendiente[total number of participants]`{=typst}
+Lima. It was held in person and in Spanish. {{< meta data.attendees >}} people signed the
+attendance list. They came from the genebank, biodiversity, regenerative agriculture, urban food
+systems, genetics and crop improvement, digital strategy and communications teams, together with
+the {{< var cip.unit >}} facilitators. Participants brought their own laptops with Mini-Me
+Desktop installed and signed in to Ai2's Asta beforehand, so no setup time was needed on the day.
+
+```{=typst}
+#figura-ancha(
+  image("img/group-photo.jpg", width: 100%),
+  [Participants and facilitators of the CIP Mini-Me workshop in the CIP auditorium, Lima, 24 November 2026.],
+)
+```
+
 
 ## Agenda
 
 The day alternated short narrative presentations with guided practice and closed with a team
-challenge (Table 1).
+challenge (@tbl-agenda).
 
 | Time | Session | Content |
 |----|-----------|----------------|
@@ -134,7 +196,7 @@ challenge (Table 1).
 
 All exercises used real, public CIP data cleared for the workshop. Participants were asked not
 to use their own data, which may be sensitive and could not be checked by the facilitators. Four
-thematic packages were prepared (Table 2).
+thematic packages were prepared (@tbl-datasets).
 
 | Theme | Source |
 |-----|------------------|
@@ -182,7 +244,9 @@ communicating it remains the researcher's job.
 
 Participants then made Isabel's journey themselves with the breeding trial PTYL200911, following
 a step-by-step guide with ten ready-to-paste instructions. They created a project in Mini-Me,
-loaded the file and learned to review and approve each command before it ran. Mini-Me then:
+loaded the file and learned to review and approve each command in the approval window before
+it ran. Working through the Data Cleaning, Exploratory Data Analysis and Diagnostic Analytics
+specialists, Mini-Me then:
 
 1. described the structure and dimensions of the dataset;
 2. listed inconsistencies and missing data;
@@ -201,9 +265,9 @@ the ANOVA, and what did the genotype-by-location interaction mean for Isabel's q
 The second presentation returned to Isabel, whose diagnosis showed that location weighs as much
 as genotype. To learn whether this is expected, she has to turn to a literature no one can read
 in full: at one paper per hour, the 224 articles on her topic would take almost six weeks. The
-session introduced the Ai2 tools that read alongside the researcher. Paper Finder searches
-millions of articles and explains why each result matters. PDF librarian reads the selected
-papers and finds the passages that answer the question. Theorizer proposes testable hypotheses
+session introduced the Ai2 tools that read alongside the researcher, all available inside
+Mini-Me through Asta. Paper Finder searches millions of articles and explains why each result
+matters. PDF Librarian reads the selected papers and finds the passages that answer the question. Theorizer proposes testable hypotheses
 from that evidence. AutoDiscovery explores a dataset on its own when the researcher does not know
 where to start. The closing message was that **AI searches, reads and proposes; the researcher
 decides what counts as evidence.**
@@ -211,14 +275,27 @@ decides what counts as evidence.**
 ## Mini-Me with Ai2 tools
 
 Facilitators first demonstrated the tools on screen, and participants then repeated the steps on
-their own laptops. They ran a literature search on the trial's research question from Mini-Me
-and generated literature-based theories with its hypothesis-generation subagent.
+their own laptops. They ran a literature search on the trial's research question with the
+Academic Researcher, which returns a referenced summary and lists every source on the Pinboard
+(`@fig-literature`{=typst}). They then asked the Hypothesis Generator to synthesize literature-grounded
+theories from those sources. Theorizer runs as a background job that usually takes 5 to 15
+minutes, so participants kept working while it ran (`@fig-theorizer`{=typst}). Checking that each cited
+reference exists and says what the summary claims was part of the exercise.
 
 ```{=typst}
 #figura-ancha(
-  image("img/group-photo.jpg", width: 100%),
-  [Participants and facilitators of the CIP Mini-Me workshop in the CIP auditorium, Lima, 24 November 2026.],
+  image("img/app-literature-search.png", width: 100%),
+  [Literature search in Mini-Me Desktop (example session). The Coordinator answers a question on late blight resistance in Andean potato varieties with a referenced summary; the Pinboard lists the ten sources gathered and the files produced.],
+  etiqueta: "fig-literature",
 )
+```
+
+```{=typst}
+#figure(
+  image("img/app-theorizer.png", width: 100%),
+  caption: [Hypothesis generation in the same session: Theorizer runs as a background job while the Pinboard tracks completed steps, files and sources.],
+  kind: image,
+) <fig-theorizer>
 ```
 
 ## Mini-Me Challenge
@@ -235,14 +312,6 @@ command before approving it and open every cited source; a reference that did no
 as an AI error worth reporting. Theorizer's hypotheses were treated as proposals to test, not as
 conclusions. Volunteer teams presented their findings in five-minute pitches.
 `#pendiente[how many teams pitched and their topics]`{=typst}
-
-```{=typst}
-#figure(
-  marcador-foto(alto: 5cm)[Mini-Me Desktop screenshot],
-  caption: [The Mini-Me Desktop interface.],
-  kind: image,
-)
-```
 
 # Results
 
@@ -272,7 +341,7 @@ named automating repetitive tasks, finding reliable literature, and cleaning and
 
 All 26 respondents to the final survey said they liked the workshop, and 21 of 23 would use
 Mini-Me in their work. Ease of use was Mini-Me's strongest attribute, while performance and
-interface were rated neutral (Table 3).
+interface were rated neutral (@tbl-ratings).
 
 | Attribute | Mean (1–5) |
 |-------------------|---:|
@@ -321,7 +390,7 @@ colors in the interface.
 ## Fit between needs and tool
 
 Mini-Me's strongest features match the needs participants reported before the workshop
-(Table 4). The open gap is performance.
+(@tbl-fit). The open gap is performance.
 
 | Before: need | After: response |
 |-----------|-----------|
