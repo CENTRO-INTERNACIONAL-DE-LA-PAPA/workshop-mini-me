@@ -14,11 +14,11 @@ cip:
 
 url:
   cip: "https://cipotato.org"
-  mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-v2"
+  mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-desktop"
   taller-mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/workshop-mini-me"
 
 enlaces:
-  mini-me: "[Mini-Me](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-v2)"
+  mini-me: "[Mini-Me](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-desktop)"
   taller-mini-me: "[materiales del taller](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/workshop-mini-me)"
 
 # Primera frase de la declaración de uso de IA que pide la política de CIP.
