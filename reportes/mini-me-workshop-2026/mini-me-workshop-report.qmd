@@ -64,16 +64,17 @@ abstract: |
   respondents to the final survey liked the workshop, and {{< meta data.would-use-detail >}}
   ({{< meta data.would-use >}}) would use Mini-Me in their work, mainly for data cleaning and
   analysis, the stages they had reported as the most time-consuming. Trust in AI-generated
-  conclusions remains conditional, and speed is the most requested improvement. This report
-  describes the workshop design, the activities and the survey results, and sets out next steps
-  for the tool and for future trainings.
+  conclusions remains conditional. Speed was the most requested improvement, which the team
+  attributes mainly to the lack of a live log of the AI's work rather than to the tool itself.
+  This report describes the workshop design, the activities and the survey results, and sets out
+  next steps for the tool, its funding and its scaling across CGIAR.
 
 ai-disclosure: "{{< var ai.base >}} This report was drafted with Claude (Anthropic) from the workshop agenda and presentations, the CIP news article on the event and the Mentimeter results report by Luciano Aguirre. It was reviewed by {{< var ai.reviewer >}}."
 disclaimer: "{{< var disclaimer >}}"
 footer: "{{< var cip.unit >}} · {{< var cip.name >}}"
 
 body-columns: 2
-draft: true
+draft: false
 format: cip-reporte-typst
 ---
 
@@ -303,12 +304,10 @@ reference exists and says what the summary claims was part of the exercise.
 
 ## Mini-Me Challenge
 
-In the last block, teams of two or three chose one of the four themes and a research question,
-and had 70 minutes to answer it with Mini-Me using three sources of evidence: the data, the
-literature and Theorizer's hypotheses. Each team split three roles. The *data pilot* ran the cycle
-in Mini-Me. The *librarian* searched and verified the literature and launched Theorizer. The
-*auditor* checked every command against the data dictionary, logged the AI's mistakes and kept
-time.
+In the last block, teams chose one of the four themes and a research question, and had 70
+minutes to answer it with Mini-Me using three sources of evidence: the data, the literature and
+Theorizer's hypotheses. Each team split two roles. The *data pilot* ran the cycle in Mini-Me,
+while the *librarian* searched and verified the literature and launched Theorizer.
 
 The rules reinforced the day's message. Teams had to start from the corrupted file, review every
 command before approving it and open every cited source; a reference that did not exist counted
@@ -385,14 +384,22 @@ the stance the workshop promoted.
 ## Requested improvements
 
 Speed was by far the most requested improvement (9 of 14 suggestions), consistent with the 3.0
-rating for "it works well". Two participants asked whether Mini-Me would be free to use, and
-single suggestions asked for a prompt checklist, guidance on data security protocols and more
-colors in the interface.
+rating for "it works well". Single suggestions asked for a prompt checklist, guidance on data
+security protocols and more colors in the interface.
+
+The team reads the speed requests mainly as a matter of perception. Some steps take several
+minutes; a Theorizer job, for example, usually takes 5 to 15. While they run, Mini-Me does not show a
+live log of what the AI is doing, so a long step can look like a stalled one.
+
+Two participants asked whether Mini-Me would be free to use. The software is free and open
+source; the cost lies in the language-model API keys each user needs. For the workshop and the
+current pilot, the {{< var cip.unit >}} unit pays for these keys.
 
 ## Fit between needs and tool
 
 Mini-Me's strongest features match the needs participants reported before the workshop
-(@tbl-fit). The open gap is performance.
+(@tbl-fit). The open gap is perceived performance, which the team links to the lack of a live
+log of the AI's work.
 
 | Before: need | After: response |
 |-----------|-----------|
@@ -405,18 +412,24 @@ Mini-Me's strongest features match the needs participants reported before the wo
 
 # Lessons learned and next steps
 
-The survey results point to seven next steps:
+The survey results and the team's own review point to seven next steps:
 
-1. **Improve performance.** Faster responses are the most requested change and likely explain
-   the neutral rating for "it works well".
+1. **Show the AI's work as it happens.** Add a live log of what Mini-Me is doing at each step, so
+   users can follow long tasks instead of waiting without feedback. Speed was the most requested
+   change, and the team attributes it mainly to this lack of visibility. Response times should
+   still be measured to confirm it.
 2. **Build trust through transparency.** Make the steps, code and sources behind each result
    easier to inspect, so users can verify them.
 3. **Document CIP use cases** for data cleaning and analysis, where the value was clearest.
 4. **Publish usage guides,** including a prompt checklist and guidance on data security.
-5. **Communicate that Mini-Me is free and open source,** since participants asked about cost.
+5. **Define how to fund model access.** The software is free and open source, but each user
+   needs a language-model API key. The {{< var cip.unit >}} unit covers the keys for the workshop
+   and the pilot; wider use needs a sustainable funding model, and users need to know that the
+   software itself costs nothing.
 6. **Measure again with identical questions.** Ask the same trust question before and after the
    next workshop to compare precisely.
-7. **Scale up** the tool to other CIP programs and automate other research workflows.
+7. **Scale Mini-Me across CGIAR.** The team aims to take the tool beyond CIP to other CGIAR
+   centers and to automate other research workflows, which depends on step 5.
 
 # Conclusion
 
@@ -424,8 +437,9 @@ The CIP Mini-Me workshop showed that researchers can take a real, deliberately f
 through cleaning, analysis, literature review and hypothesis generation in one morning, with the
 AI doing the repetitive work and the researcher keeping control of every decision. Participants
 valued the tool most where they lose the most time, in data cleaning and analysis, and almost all
-would use it in their work. Making Mini-Me faster and its reasoning easier to verify is the next
-step toward turning that intention into everyday use across CIP.
+would use it in their work. To turn that intention into everyday use, Mini-Me now needs to show
+its work as it happens, make its reasoning easier to verify and secure funding for model access,
+so that it can grow from CIP to the wider CGIAR.
 
 # Resources
 
