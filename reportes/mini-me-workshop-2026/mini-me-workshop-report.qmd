@@ -54,12 +54,12 @@ info:
 abstract: |
   Preparing data before it can be analyzed takes up a large share of research time across CIP
   programs. On 24 November 2026, the {{< var cip.unit >}} unit trained {{< meta data.attendees >}} CIP staff in Mini-Me,
-  an open-source AI assistant it developed to help prepare, analyze and contextualize research
+  an open-source AI harness it developed to help prepare, analyze and contextualize research
   data. During a five-hour, hands-on session held in Spanish, participants cleaned and analyzed a
   real multi-location potato yield trial, searched the literature and generated hypotheses with
   research tools from the Allen Institute for AI (Ai2), and then applied the full workflow in a
   team challenge built on four public CIP datasets. All analyses were run with the researcher in
-  the loop: participants reviewed and approved every command the assistant proposed. Pre- and
+  the loop: participants reviewed and approved every suggestion Mini-Me made. Pre- and
   post-workshop Mentimeter surveys show strong reception: all {{< meta data.answers-post >}}
   respondents to the final survey liked the workshop, and {{< meta data.would-use-detail >}}
   ({{< meta data.would-use >}}) would use Mini-Me in their work, mainly for data cleaning and
@@ -81,9 +81,9 @@ format: cip-reporte-typst
 
 Before research data can be analyzed, it usually has to be cleaned: inconsistent names,
 duplicated records, mixed units and impossible values must be found and fixed, and each decision
-documented. The task repeats in almost every CIP program and is often done by domain scientists
+documented. This task repeats in almost every CIP program and is often done by domain scientists
 without formal training in data science. Reviewing the literature that frames a result is just as
-demanding: on genotype-by-environment interaction in potato alone, a search run for the workshop
+demanding. On genotype-by-environment interaction in potato alone, a search run for the workshop
 found 224 articles, and 1,836 articles on potato yield were published in 2025.
 
 The {{< var cip.unit >}} unit developed **Mini-Me** to give that time back to researchers. The
@@ -92,11 +92,12 @@ technology is CIP intellectual property and is released as open source
 
 ## Mini-Me Desktop
 
-Mini-Me Desktop is a research assistant that runs on the user's Windows computer and is designed
-for researchers who do not program: no terminal or manual installation is needed
+Mini-Me Desktop is an AI research harness, the software that connects language models to
+research tools and the user's files. It runs on the user's computer and is designed for
+researchers who do not have programming experience (no terminal or manual installation is needed)
 ([user manual](https://centro-internacional-de-la-papa.github.io/mini-me-desktop/en/index.html)).
-The user asks questions in plain language in a chat window. A *Coordinator* reads each request
-and hands the work to a team of specialists, each responsible for one stage of the research
+The user asks questions in plain language, and a *Coordinator* reads each request and hands the
+work to a team of specialists, the *Mini-Mes*, each responsible for one stage of the research
 workflow (@tbl-specialists). The user can also address a specialist directly.
 
 | Specialist | What it does |
@@ -122,7 +123,8 @@ steps it took. On the right, the *Pinboard* tracks the mission of the conversati
 completed and pending work, long-running background jobs, and the files and sources produced.
 Every output is saved as an ordinary file in the user's Documents folder, one folder per
 conversation. Users choose the language-model provider (Anthropic, OpenAI, Google, Mistral or a
-compatible service) and use their own API key.
+compatible service, including models run locally) and use their own API key where the provider
+requires one.
 
 ```{=typst}
 #figure(
@@ -228,7 +230,7 @@ requested improvements. Luciano Aguirre analyzed the results; his full report is
 
 ## The data journey
 
-The opening presentation followed Isabel, a CIP potato breeder who returns from the field with a
+The opening presentation ([slides]({{< var url.slides-data-journey >}}), in Spanish) followed Isabel, a CIP potato breeder who returns from the field with a
 trial of 30 genotypes in 3 locations and one question: which genotypes yield the most, and do
 they do so everywhere? Her file arrives with the problems participants would meet later in the
 day: location names spelled in several ways, a repeated row, heights in feet.
@@ -243,7 +245,8 @@ communicating it remains the researcher's job.
 ## Hands-on: the data cycle
 
 Participants then made Isabel's journey themselves with the breeding trial PTYL200911, following
-a step-by-step guide with ten ready-to-paste instructions. They created a project in Mini-Me,
+a step-by-step guide with ten ready-to-paste instructions
+([workshop slides]({{< var url.slides-workshop >}}), in Spanish). They created a project in Mini-Me,
 loaded the file and learned to review and approve each command in the approval window before
 it ran. Working through the Data Cleaning, Exploratory Data Analysis and Diagnostic Analytics
 specialists, Mini-Me then:
@@ -262,7 +265,7 @@ the ANOVA, and what did the genotype-by-location interaction mean for Isabel's q
 
 ## From question to knowledge
 
-The second presentation returned to Isabel, whose diagnosis showed that location weighs as much
+The second presentation ([slides]({{< var url.slides-research >}}), in Spanish) returned to Isabel, whose diagnosis showed that location weighs as much
 as genotype. To learn whether this is expected, she has to turn to a literature no one can read
 in full: at one paper per hour, the 224 articles on her topic would take almost six weeks. The
 session introduced the Ai2 tools that read alongside the researcher, all available inside
@@ -429,6 +432,9 @@ step toward turning that intention into everyday use across CIP.
 {{< include /_shared/_mini-me-resources.qmd >}}
 
 - [CIP news article on the workshop](https://cipotato.org/es/resumen-eventos/cip-mini-me-una-nueva-herramienta-para-el-analisis-de-datos/) (in Spanish)
+- Workshop presentations (in Spanish): [The data journey]({{< var url.slides-data-journey >}}),
+  [Mini-Me workshop: hands-on steps]({{< var url.slides-workshop >}}) and
+  [From question to knowledge]({{< var url.slides-research >}})
 - Annex A: Mentimeter survey results
 
 ```{=typst}

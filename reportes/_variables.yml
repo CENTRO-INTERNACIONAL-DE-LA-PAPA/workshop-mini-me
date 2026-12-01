@@ -16,6 +16,10 @@ url:
   cip: "https://cipotato.org"
   mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-desktop"
   workshop-mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/workshop-mini-me"
+  # Workshop presentations (Reveal.js, in Spanish), served by GitHub Pages from main.
+  slides-data-journey: "https://centro-internacional-de-la-papa.github.io/workshop-mini-me/presentacion/data_lifecycle.html"
+  slides-workshop: "https://centro-internacional-de-la-papa.github.io/workshop-mini-me/presentacion/taller.html"
+  slides-research: "https://centro-internacional-de-la-papa.github.io/workshop-mini-me/presentacion/investigacion.html"
 
 links:
   mini-me: "[Mini-Me Desktop](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-desktop)"
