@@ -26,6 +26,11 @@ presentacion/*.html
 !presentacion/boceto.html
 !presentacion/alianza.html
 !presentacion/mini-mes.html
+# Presentaciones autocontenidas, publicadas con GitHub Pages (enlazadas desde el reporte).
+# Tras cambiar un .qmd, vuelve a renderizarlo y commitea el HTML.
+!presentacion/data_lifecycle.html
+!presentacion/taller.html
+!presentacion/investigacion.html
 presentacion/*_files/
 presentacion/.quarto/
 
