@@ -16,6 +16,10 @@ url:
   cip: "https://cipotato.org"
   mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-desktop"
   workshop-mini-me: "https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/workshop-mini-me"
+  # Workshop presentations (Reveal.js, in Spanish), served by GitHub Pages from main.
+  slides-data-journey: "https://centro-internacional-de-la-papa.github.io/workshop-mini-me/presentacion/data_lifecycle.html"
+  slides-workshop: "https://centro-internacional-de-la-papa.github.io/workshop-mini-me/presentacion/taller.html"
+  slides-research: "https://centro-internacional-de-la-papa.github.io/workshop-mini-me/presentacion/investigacion.html"
 
 links:
   mini-me: "[Mini-Me Desktop](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-desktop)"
@@ -25,7 +29,7 @@ links:
 # Each report completes it with its tools, sources and reviewer.
 ai:
   base: "Parts of this report were prepared with the help of generative AI and were reviewed by members of the team before release."
-
+  reviewer: "Piero Palacios"
 # Closing notice, printed at the foot of the last page. Adjust it if the report is an
 # output of a specific CGIAR program or has a different license.
 disclaimer: "This publication has not been independently peer-reviewed. Any opinions expressed here belong to the author(s) and are not necessarily representative of or endorsed by CIP or CGIAR. In line with the principles of the CGIAR Open and FAIR Data Assets Policy, this publication is available under a CC BY 4.0 license. We thank all funders who supported this work through their contributions to the CGIAR Trust Fund."
