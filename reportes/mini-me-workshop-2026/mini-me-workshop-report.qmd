@@ -9,13 +9,13 @@ author:
     affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
   - name: "Henry Juarez"
     affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
-  - name: "Leroy Mwanzia"
-    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
   - name: "Vilma Hualla"
     affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
   - name: "Victor Suarez"
     affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
   - name: "Christian Velasquez"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Leroy Mwanzia"
     affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
 date: 2026-11-30
 date-format: "D MMMM YYYY"
@@ -26,6 +26,10 @@ keywords: ["Artificial intelligence", "Data cleaning", "Capacity building", "Agr
 # so the summary, the cards, the chart and the text never contradict each other.
 data:
   attendees: 33
+  women: "45%"
+  women-n: 15
+  men: "55%"
+  men-n: 18
   answers-pre: 21
   answers-post: 26
   liked: "100%"
@@ -45,7 +49,7 @@ info:
   - label: Format
     value: "In person, delivered in Spanish"
   - label: Participants
-    value: "{{< meta data.attendees >}} attendees from {{< var cip.acronym >}} research and support units; {{< meta data.answers-post >}} answered the final survey"
+    value: "{{< meta data.attendees >}} attendees ({{< meta data.women >}} women, {{< meta data.men >}} men) from {{< var cip.acronym >}} research and support units; {{< meta data.answers-post >}} answered the final survey"
   - label: Organized by
     value: "{{< var cip.unit >}} unit, {{< var cip.acronym >}}"
   - label: Tools
@@ -53,7 +57,7 @@ info:
 
 abstract: |
   Preparing data before it can be analyzed takes up a large share of research time across CIP
-  programs. On 24 November 2026, the {{< var cip.unit >}} unit trained {{< meta data.attendees >}} CIP staff in Mini-Me,
+  programs. On 24 November 2026, the {{< var cip.unit >}} unit trained {{< meta data.attendees >}} CIP staff ({{< meta data.women >}} women and {{< meta data.men >}} men) in Mini-Me,
   an open-source AI harness it developed to help prepare, analyze and contextualize research
   data. During a five-hour, hands-on session held in Spanish, participants cleaned and analyzed a
   real multi-location potato yield trial, searched the literature and generated hypotheses with
@@ -164,7 +168,8 @@ responsible for the question, the data, the evidence and the interpretation.**
 
 The workshop took place on Tuesday 24 November 2026, from 8:10 to 13:00, in the CIP auditorium in
 Lima. It was held in person and in Spanish. {{< meta data.attendees >}} people signed the
-attendance list. They came from the genebank, biodiversity, regenerative agriculture, urban food
+attendance list, {{< meta data.women-n >}} women ({{< meta data.women >}}) and {{< meta data.men-n >}} men
+({{< meta data.men >}}). They came from the genebank, biodiversity, regenerative agriculture, urban food
 systems, genetics and crop improvement, digital strategy and communications teams, together with
 the {{< var cip.unit >}} facilitators. Participants brought their own laptops with Mini-Me
 Desktop installed and signed in to Ai2's Asta beforehand, so no setup time was needed on the day.
