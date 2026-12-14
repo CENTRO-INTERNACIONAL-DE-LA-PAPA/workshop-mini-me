@@ -54,7 +54,7 @@
   // El HTML ya trae el número final, así que sin JavaScript (o al imprimir) se ve igual.
   function contar(el) {
     const hasta = Number(el.dataset.hasta);
-    const formato = new Intl.NumberFormat("es-PE");
+    const formato = new Intl.NumberFormat(document.documentElement.lang.startsWith("en") ? "en-US" : "es-PE");
     const inicio = performance.now();
     const DURACION = 1400;
     function paso(t) {

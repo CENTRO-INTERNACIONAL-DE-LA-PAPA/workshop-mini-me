@@ -17,7 +17,7 @@
   document.querySelectorAll(".reveal .alianza").forEach((el) => {
     el.appendChild(plantilla.content.cloneNode(true));
     el.setAttribute("role", "img");
-    el.setAttribute("aria-label", "CIP en alianza con Ai2");
+    el.setAttribute("aria-label", document.documentElement.lang.startsWith("en") ? "CIP in partnership with Ai2" : "CIP en alianza con Ai2");
   });
 
   function actualizar() {

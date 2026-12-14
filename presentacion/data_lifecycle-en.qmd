@@ -1,0 +1,491 @@
+---
+title: "The data journey"
+subtitle: "How Mini-Me supports the data life cycle"
+author: "Digital & Data · CIP"
+date: 2026-11-24
+date-format: "D MMMM YYYY"
+lang: en
+format:
+  revealjs:
+    theme: [default, estilo.scss]
+    width: 1600
+    height: 900
+    margin: 0.03
+    center: false
+    transition: fade
+    background-transition: fade
+    slide-number: false
+    controls: false
+    progress: true
+    hash: true
+    embed-resources: true
+    include-after-body: [boceto.html, alianza.html]
+---
+
+## {.gancho}
+
+::: {.pregunta-grande}
+How much of your time goes into **preparing** data before you can analyze it?
+:::
+
+::: {.opciones}
+[✋ Less than half]{.op .fragment}
+[✋ About half]{.op .fragment}
+[✋ Almost all of it]{.op .fragment}
+:::
+
+::: {.fragment .remate-gancho}
+That is the time we want to give back to you today.
+:::
+
+::: notes
+**Opening (from memory):** "Before I show you anything, one question. Please raise your hand…"
+
+(~1 min) Read each option and ask for hands. Do not give numbers: let the room see its own answer.
+Close with the sentence on screen and go straight to the next slide.
+:::
+
+## In one sentence
+
+::: {.bluf}
+Mini-Me supports you from raw data to a report you can defend, **and you stay in control**.
+:::
+
+```{=html}
+<svg class="ciclo mapa" viewBox="0 0 1000 230" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Three stops: prepare, analyze and share">
+  <defs>
+    <filter id="aspero-m" filterUnits="userSpaceOnUse" x="-1000" y="-230" width="2000" height="460">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g class="fragment">
+    <g class="nodo prep" transform="translate(150 115)">
+      <circle r="82" class="trazo" filter="url(#aspero-m)"/>
+      <ellipse rx="84" ry="78" transform="rotate(-10)" class="trazo2" filter="url(#aspero-m)"/>
+      <text class="nombre" y="-8"><tspan class="num">1</tspan><tspan x="0" dy="38">Prepare</tspan></text>
+    </g>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 245 115 L 405 115" filter="url(#aspero-m)"/>
+    <g class="nodo anal" transform="translate(500 115)">
+      <circle r="82" class="trazo" filter="url(#aspero-m)"/>
+      <ellipse rx="84" ry="79" transform="rotate(8)" class="trazo2" filter="url(#aspero-m)"/>
+      <text class="nombre" y="-8"><tspan class="num">2</tspan><tspan x="0" dy="38">Analyze</tspan></text>
+    </g>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 595 115 L 755 115" filter="url(#aspero-m)"/>
+    <g class="nodo salida" transform="translate(850 115)">
+      <circle r="82" class="trazo" filter="url(#aspero-m)"/>
+      <ellipse rx="84" ry="78" transform="rotate(-6)" class="trazo2" filter="url(#aspero-m)"/>
+      <text class="nombre" y="-8"><tspan class="num">3</tspan><tspan x="0" dy="38">Share</tspan></text>
+    </g>
+  </g>
+</svg>
+```
+
+::: notes
+(~30 s) The whole message, right at the start. Then the three stops of the journey: they are the three
+messages we will repeat at the end. "Let's follow a researcher on this journey."
+:::
+
+## This is Isabel
+
+::: {.isabel}
+::: {.fragment}
+Isabel is a potato breeder at CIP.
+:::
+
+::: {.fragment}
+She comes back from the field with data from a trial:<br>
+[30 genotypes · 3 locations · 3 blocks]{.cifras}
+:::
+
+::: {.fragment .pregunta}
+Which genotypes yield the most… and do it **everywhere**?
+:::
+:::
+
+::: notes
+(~1 min) Introduce Isabel as someone who could be any one of you. She has a clear question
+and a file that has just arrived from the field. Today's whole story is the path between that
+file and an answer she can defend.
+:::
+
+## But before answering…
+
+```{=html}
+<div class="sucio-wrap">
+<table class="sucio">
+  <thead>
+    <tr><th>plot</th><th>genotype</th><th>location</th><th>altitude_m</th><th>yield_t_ha</th><th>planting_date</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>P-001</td><td>GEN-014</td><td>Huancayo</td><td>3250</td><td>28.4</td><td>2025-11-03</td></tr>
+    <tr><td>P-002</td><td>GEN-014</td><td class="fragment custom marca" data-fragment-index="1">HUANUCO</td><td>1950</td><td>31.2</td><td>2025-11-05</td></tr>
+    <tr><td>P-003</td><td>GEN-021</td><td class="fragment custom marca" data-fragment-index="1">Huánuco</td><td class="fragment custom marca" data-fragment-index="2">6398</td><td>24.9</td><td>2025-11-05</td></tr>
+    <tr><td>P-004</td><td>GEN-033</td><td>La Molina</td><td>240</td><td class="fragment custom marca" data-fragment-index="3">-12.4</td><td class="fragment custom marca" data-fragment-index="5">05/11/25</td></tr>
+    <tr class="fragment custom marca" data-fragment-index="4"><td>P-004</td><td>GEN-033</td><td>La Molina</td><td>240</td><td>-12.4</td><td>05/11/25</td></tr>
+    <tr><td>P-005</td><td>GEN-041</td><td>Huancayo</td><td>3250</td><td class="fragment custom marca" data-fragment-index="6">&nbsp;</td><td>2025-11-03</td></tr>
+  </tbody>
+</table>
+<ul class="notas-sucio">
+  <li class="fragment" data-fragment-index="1">the same place, written two ways</li>
+  <li class="fragment" data-fragment-index="2">meters… or feet?</li>
+  <li class="fragment" data-fragment-index="3">a negative yield</li>
+  <li class="fragment" data-fragment-index="4">the same row, twice</li>
+  <li class="fragment" data-fragment-index="5">dates in two formats</li>
+  <li class="fragment" data-fragment-index="6">a missing value</li>
+</ul>
+</div>
+<p class="remate fragment" data-fragment-index="7">Before answering her question, Isabel needs to be able to <strong>trust</strong> her data.</p>
+<p class="chico">Example data.</p>
+```
+
+::: notes
+(~1.5 min) Go click by click, asking the room what they see before you mark it. These are exactly
+the kinds of problems their datasets will have in the hands-on session. Close with the sentence about
+trust: it is the bridge to the cycle.
+:::
+
+## {.diagrama}
+
+```{=html}
+<svg class="ciclo" viewBox="0 0 1700 960" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Data life cycle: prepare (exploration, validation, cleaning), analyze (descriptive, diagnostic, predictive), report and share">
+  <defs>
+    <filter id="aspero" filterUnits="userSpaceOnUse" x="-1700" y="-960" width="3400" height="1920">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <path id="bucle" d="M 228 215 Q 270 188 312 215 L 448 215 Q 490 188 532 215 L 575 302 Q 380 440 185 302 Z"/>
+    <path id="eje-arriba" d="M 820 576 L 1640 346"/>
+    <path id="eje-abajo" d="M 832 620 L 1640 393"/>
+  </defs>
+
+  <!-- ====================== PREPARE ====================== -->
+
+  <!-- 1 · Exploration -->
+  <g class="fragment" data-fragment-index="1">
+    <g class="nodo prep" transform="translate(160 240)">
+      <circle r="70" class="trazo" filter="url(#aspero)"/>
+      <ellipse rx="72" ry="67" transform="rotate(-14)" class="trazo2" filter="url(#aspero)"/>
+      <text class="nombre" y="8">Exploration</text>
+      <g class="etiqueta" transform="translate(0 -102)"><rect/><text y="6">Mini-Me · exploration</text></g>
+    </g>
+  </g>
+
+  <!-- 2 · Validation -->
+  <g class="fragment" data-fragment-index="2">
+    <path class="flecha" pathLength="1" d="M 228 215 Q 270 188 312 215" filter="url(#aspero)"/>
+    <g class="nodo prep" transform="translate(380 240)">
+      <circle r="70" class="trazo" filter="url(#aspero)"/>
+      <ellipse rx="71" ry="68" transform="rotate(10)" class="trazo2" filter="url(#aspero)"/>
+      <text class="nombre" y="8">Validation</text>
+      <g class="etiqueta" transform="translate(0 -102)"><rect/><text y="6">Mini-Me · dictionary</text></g>
+    </g>
+  </g>
+
+  <!-- 3 · Cleaning -->
+  <g class="fragment" data-fragment-index="3">
+    <path class="flecha" pathLength="1" d="M 448 215 Q 490 188 532 215" filter="url(#aspero)"/>
+    <g class="nodo prep" transform="translate(600 240)">
+      <circle r="70" class="trazo" filter="url(#aspero)"/>
+      <ellipse rx="72" ry="66" transform="rotate(-6)" class="trazo2" filter="url(#aspero)"/>
+      <text class="nombre" y="8">Cleaning</text>
+      <g class="etiqueta" transform="translate(0 -102)"><rect/><text y="6">Mini-Me · cleaning</text></g>
+    </g>
+  </g>
+
+  <!-- 4 · back to validation -->
+  <g class="fragment" data-fragment-index="4">
+    <path class="flecha vuelta" pathLength="1" d="M 532 268 Q 490 295 448 268" filter="url(#aspero)"/>
+  </g>
+
+  <!-- 5 · back to exploration, and the cycle starts to turn -->
+  <g class="fragment" data-fragment-index="5">
+    <path class="flecha vuelta" pathLength="1" d="M 575 302 Q 380 440 185 302" filter="url(#aspero)"/>
+    <g class="fragment fade-out" data-fragment-index="8">
+      <circle r="8" class="viajero">
+        <animateMotion dur="5s" repeatCount="indefinite"><mpath href="#bucle"/></animateMotion>
+      </circle>
+    </g>
+  </g>
+
+  <!-- 6 · it is a cycle -->
+  <g class="prep fragment" data-fragment-index="6">
+    <rect class="caja" x="40" y="100" width="680" height="290" rx="24" filter="url(#aspero)"/>
+    <text class="rotulo-caja" x="58" y="84">Prepare the data</text>
+  </g>
+
+  <!-- 7 · first report: data quality -->
+  <g class="fragment" data-fragment-index="7">
+    <path class="flecha" pathLength="1" d="M 585 396 Q 640 570 698 684" filter="url(#aspero)"/>
+    <g class="nodo salida" transform="translate(740 730)">
+      <circle r="60" class="trazo" filter="url(#aspero)"/>
+      <ellipse rx="62" ry="57" transform="rotate(-12)" class="trazo2" filter="url(#aspero)"/>
+      <text class="nombre" y="8">Report</text>
+      <g class="etiqueta" transform="translate(165 0)"><rect/><text y="6">Mini-Me · report</text></g>
+    </g>
+  </g>
+
+  <!-- ====================== ANALYZE ====================== -->
+
+  <!-- 8 · Descriptive -->
+  <g class="anal fragment" data-fragment-index="8">
+    <path class="flecha doble" pathLength="1" d="M 726 260 L 774 260" filter="url(#aspero)"/>
+    <rect class="caja" x="780" y="20" width="900" height="620" rx="24" filter="url(#aspero)"/>
+    <text class="rotulo-caja" x="805" y="62">Analyze the data</text>
+    <text class="pregunta" x="900" y="280">What happened?</text>
+    <g class="nodo anal" transform="translate(900 380)">
+      <circle r="70" class="trazo" filter="url(#aspero)"/>
+      <ellipse rx="72" ry="67" transform="rotate(8)" class="trazo2" filter="url(#aspero)"/>
+      <text class="nombre" y="8">Descriptive</text>
+      <g class="etiqueta" transform="translate(0 98)"><rect/><text y="6">Mini-Me · exploratory analysis</text></g>
+    </g>
+  </g>
+
+  <!-- 9 · Diagnostic -->
+  <g class="fragment" data-fragment-index="9">
+    <path class="flecha" pathLength="1" d="M 969 359 Q 1005 340 1041 336" filter="url(#aspero)"/>
+    <text class="pregunta" x="1110" y="215">Why did it happen?</text>
+    <g class="nodo anal" transform="translate(1110 315)">
+      <circle r="70" class="trazo" filter="url(#aspero)"/>
+      <ellipse rx="71" ry="67" transform="rotate(-10)" class="trazo2" filter="url(#aspero)"/>
+      <text class="nombre" y="8">Diagnostic</text>
+      <g class="etiqueta" transform="translate(0 98)"><rect/><text y="6">Mini-Me · diagnostics</text></g>
+    </g>
+  </g>
+
+  <!-- 10 · Predictive -->
+  <g class="fragment" data-fragment-index="10">
+    <path class="flecha" pathLength="1" d="M 1179 294 Q 1215 275 1251 271" filter="url(#aspero)"/>
+    <text class="pregunta" x="1320" y="150">What will happen?</text>
+    <g class="nodo anal" transform="translate(1320 250)">
+      <circle r="70" class="trazo" filter="url(#aspero)"/>
+      <ellipse rx="72" ry="66" transform="rotate(14)" class="trazo2" filter="url(#aspero)"/>
+      <text class="nombre" y="8">Predictive</text>
+      <g class="etiqueta" transform="translate(0 98)"><rect/><text y="6">Mini-Me · prediction</text></g>
+    </g>
+  </g>
+
+  <!-- 11 · Prescriptive (bursts at step 16) -->
+  <g class="fragment" data-fragment-index="11">
+    <g class="fragment custom apaga" data-fragment-index="16">
+      <path class="flecha" pathLength="1" d="M 1389 229 Q 1425 210 1461 206" filter="url(#aspero)"/>
+    </g>
+    <g class="fragment custom estalla" data-fragment-index="16">
+      <text class="pregunta" x="1530" y="85">How do we make it happen?</text>
+      <g class="nodo" transform="translate(1530 185)">
+        <circle r="70" class="trazo" filter="url(#aspero)"/>
+        <ellipse rx="72" ry="67" transform="rotate(-8)" class="trazo2" filter="url(#aspero)"/>
+        <text class="nombre" y="8">Prescriptive</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- 12 · from information to optimization -->
+  <g class="valor fragment" data-fragment-index="12">
+    <path class="flecha" pathLength="1" d="M 820 590 L 1640 360" filter="url(#aspero)"/>
+    <text class="eje"><textPath href="#eje-arriba" startOffset="0%">Information</textPath></text>
+    <g class="fragment custom apaga" data-fragment-index="16">
+      <text class="eje eje-fin" text-anchor="end"><textPath href="#eje-arriba" startOffset="100%">Optimization</textPath></text>
+    </g>
+  </g>
+
+  <!-- 13–15 · hindsight, insight, foresight -->
+  <g class="fragment" data-fragment-index="13">
+    <text class="eje"><textPath href="#eje-abajo" startOffset="3%">Hindsight <tspan class="eje-en">· looking back</tspan></textPath></text>
+  </g>
+  <g class="fragment" data-fragment-index="14">
+    <text class="eje"><textPath href="#eje-abajo" startOffset="34%">Insight <tspan class="eje-en">· understanding</tspan></textPath></text>
+  </g>
+  <g class="fragment" data-fragment-index="15">
+    <text class="eje"><textPath href="#eje-abajo" startOffset="61%">Foresight <tspan class="eje-en">· looking ahead</tspan></textPath></text>
+  </g>
+
+  <!-- 16 · prescriptive bursts and leaves its shadow -->
+  <g class="fragment custom chispas" data-fragment-index="16">
+    <line x1="1614" y1="185" x2="1642" y2="185"/>
+    <line x1="1589" y1="244" x2="1609" y2="264"/>
+    <line x1="1530" y1="269" x2="1530" y2="297"/>
+    <line x1="1471" y1="244" x2="1451" y2="264"/>
+    <line x1="1446" y1="185" x2="1418" y2="185"/>
+    <line x1="1471" y1="126" x2="1451" y2="106"/>
+    <line x1="1530" y1="101" x2="1530" y2="73"/>
+    <line x1="1589" y1="126" x2="1609" y2="106"/>
+  </g>
+  <g class="fragment fantasma" data-fragment-index="16">
+    <circle cx="1530" cy="185" r="70"/>
+    <text x="1530" y="180">out of</text>
+    <text x="1530" y="202">scope</text>
+  </g>
+
+  <!-- 17 · the analysis also ends in a report -->
+  <g class="fragment" data-fragment-index="17">
+    <path class="flecha" pathLength="1" d="M 860 646 Q 822 666 794 692" filter="url(#aspero)"/>
+  </g>
+
+  <!-- 18 · share -->
+  <g class="fragment" data-fragment-index="18">
+    <path class="flecha" pathLength="1" d="M 740 792 L 740 828" filter="url(#aspero)"/>
+    <g class="nodo salida" transform="translate(740 892)">
+      <circle r="58" class="trazo" filter="url(#aspero)"/>
+      <ellipse rx="60" ry="55" transform="rotate(9)" class="trazo2" filter="url(#aspero)"/>
+      <text class="nombre" y="8">Share</text>
+      <g class="etiqueta humano" transform="translate(150 0)"><rect/><text y="6">you do this part</text></g>
+    </g>
+  </g>
+</svg>
+
+<div class="relato r-stack">
+  <div class="paso fragment fade-out" data-fragment-index="1">
+    <span class="kicker k-prep">The file</span>
+    Let's follow Isabel. It all starts with the file she brought back from the field.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="1">
+    <span class="kicker k-prep">Explore</span>
+    Isabel opens the file and, before changing anything, she looks: which columns are there? How many rows? What looks strange?
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="2">
+    <span class="kicker k-prep">Validate</span>
+    Then she compares it with what it <em>should</em> be: the data dictionary. Are the units correct? Are the values possible?
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="3">
+    <span class="kicker k-prep">Clean</span>
+    And she fixes things: she unifies the location names, removes the repeated row, converts feet to meters. Every decision is recorded.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="4">
+    <span class="kicker k-prep">Validate again</span>
+    Did it work? She validates again. Cleaning without checking just swaps one problem for another.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="5">
+    <span class="kicker k-prep">Look again</span>
+    Sometimes, while cleaning, something new appears… and she has to explore again.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="6">
+    <span class="kicker k-prep">A cycle</span>
+    It is not a straight line: it is a cycle. Isabel goes around it until she can <strong>trust</strong> her data.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="7">
+    <span class="kicker k-sal">First report</span>
+    And already there is something to tell: a data quality report. What was found and what was fixed.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="8">
+    <span class="kicker k-anal">Describe</span>
+    With reliable data, Isabel starts to analyze. First she describes: which genotypes yielded the most?
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="9">
+    <span class="kicker k-sal">✋ Question for the room</span>
+    Then she asks why. What matters more for yield: the genotype… or the location where it was planted?
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="10">
+    <span class="kicker k-anal">Predict</span>
+    Next she looks ahead: how will that genotype perform in a new location?
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="11">
+    <span class="kicker k-anal">Prescribe</span>
+    And the last step would be to decide: what do we do to make that happen?
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="12">
+    <span class="kicker k-anal">Each step adds value</span>
+    The further we go, the more value we get from the data: we move from <strong>information</strong> to <strong>optimization</strong>.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="13">
+    <span class="kicker k-anal">Look back</span>
+    Describing is looking back: understanding what already happened.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="14">
+    <span class="kicker k-anal">Understand</span>
+    Diagnosing and predicting give us insight: how things work, not just what happened.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="15">
+    <span class="kicker k-anal">Look ahead</span>
+    And with prediction we start to anticipate what comes next.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="16">
+    <span class="kicker k-anal">This is where we stop</span>
+    Mini-Me does not do prescriptive analysis. Today we stay with describing, understanding and anticipating.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="17">
+    <span class="kicker k-sal">Report</span>
+    From any stage of the analysis, the path ends in a report.
+  </div>
+  <div class="paso fragment" data-fragment-index="18">
+    <span class="kicker k-sal">Share</span>
+    And a report is meant to be presented: to the team, to partners, to decision-makers. That part belongs to Isabel.
+  </div>
+</div>
+```
+
+::: notes
+(~4.5 min) One click per step. The text in the box is the script; here are the points to stress.
+
+1. **Exploration.** A first look, without changing anything.
+2. **Validation.** The dictionary says what is possible: units, ranges, categories.
+3. **Cleaning.** Fix and record. Without a record, there is no way to defend the decision.
+4. **Back to validation.** Every cleaning step gets validated.
+5. **Back to exploration.** The green dot shows that this goes round; it is not linear.
+6. **"Prepare" box.** Point to the whole box: this is where most of the time goes, and where Mini-Me saves the most.
+7. **First report.** Already from the cleaning stage you can report on data quality.
+8. **Descriptive.** What happened?
+9. **Diagnostic.** Pause and take a show of hands: genotype or location? This is the attention peak
+   in the middle of the block. Answer: both matter, and mixing them up is the classic confounder.
+10. **Predictive.** What will happen?
+11. **Prescriptive.** How do we make it happen? Leave it on screen for a second.
+12. **Value arrow.** From information to optimization.
+13. **Hindsight:** looking back.
+14. **Insight:** understanding the mechanism.
+15. **Foresight:** anticipating.
+16. **Boom!** Mini-Me does not do prescriptive analysis. Say it naturally: it is a scope decision, not a shortcoming.
+17. **Report.** All the analysis flows into the report.
+18. **Share.** The label says "you do this part": AI speeds up the path, the scientist tells the story.
+:::
+
+## {.final}
+
+::: {.recap}
+Today you saw the whole journey:
+
+1. **Prepare**, until you can trust your data.
+2. **Analyze**, from *what happened* to *what will happen*.
+3. **Share**, the part that is yours.
+:::
+
+::: {.cierre .chico-cierre}
+AI speeds up the journey.
+[Isabel gives it direction.]{.segunda}
+:::
+
+::: {.fragment .envivo}
+Now, live: let's take this journey with Mini-Me →
+:::
+
+::: {.fragment .regalo}
+You take home: the manual, the prompts for each stage and the Data-Driven Document template.
+:::
+
+::: notes
+(~1 min) Repeat the three stops out loud: it is what people remember most. Closing sentence, then
+the call to action (live demo) and what they take home.
+
+**Likely questions**
+
+- *Does my data leave my computer?* Part of the processing happens in external AI
+  services. That is why today we use anonymized data, and CIP policy does not allow uploading
+  personal or confidential data.
+- *What if the AI makes a mistake?* Every result comes with the code, the files and the decisions, so
+  they can be reviewed. Checking is part of the method.
+- *Does it replace the statistician?* No. It speeds up repetitive tasks; the method and the
+  interpretation remain with the team.
+- *Does it work with my data?* It works with CSV and Excel. A data dictionary (units, ranges,
+  categories) improves the result a lot.
+- *How do I get access after the workshop?* [To complete: how to request access to Mini-Me from Digital & Data.]
+:::
+
+## {.logos}
+
+::: {.alianza}
+:::

@@ -1,0 +1,590 @@
+---
+title: "Mini-Me Workshop"
+subtitle: "Cleaning, curating and analyzing a potato yield trial in three locations"
+author: "Digital & Data · CIP"
+date: 2026-11-24
+date-format: "D MMMM YYYY"
+lang: en
+format:
+  revealjs:
+    theme: [default, estilo.scss]
+    width: 1600
+    height: 900
+    margin: 0.03
+    center: false
+    transition: fade
+    background-transition: fade
+    slide-number: false
+    controls: false
+    progress: true
+    hash: true
+    embed-resources: true
+    include-after-body: [boceto.html, alianza.html, mini-mes.html]
+---
+
+## What we will achieve today
+
+```{=html}
+<svg class="ciclo mapa flujo" viewBox="0 0 1400 330" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Five steps: create, load, diagnose, clean and analyze">
+  <defs>
+    <filter id="aspero-f1" filterUnits="userSpaceOnUse" x="-1400" y="-330" width="2800" height="660">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g class="fragment">
+    <g class="nodo prep" transform="translate(140 120)">
+      <circle r="92" class="trazo" filter="url(#aspero-f1)"/>
+      <ellipse rx="94" ry="88" transform="rotate(-10)" class="trazo2" filter="url(#aspero-f1)"/>
+      <text class="nombre" y="-8"><tspan class="num">1</tspan><tspan x="0" dy="38">Create</tspan></text>
+    </g>
+    <text class="pie" x="140" y="258">your project<tspan x="140" dy="28">in Mini-Me</tspan></text>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 242 120 L 318 120" filter="url(#aspero-f1)"/>
+    <g class="nodo prep" transform="translate(420 120)">
+      <circle r="92" class="trazo" filter="url(#aspero-f1)"/>
+      <ellipse rx="94" ry="89" transform="rotate(8)" class="trazo2" filter="url(#aspero-f1)"/>
+      <text class="nombre" y="-8"><tspan class="num">2</tspan><tspan x="0" dy="38">Load</tspan></text>
+    </g>
+    <text class="pie" x="420" y="258">a field<tspan x="420" dy="28">dataset</tspan></text>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 522 120 L 598 120" filter="url(#aspero-f1)"/>
+    <g class="nodo prep" transform="translate(700 120)">
+      <circle r="92" class="trazo" filter="url(#aspero-f1)"/>
+      <ellipse rx="94" ry="88" transform="rotate(-6)" class="trazo2" filter="url(#aspero-f1)"/>
+      <text class="nombre chica" y="-8"><tspan class="num">3</tspan><tspan x="0" dy="38">Diagnose</tspan></text>
+    </g>
+    <text class="pie" x="700" y="258">errors and<tspan x="700" dy="28">inconsistencies</tspan></text>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 802 120 L 878 120" filter="url(#aspero-f1)"/>
+    <g class="nodo prep" transform="translate(980 120)">
+      <circle r="92" class="trazo" filter="url(#aspero-f1)"/>
+      <ellipse rx="94" ry="89" transform="rotate(10)" class="trazo2" filter="url(#aspero-f1)"/>
+      <text class="nombre" y="-8"><tspan class="num">4</tspan><tspan x="0" dy="38">Clean</tspan></text>
+    </g>
+    <text class="pie" x="980" y="258">and get<tspan x="980" dy="28">a report</tspan></text>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 1082 120 L 1158 120" filter="url(#aspero-f1)"/>
+    <g class="nodo anal" transform="translate(1260 120)">
+      <circle r="92" class="trazo" filter="url(#aspero-f1)"/>
+      <ellipse rx="94" ry="88" transform="rotate(-8)" class="trazo2" filter="url(#aspero-f1)"/>
+      <text class="nombre" y="-8"><tspan class="num">5</tspan><tspan x="0" dy="38">Analyze</tspan></text>
+    </g>
+    <text class="pie" x="1260" y="258">with a yield<tspan x="1260" dy="28">ANOVA</tspan></text>
+  </g>
+</svg>
+```
+
+::: {.dato-base}
+Working dataset: `mejoramiento_dirty.csv` (breeding trial) · 30 genotypes in 3 locations · 274 rows, 33 variables
+:::
+
+::: notes
+Welcome. Present the goal of the workshop: use Mini-Me to go from a field dataset with errors to
+a statistical analysis, always checking what the AI does.
+:::
+
+## Before we start
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.checklist}
+- **Mini-Me Desktop** installed and signed in
+- **Taller Mini-me folder** on your Desktop, with `mejoramiento_dirty.csv` and the `datasets` folder
+- **Printed or PDF guide** to follow step by step
+:::
+:::
+
+::: {.column width="40%"}
+::: {.tarjeta .alerta}
+[Important]{.kicker-t}
+
+Always work from the folder on your **Desktop**.
+
+On institutional laptops, folders in `C:\` may not let you save files
+("read-only" or "no permission").
+:::
+:::
+::::
+
+## Get to know the Mini-Me screen
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/taller/pantalla-inicial.png){.captura fig-alt="Mini-Me Desktop start screen"}
+:::
+
+::: {.column width="35%"}
+::: {.lista-pantalla}
+- **Left:** Conversations and Projects
+- **Center:** the conversation; type at the bottom (Enter sends)
+- **Right:** Pinboard with the Mission of the work
+- **Shortcuts:** Dataverse, literature and **Clean and profile a file** (the one we will use)
+- Everything it produces is saved in **Documents**
+:::
+:::
+::::
+
+::: notes
+Show the three areas on screen. Stress that the third shortcut, "Clean and profile a file I
+drop here", is the one for the exercise.
+:::
+
+## Step 1 · Create the Taller_Mini-me project
+
+:::: {.columns}
+::: {.column width="44%"}
+::: {.pasos}
+1. Click the **Projects** tab
+2. Click **+ New Project**
+3. Type **Taller_Mini-me** and click **Create**
+4. A new conversation opens: **we will do everything there**
+:::
+:::
+
+::: {.column width="54%"}
+::: {.par-capturas}
+![](img/taller/pestana-projects.png){.captura fig-alt="Projects tab and New Project button"}
+
+![](img/taller/proyecto-creado.png){.captura .angosta fig-alt="Taller_Mini-me project created"}
+:::
+:::
+::::
+
+## Step 2 · Load the data file
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.pasos}
+1. Click **+** in the message bar (or drag the file in)
+2. Open **Desktop › Taller Mini-me**
+3. Choose **mejoramiento_dirty.csv** and click **Open**
+4. The file appears as a tag above the message bar
+:::
+:::
+
+::: {.column width="56%"}
+![](img/taller/archivo-adjunto.png){.captura fig-alt="File attached in the message bar"}
+
+::: {.tarjeta}
+[Where Mini-Me works]{.kicker-t}
+
+Each conversation saves its files in its own folder, inside **Documents › Mini-Me ›
+Taller_Mini-me**.
+:::
+:::
+::::
+
+## Before continuing · Review and approve commands
+
+:::: {.columns}
+::: {.column width="56%"}
+![](img/taller/aprobar-comandos.png){.captura fig-alt="RUN THIS ON YOUR MACHINE request"}
+:::
+
+::: {.column width="41%"}
+::: {.tabla-botones}
+| Button | What it does |
+|---|---|
+| **Approve** | Runs only this command |
+| **Reject** | Does not run it |
+| **Approve the rest of this turn** | Approves the commands in this reply |
+| **Approve everything…** | Approves the whole conversation (only with test data) |
+:::
+
+::: {.tarjeta .alerta}
+**Good practice:** read the code before approving. If you do not understand it, ask Mini-Me what
+it does.
+:::
+:::
+::::
+
+## Step 3 · Review, clean and standardize the data
+
+```{=html}
+<svg class="ciclo mapa flujo cajas" viewBox="0 0 1400 280" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Five instructions: structure, diagnosis, recommendations, report and cleaning">
+  <defs>
+    <filter id="aspero-f2" filterUnits="userSpaceOnUse" x="-1400" y="-280" width="2800" height="560">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g class="fragment">
+    <g class="caja-paso" transform="translate(20 30)">
+      <rect width="240" height="210" rx="18" class="trazo" filter="url(#aspero-f2)"/>
+      <text class="numero" x="120" y="62">01</text>
+      <text class="titulo" x="120" y="112">Structure</text>
+      <text class="desc" x="120" y="150">Rows, variables<tspan x="120" dy="26">and types</tspan></text>
+    </g>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 266 135 L 294 135" filter="url(#aspero-f2)"/>
+    <g class="caja-paso" transform="translate(300 30)">
+      <rect width="240" height="210" rx="18" class="trazo" filter="url(#aspero-f2)"/>
+      <text class="numero" x="120" y="62">02</text>
+      <text class="titulo" x="120" y="112">Diagnosis</text>
+      <text class="desc" x="120" y="150">Missing, duplicate<tspan x="120" dy="26">and impossible</tspan></text>
+    </g>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 546 135 L 574 135" filter="url(#aspero-f2)"/>
+    <g class="caja-paso" transform="translate(580 30)">
+      <rect width="240" height="210" rx="18" class="trazo" filter="url(#aspero-f2)"/>
+      <text class="numero" x="120" y="62">03</text>
+      <text class="titulo" x="120" y="112">Recommendations</text>
+      <text class="desc" x="120" y="150">How to fix<tspan x="120" dy="26">each problem</tspan></text>
+    </g>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 826 135 L 854 135" filter="url(#aspero-f2)"/>
+    <g class="caja-paso" transform="translate(860 30)">
+      <rect width="240" height="210" rx="18" class="trazo" filter="url(#aspero-f2)"/>
+      <text class="numero" x="120" y="62">04</text>
+      <text class="titulo" x="120" y="112">Report</text>
+      <text class="desc" x="120" y="150">Technical report<tspan x="120" dy="26">in .md and PDF</tspan></text>
+    </g>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 1106 135 L 1134 135" filter="url(#aspero-f2)"/>
+    <g class="caja-paso destacada" transform="translate(1140 30)">
+      <rect width="240" height="210" rx="18" class="trazo" filter="url(#aspero-f2)"/>
+      <text class="numero" x="120" y="62">05</text>
+      <text class="titulo" x="120" y="112">Cleaning</text>
+      <text class="desc" x="120" y="150">Curated dataset<tspan x="120" dy="26">in a new file</tspan></text>
+    </g>
+  </g>
+</svg>
+```
+
+::: {.dato-base}
+Send **one instruction at a time** and wait until it finishes. The full instructions are in the
+guide.
+:::
+
+::: notes
+Send one instruction at a time and wait until it finishes. The full instructions 01 to 05 are in
+the printed guide.
+:::
+
+## What we should find (01–02)
+
+:::: {.columns}
+::: {.column width="49%"}
+::: {.prompt-box .numerado .chico-p}
+[01]{.num-p} Review the structure and dimensions of this dataset: how many rows and variables it
+has, what type each variable is and what it represents.
+:::
+:::
+
+::: {.column width="49%"}
+::: {.prompt-box .numerado .chico-p}
+[02]{.num-p} Review the inconsistencies and incomplete data: missing values, duplicates,
+impossible values and unit errors.
+:::
+:::
+::::
+
+::: {.cifras-gancho .cifras-taller}
+::: {.cifra-bloque .fragment}
+[274]{.cifra .contador data-hasta="274"}
+[rows]{.cifra-label}
+:::
+
+::: {.cifra-bloque .fragment}
+[33]{.cifra .contador data-hasta="33"}
+[variables]{.cifra-label}
+:::
+
+::: {.cifra-bloque .fragment}
+[7]{.cifra .contador data-hasta="7"}
+[duplicate plots]{.cifra-label}
+:::
+
+::: {.cifra-bloque .fragment}
+[3–15%]{.cifra}
+[missing data]{.cifra-label}
+:::
+:::
+
+::: {.hallazgos .fragment}
+- **Design:** `rep = 0`, `rep = 4` (there are only 3 replicates) and 9 plots with no replicate
+- **Location:** altitudes from 10,551 to 13,346 "masl" (actually feet) and locations written in several ways
+- **Impossible values:** negatives (`ntp = −50`) and `ntp = 375` in a plot where 10 tubers were planted
+- **Scale:** yields ×1000 (kg/ha recorded as t/ha) and weights in pounds
+- **Names:** lower-case `añil papa` and codes with spaces create "false" genotypes
+:::
+
+::: notes
+Reference figures, calculated from the log of errors planted in the dataset. Each participant's
+Mini-Me report may count them slightly differently.
+:::
+
+## From recommendations to the curated dataset (03–05)
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.tarjeta}
+[Example recommendation (03)]{.kicker-t}
+
+- Standardize the three locations: **Ccasapata** (3,766 masl), **Ccollpaccasa** (4,068) and **La Victoria** (3,216)
+- Convert altitudes recorded in feet to meters
+- Convert weights in pounds back to kg and yields in kg/ha back to t/ha
+:::
+
+![](img/taller/informe-pdf.png){.captura fig-alt="Preview of the generated report"}
+:::
+
+::: {.column width="49%"}
+::: {.prompt-box .numerado .chico-p}
+[03]{.num-p} Give me data cleaning and standardization recommendations for each problem
+found.
+:::
+
+::: {.prompt-box .numerado .chico-p}
+[04]{.num-p} Generate a technical report in PDF with the diagnosis and the cleaning plan.
+:::
+
+::: {.prompt-box .numerado .chico-p}
+[05]{.num-p} Go ahead with standardizing and cleaning the data, following the
+recommendations. Save the curated dataset as a new file and do not modify the original.
+:::
+
+::: {.tarjeta .bien}
+[Expected result]{.kicker-t}
+
+- **267** unique plots, no duplicates
+- **3 locations** standardized, with their altitude in meters
+- Units corrected and derived variables recalculated
+- The original file **remains unchanged**
+:::
+:::
+::::
+
+## Step 4 · Find your files
+
+::: {.ruta}
+`Documents › Mini-Me › Taller_Mini-me › (folder with the conversation code)`
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+![](img/taller/carpeta-resultados.png){.captura fig-alt="Project results folder"}
+:::
+
+::: {.column width="39%"}
+::: {.lista-pantalla}
+- **mejoramiento_dirty.csv:** copy of the original
+- **.md report and reports folder:** technical report in PDF
+- **provenance.json and .authorship.jsonl:** record of what was done (traceability)
+:::
+:::
+::::
+
+## Step 5 · Which analyses can we do?
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.prompt-box .numerado .chico-p}
+[06]{.num-p} Using the curated dataset, suggest which analyses can be done. Which of the
+genotypes tested yields the most, on average and in each location?
+:::
+
+::: {.tabla-botones}
+| Rank | Genotype | Variety | Mean ttya (t/ha) |
+|---|---|---|---|
+| 1 | CIP701675 | Tarmeña | 31.7 |
+| 2 | CIP703168 | Puca Pishgush | 31.0 |
+| 3 | CIP705543 | Yana Warmi | 30.0 |
+| 4 | CIP704327 | Color Unckuna | 28.2 |
+| 5 | CIP702363 | Socco Huaccoto | 26.7 |
+:::
+
+[Reference: mean of the three locations, calculated on the clean dataset.]{.nota-chica}
+:::
+
+::: {.column width="39%"}
+::: {.prompt-box .numerado .chico-p}
+[07]{.num-p} Give me statistical analysis recommendations for this trial.
+:::
+
+::: {.analisis}
+[Recommended analyses (07)]{.kicker-t}
+
+1. **Combined ANOVA and mean comparison** [we do this one today]{.hoy}
+2. Stability: AMMI or GGE biplot
+3. Mixed models and BLUPs
+4. Correlation between traits
+5. Multi-trait selection index
+:::
+:::
+::::
+
+## Step 6 · ANOVA for adjusted yield (ttya)
+
+::: {.prompt-box .numerado .chico-p}
+[08]{.num-p} Run a combined ANOVA for adjusted yield (ttya) with the curated dataset:
+genotype (instn), location (locality) and their interaction, with replicate within each location
+as the block. Include the Tukey HSD test and a plot of each genotype's yield in the three
+locations.
+:::
+
+:::: {.columns}
+::: {.column width="60%"}
+::: {.tabla-botones}
+| Source | p | What it says |
+|---|---|---|
+| Location | < 0.001 | La Victoria yields twice as much as Ccasapata |
+| Genotype | < 0.001 | Some genotypes are better than others |
+| Genotype × location | < 0.001 | **The ranking changes with the location** |
+| Replicate (location) | 0.31 | The blocks do not differ |
+:::
+
+[Reference calculated on the clean dataset.]{.nota-chica}
+:::
+
+::: {.column width="37%"}
+::: {.tarjeta}
+[How to read it]{.kicker-t}
+
+- **p (genotype) < 0.05:** there are differences between genotypes
+- **p (interaction) < 0.05:** the best at one site is not the best at all sites
+- **Tukey:** same letter = no difference
+:::
+
+::: {.tarjeta .alerta}
+**Note:** Socco Huaccoto is 2nd in Ccollpaccasa and 13th in La Victoria. Would you recommend it?
+:::
+:::
+::::
+
+::: notes
+Group discussion: do the top places in the ranking (instruction 06) and in the ANOVA match? If the
+interaction is significant, is it better to recommend one genotype for all three locations or one per
+location? One Puca Pishgush plot reaches 60.7 t/ha in La Victoria, more than twice the mean
+of that location: is it real?
+:::
+
+## Step 7 · Literature review
+
+::: {.prompt-box .numerado .chico-p}
+[09]{.num-p} Search for information on potato yield in Junín and Huancavelica in the last 5 years.
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+![](img/taller/fuentes.png){.captura fig-alt="List of sources returned by Mini-Me, with warnings on citations without an identifier"}
+:::
+
+::: {.column width="45%"}
+::: {.tarjeta}
+[What you get back]{.kicker-t}
+
+- A summary with yield figures and their source
+- The list of **sources**, each with its link
+- A warning on each citation **without an identifier** or not found in Crossref
+:::
+
+::: {.tarjeta .alerta}
+[Check before you cite]{.kicker-t}
+
+In this test run, **33 of 79 sources** came from the model and not from a search. Open at
+least two and confirm that they exist.
+:::
+:::
+::::
+
+::: notes
+Allen AI tools section. The screenshot is from a test run with a search on
+Junín: the number of sources and the citations change in every run. Show the warning at the bottom of the
+list ("came from the model rather than from a search") and the Crossref warnings.
+:::
+
+## Step 7 · Theory generation
+
+::: {.prompt-box .numerado .chico-p}
+[10]{.num-p} Use the hypothesis_generator subagent to synthesize literature-based theories from
+the sources gathered so far.
+:::
+
+:::: {.columns}
+::: {.column width="31%"}
+![](img/taller/teorias-lista.png){.captura style="max-height: 470px;" fig-alt="List of theories generated in the Pinboard"}
+:::
+
+::: {.column width="27%"}
+![](img/taller/teoria-detalle.png){.captura style="max-height: 470px;" fig-alt="Detail of a theory: laws, predictions and what would refute it"}
+:::
+
+::: {.column width="38%"}
+::: {.tarjeta}
+[What each theory includes]{.kicker-t}
+
+- **Laws:** the mechanism it proposes
+- **Predictions** that have not yet been tested
+- **What would refute it**
+- Papers that support it and those that contradict it
+:::
+
+::: {.tarjeta .alerta}
+These are **hypotheses to test**, not results. What data would refute them?
+:::
+
+[Screenshots from a test run with an earlier trial: your theories will be different.]{.nota-chica}
+:::
+::::
+
+::: notes
+The theories appear in the Pinboard, on the right. Open one with "Show details" and read aloud
+one prediction and what would refute it. The screenshots come from a run with the earlier La
+Victoria trial (clone CIP303826.21), which is not in today's dataset.
+:::
+
+## From analysis to a presentation
+
+:::: {.columns}
+::: {.column width="62%"}
+::: {.rejilla-ppt}
+![](img/taller/ppt-ejemplo-1.png){.captura fig-alt="Title slide of the example presentation"}
+
+![](img/taller/ppt-ejemplo-2.png){.captura fig-alt="Comparison of the trial with the literature"}
+
+![](img/taller/ppt-ejemplo-3.png){.captura fig-alt="Question that gives rise to the theories"}
+
+![](img/taller/ppt-ejemplo-4.png){.captura fig-alt="Knowledge gaps: what still needs to be measured"}
+:::
+:::
+
+::: {.column width="35%"}
+::: {.tarjeta}
+[An example of the final product]{.kicker-t}
+
+With the analysis, the literature and the theories, Claude built an 11-slide presentation:
+the trial compared with the literature, six theories and what still needs to be measured.
+:::
+
+::: {.tarjeta .bien}
+[What it does well]{.kicker-t}
+
+- States that it is **preliminary** and made with AI
+- Marks which figures are **not from Junín**
+- Flags the **unverified** references
+:::
+
+[Example made with an earlier trial (La Victoria, 2016): its figures are not those of today's dataset.]{.nota-chica}
+:::
+::::
+
+::: notes
+Example of the end of the chain: data, literature, theories and a presentation to share. The
+presentation was made with the earlier La Victoria trial (61 clones, 2016), so the mean
+(13.3 t/ha) and the best clone (33.1 t/ha) do not match the three-location dataset. It serves as a
+bridge to the Mini-Me Challenge: each team finishes with a pitch.
+:::
+
+## {.logos .mini-me-final}
