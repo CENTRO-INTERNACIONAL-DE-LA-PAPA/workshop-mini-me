@@ -1,0 +1,683 @@
+---
+title: "From question to knowledge"
+subtitle: "How Ai2 tools help Isabel do research"
+author: "Digital & Data · CIP"
+date: 2026-11-24
+date-format: "D MMMM YYYY"
+lang: en
+format:
+  revealjs:
+    theme: [default, estilo.scss]
+    width: 1600
+    height: 900
+    margin: 0.03
+    center: false
+    transition: fade
+    background-transition: fade
+    slide-number: false
+    controls: false
+    progress: true
+    hash: true
+    embed-resources: true
+    include-after-body: [boceto.html, alianza.html]
+---
+
+## {.gancho}
+
+::: {.pregunta-grande .compacta}
+✋ How many scientific papers did you read in full last month?
+:::
+
+::: {.fragment .lectura}
+Let us take a single topic: genotype × environment interaction in potato.
+:::
+
+::: {.cifras-gancho}
+::: {.cifra-bloque .fragment}
+[224]{.cifra .contador data-hasta="224"}
+[papers on genotype × environment interaction in potato]{.cifra-label}
+:::
+
+::: {.cifra-bloque .fragment}
+[35,419]{.cifra .contador data-hasta="35419"}
+[papers on potato yield]{.cifra-label}
+:::
+
+::: {.cifra-bloque .fragment}
+[1,836]{.cifra .contador data-hasta="1836"}
+[published in 2025 alone]{.cifra-label}
+:::
+:::
+
+::: {.fragment .lectura}
+Reading one per hour, 8 hours a day: **almost 6 weeks** for a single topic, **almost a year**
+for what was published in 2025 and **almost 18 years** for all of it.
+:::
+
+::: {.fragment .remate-gancho}
+No human can read all of this. But a human can decide what matters.
+:::
+
+[Source: Semantic Scholar, Boolean search in title and abstract, accessed on 4 November 2026.]{.fuente}
+
+::: notes
+**Opening (from memory):** "One question before we start. Please raise your hand…"
+
+(~1.5 min) Ask for hands: one? five? ten? Then the figures, one per click, letting the
+counter finish. The arithmetic: 224 ÷ 8 = 28 working days; 1,836 ÷ 8 ≈ 230 working days;
+35,419 ÷ 8 ≈ 4,430 working days, about 18 years of 250 days.
+
+Exact queries (Semantic Scholar bulk search API):
+`("genotype by environment" | "genotype x environment" | "genotype-by-environment") + potato`,
+`potato + yield` and `potato + yield` with year 2025. If the numbers change before the workshop, update them.
+:::
+
+## In one sentence
+
+::: {.bluf}
+Ai2 tools read thousands of papers with you so that **you decide which ones matter**.
+:::
+
+```{=html}
+<svg class="ciclo mapa" viewBox="0 0 1000 230" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Three stops: search, read, propose and test">
+  <defs>
+    <filter id="aspero-m" filterUnits="userSpaceOnUse" x="-1000" y="-230" width="2000" height="460">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g class="fragment">
+    <g class="nodo inv" transform="translate(150 115)">
+      <circle r="82" class="trazo" filter="url(#aspero-m)"/>
+      <ellipse rx="84" ry="78" transform="rotate(-10)" class="trazo2" filter="url(#aspero-m)"/>
+      <text class="nombre" y="-8"><tspan class="num">1</tspan><tspan x="0" dy="38">Search</tspan></text>
+    </g>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 245 115 L 405 115" filter="url(#aspero-m)"/>
+    <g class="nodo inv" transform="translate(500 115)">
+      <circle r="82" class="trazo" filter="url(#aspero-m)"/>
+      <ellipse rx="84" ry="79" transform="rotate(8)" class="trazo2" filter="url(#aspero-m)"/>
+      <text class="nombre" y="-8"><tspan class="num">2</tspan><tspan x="0" dy="38">Read</tspan></text>
+    </g>
+  </g>
+  <g class="fragment">
+    <path class="flecha" pathLength="1" d="M 595 115 L 755 115" filter="url(#aspero-m)"/>
+    <g class="nodo inv" transform="translate(850 115)">
+      <circle r="82" class="trazo" filter="url(#aspero-m)"/>
+      <ellipse rx="84" ry="78" transform="rotate(-6)" class="trazo2" filter="url(#aspero-m)"/>
+      <text class="nombre" y="-24"><tspan class="num">3</tspan><tspan x="0" dy="36">Propose</tspan><tspan x="0" dy="32">and test</tspan></text>
+    </g>
+  </g>
+</svg>
+```
+
+::: notes
+(~30 s) The full message, right at the start, and the three stops: they are the three messages of the closing slide.
+"To see how, let us go back to Isabel."
+:::
+
+## {.diagrama auto-animate=true}
+
+```{=html}
+<svg class="ciclo estatico completo" data-id="ciclo" viewBox="0 0 1700 960" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Data lifecycle: prepare (exploration, validation, cleaning), analyze (descriptive, diagnostic, predictive), report and share">
+  <defs>
+    <filter id="aspero-a" filterUnits="userSpaceOnUse" x="-1700" y="-960" width="3400" height="1920">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <path id="eje-arriba-a" d="M 820 576 L 1640 346"/>
+    <path id="eje-abajo-a" d="M 832 620 L 1640 393"/>
+  </defs>
+
+
+  <!-- 1 · Exploración -->
+  <g>
+    <g class="nodo prep" transform="translate(160 240)">
+      <circle r="70" class="trazo" filter="url(#aspero-a)"/>
+      <ellipse rx="72" ry="67" transform="rotate(-14)" class="trazo2" filter="url(#aspero-a)"/>
+      <text class="nombre" y="8">Exploration</text>
+      <g class="etiqueta" transform="translate(0 -102)"><rect/><text y="6">Mini-Me · exploration</text></g>
+    </g>
+  </g>
+
+  <!-- 2 · Validación -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 228 215 Q 270 188 312 215" filter="url(#aspero-a)"/>
+    <g class="nodo prep" transform="translate(380 240)">
+      <circle r="70" class="trazo" filter="url(#aspero-a)"/>
+      <ellipse rx="71" ry="68" transform="rotate(10)" class="trazo2" filter="url(#aspero-a)"/>
+      <text class="nombre" y="8">Validation</text>
+      <g class="etiqueta" transform="translate(0 -102)"><rect/><text y="6">Mini-Me · dictionary</text></g>
+    </g>
+  </g>
+
+  <!-- 3 · Limpieza -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 448 215 Q 490 188 532 215" filter="url(#aspero-a)"/>
+    <g class="nodo prep" transform="translate(600 240)">
+      <circle r="70" class="trazo" filter="url(#aspero-a)"/>
+      <ellipse rx="72" ry="66" transform="rotate(-6)" class="trazo2" filter="url(#aspero-a)"/>
+      <text class="nombre" y="8">Cleaning</text>
+      <g class="etiqueta" transform="translate(0 -102)"><rect/><text y="6">Mini-Me · cleaning</text></g>
+    </g>
+  </g>
+
+  <!-- 4 · de vuelta a validar -->
+  <g>
+    <path class="flecha vuelta" pathLength="1" d="M 532 268 Q 490 295 448 268" filter="url(#aspero-a)"/>
+  </g>
+
+  <!-- 5 · de vuelta a explorar, y el ciclo empieza a girar -->
+  <g>
+    <path class="flecha vuelta" pathLength="1" d="M 575 302 Q 380 440 185 302" filter="url(#aspero-a)"/>
+  </g>
+
+  <!-- 6 · es un ciclo -->
+  <g class="prep">
+    <rect class="caja" x="40" y="100" width="680" height="290" rx="24" filter="url(#aspero-a)"/>
+    <text class="rotulo-caja" x="58" y="84">Prepare the data</text>
+  </g>
+
+  <!-- 7 · primer reporte: calidad de datos -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 585 396 Q 640 570 698 684" filter="url(#aspero-a)"/>
+    <g class="nodo salida" transform="translate(740 730)">
+      <circle r="60" class="trazo" filter="url(#aspero-a)"/>
+      <ellipse rx="62" ry="57" transform="rotate(-12)" class="trazo2" filter="url(#aspero-a)"/>
+      <text class="nombre" y="8">Report</text>
+      <g class="etiqueta" transform="translate(165 0)"><rect/><text y="6">Mini-Me · report</text></g>
+    </g>
+  </g>
+
+  <!-- ====================== ANALIZAR ====================== -->
+
+  <!-- 8 · Descriptivo -->
+  <g class="anal">
+    <path class="flecha doble" pathLength="1" d="M 726 260 L 774 260" filter="url(#aspero-a)"/>
+    <rect class="caja" x="780" y="20" width="900" height="620" rx="24" filter="url(#aspero-a)"/>
+    <text class="rotulo-caja" x="805" y="62">Analyze the data</text>
+    <text class="pregunta" x="900" y="280">What happened?</text>
+    <g class="nodo anal" transform="translate(900 380)">
+      <circle r="70" class="trazo" filter="url(#aspero-a)"/>
+      <ellipse rx="72" ry="67" transform="rotate(8)" class="trazo2" filter="url(#aspero-a)"/>
+      <text class="nombre" y="8">Descriptive</text>
+      <g class="etiqueta" transform="translate(0 98)"><rect/><text y="6">Mini-Me · exploratory analysis</text></g>
+    </g>
+  </g>
+
+  <!-- 9 · Diagnóstico -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 969 359 Q 1005 340 1041 336" filter="url(#aspero-a)"/>
+    <text class="pregunta" x="1110" y="215">Why did it happen?</text>
+    <g class="nodo anal" transform="translate(1110 315)">
+      <circle r="70" class="trazo" filter="url(#aspero-a)"/>
+      <ellipse rx="71" ry="67" transform="rotate(-10)" class="trazo2" filter="url(#aspero-a)"/>
+      <text class="nombre" y="8">Diagnostic</text>
+      <g class="etiqueta" transform="translate(0 98)"><rect/><text y="6">Mini-Me · diagnostics</text></g>
+    </g>
+  </g>
+
+  <!-- 10 · Predictivo -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 1179 294 Q 1215 275 1251 271" filter="url(#aspero-a)"/>
+    <text class="pregunta" x="1320" y="150">What will happen?</text>
+    <g class="nodo anal" transform="translate(1320 250)">
+      <circle r="70" class="trazo" filter="url(#aspero-a)"/>
+      <ellipse rx="72" ry="66" transform="rotate(14)" class="trazo2" filter="url(#aspero-a)"/>
+      <text class="nombre" y="8">Predictive</text>
+      <g class="etiqueta" transform="translate(0 98)"><rect/><text y="6">Mini-Me · prediction</text></g>
+    </g>
+  </g>
+
+  <!-- 11 · Prescriptivo (estalla en el 16) -->
+  <g>
+    <g opacity="0.25">
+      <path class="flecha" pathLength="1" d="M 1389 229 Q 1425 210 1461 206" filter="url(#aspero-a)"/>
+    </g>
+  </g>
+
+  <!-- 12 · de la información a la optimización -->
+  <g class="valor">
+    <path class="flecha" pathLength="1" d="M 820 590 L 1640 360" filter="url(#aspero-a)"/>
+    <text class="eje"><textPath href="#eje-arriba-a" startOffset="0%">Information</textPath></text>
+    <g opacity="0.25">
+      <text class="eje eje-fin" text-anchor="end"><textPath href="#eje-arriba-a" startOffset="100%">Optimization</textPath></text>
+    </g>
+  </g>
+
+  <!-- 13–15 · retrospectiva, comprensión, prospectiva -->
+  <g>
+    <text class="eje"><textPath href="#eje-abajo-a" startOffset="3%">Hindsight <tspan class="eje-en">· looking back</tspan></textPath></text>
+  </g>
+  <g>
+    <text class="eje"><textPath href="#eje-abajo-a" startOffset="34%">Insight <tspan class="eje-en">· understanding</tspan></textPath></text>
+  </g>
+  <g>
+    <text class="eje"><textPath href="#eje-abajo-a" startOffset="61%">Foresight <tspan class="eje-en">· looking ahead</tspan></textPath></text>
+  </g>
+
+  <!-- 16 · el prescriptivo explota y queda su sombra -->
+  <g class="fantasma">
+    <circle cx="1530" cy="185" r="70"/>
+    <text x="1530" y="180">out of</text>
+    <text x="1530" y="202">scope</text>
+  </g>
+
+  <!-- 17 · el análisis también termina en reporte -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 860 646 Q 822 666 794 692" filter="url(#aspero-a)"/>
+  </g>
+
+  <!-- 18 · comunicar -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 740 792 L 740 828" filter="url(#aspero-a)"/>
+    <g class="nodo salida" transform="translate(740 892)">
+      <circle r="58" class="trazo" filter="url(#aspero-a)"/>
+      <ellipse rx="60" ry="55" transform="rotate(9)" class="trazo2" filter="url(#aspero-a)"/>
+      <text class="nombre" y="8">Share</text>
+      <g class="etiqueta humano" transform="translate(150 0)"><rect/><text y="6">you do this part</text></g>
+    </g>
+  </g>
+  <!-- Lo que Isabel encontró en el diagnóstico -->
+  <circle class="foco" cx="1110" cy="315" r="90"/>
+</svg>
+
+<div class="relato">
+  <div class="paso">
+    <span class="kicker k-anal">Where we left off</span>
+    Isabel cleaned her data and, in the diagnostic step, found something: location matters as much as genotype. Is that normal? What does the science say? Remember: on her topic alone there are 224 papers.
+  </div>
+</div>
+```
+
+::: notes
+(~30 s) Connect with the opening question: the topic of the 224 papers is exactly Isabel's question.
+Reminder from the previous block: the full cycle, already drawn. Point to the highlighted
+diagnostic step: Isabel found something that her data alone cannot explain. That question opens this block.
+:::
+
+## {.diagrama auto-animate=true}
+
+```{=html}
+<svg class="ciclo estatico mini" data-id="ciclo" viewBox="0 0 1700 960" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Data lifecycle: prepare (exploration, validation, cleaning), analyze (descriptive, diagnostic, predictive), report and share">
+  <defs>
+    <filter id="aspero-b" filterUnits="userSpaceOnUse" x="-1700" y="-960" width="3400" height="1920">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <path id="eje-arriba-b" d="M 820 576 L 1640 346"/>
+    <path id="eje-abajo-b" d="M 832 620 L 1640 393"/>
+  </defs>
+
+
+  <!-- 1 · Exploración -->
+  <g>
+    <g class="nodo prep" transform="translate(160 240)">
+      <circle r="70" class="trazo" filter="url(#aspero-b)"/>
+      <ellipse rx="72" ry="67" transform="rotate(-14)" class="trazo2" filter="url(#aspero-b)"/>
+      <text class="nombre" y="8">Exploration</text>
+    </g>
+  </g>
+
+  <!-- 2 · Validación -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 228 215 Q 270 188 312 215" filter="url(#aspero-b)"/>
+    <g class="nodo prep" transform="translate(380 240)">
+      <circle r="70" class="trazo" filter="url(#aspero-b)"/>
+      <ellipse rx="71" ry="68" transform="rotate(10)" class="trazo2" filter="url(#aspero-b)"/>
+      <text class="nombre" y="8">Validation</text>
+    </g>
+  </g>
+
+  <!-- 3 · Limpieza -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 448 215 Q 490 188 532 215" filter="url(#aspero-b)"/>
+    <g class="nodo prep" transform="translate(600 240)">
+      <circle r="70" class="trazo" filter="url(#aspero-b)"/>
+      <ellipse rx="72" ry="66" transform="rotate(-6)" class="trazo2" filter="url(#aspero-b)"/>
+      <text class="nombre" y="8">Cleaning</text>
+    </g>
+  </g>
+
+  <!-- 4 · de vuelta a validar -->
+  <g>
+    <path class="flecha vuelta" pathLength="1" d="M 532 268 Q 490 295 448 268" filter="url(#aspero-b)"/>
+  </g>
+
+  <!-- 5 · de vuelta a explorar, y el ciclo empieza a girar -->
+  <g>
+    <path class="flecha vuelta" pathLength="1" d="M 575 302 Q 380 440 185 302" filter="url(#aspero-b)"/>
+  </g>
+
+  <!-- 6 · es un ciclo -->
+  <g class="prep">
+    <rect class="caja" x="40" y="100" width="680" height="290" rx="24" filter="url(#aspero-b)"/>
+    <text class="rotulo-caja" x="58" y="84">Prepare the data</text>
+  </g>
+
+  <!-- 7 · primer reporte: calidad de datos -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 585 396 Q 640 570 698 684" filter="url(#aspero-b)"/>
+    <g class="nodo salida" transform="translate(740 730)">
+      <circle r="60" class="trazo" filter="url(#aspero-b)"/>
+      <ellipse rx="62" ry="57" transform="rotate(-12)" class="trazo2" filter="url(#aspero-b)"/>
+      <text class="nombre" y="8">Report</text>
+    </g>
+  </g>
+
+  <!-- ====================== ANALIZAR ====================== -->
+
+  <!-- 8 · Descriptivo -->
+  <g class="anal">
+    <path class="flecha doble" pathLength="1" d="M 726 260 L 774 260" filter="url(#aspero-b)"/>
+    <rect class="caja" x="780" y="20" width="900" height="620" rx="24" filter="url(#aspero-b)"/>
+    <text class="rotulo-caja" x="805" y="62">Analyze the data</text>
+    <text class="pregunta" x="900" y="280">What happened?</text>
+    <g class="nodo anal" transform="translate(900 380)">
+      <circle r="70" class="trazo" filter="url(#aspero-b)"/>
+      <ellipse rx="72" ry="67" transform="rotate(8)" class="trazo2" filter="url(#aspero-b)"/>
+      <text class="nombre" y="8">Descriptive</text>
+    </g>
+  </g>
+
+  <!-- 9 · Diagnóstico -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 969 359 Q 1005 340 1041 336" filter="url(#aspero-b)"/>
+    <text class="pregunta" x="1110" y="215">Why did it happen?</text>
+    <g class="nodo anal" transform="translate(1110 315)">
+      <circle r="70" class="trazo" filter="url(#aspero-b)"/>
+      <ellipse rx="71" ry="67" transform="rotate(-10)" class="trazo2" filter="url(#aspero-b)"/>
+      <text class="nombre" y="8">Diagnostic</text>
+    </g>
+  </g>
+
+  <!-- 10 · Predictivo -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 1179 294 Q 1215 275 1251 271" filter="url(#aspero-b)"/>
+    <text class="pregunta" x="1320" y="150">What will happen?</text>
+    <g class="nodo anal" transform="translate(1320 250)">
+      <circle r="70" class="trazo" filter="url(#aspero-b)"/>
+      <ellipse rx="72" ry="66" transform="rotate(14)" class="trazo2" filter="url(#aspero-b)"/>
+      <text class="nombre" y="8">Predictive</text>
+    </g>
+  </g>
+
+  <!-- 11 · Prescriptivo (estalla en el 16) -->
+  <g>
+    <g opacity="0.25">
+      <path class="flecha" pathLength="1" d="M 1389 229 Q 1425 210 1461 206" filter="url(#aspero-b)"/>
+    </g>
+  </g>
+
+  <!-- 12 · de la información a la optimización -->
+  <g class="valor">
+    <path class="flecha" pathLength="1" d="M 820 590 L 1640 360" filter="url(#aspero-b)"/>
+    <text class="eje"><textPath href="#eje-arriba-b" startOffset="0%">Information</textPath></text>
+    <g opacity="0.25">
+      <text class="eje eje-fin" text-anchor="end"><textPath href="#eje-arriba-b" startOffset="100%">Optimization</textPath></text>
+    </g>
+  </g>
+
+  <!-- 13–15 · retrospectiva, comprensión, prospectiva -->
+  <g>
+    <text class="eje"><textPath href="#eje-abajo-b" startOffset="3%">Hindsight <tspan class="eje-en">· looking back</tspan></textPath></text>
+  </g>
+  <g>
+    <text class="eje"><textPath href="#eje-abajo-b" startOffset="34%">Insight <tspan class="eje-en">· understanding</tspan></textPath></text>
+  </g>
+  <g>
+    <text class="eje"><textPath href="#eje-abajo-b" startOffset="61%">Foresight <tspan class="eje-en">· looking ahead</tspan></textPath></text>
+  </g>
+
+  <!-- 16 · el prescriptivo explota y queda su sombra -->
+  <g class="fantasma">
+    <circle cx="1530" cy="185" r="70"/>
+    <text x="1530" y="180">out of</text>
+    <text x="1530" y="202">scope</text>
+  </g>
+
+  <!-- 17 · el análisis también termina en reporte -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 860 646 Q 822 666 794 692" filter="url(#aspero-b)"/>
+  </g>
+
+  <!-- 18 · comunicar -->
+  <g>
+    <path class="flecha" pathLength="1" d="M 740 792 L 740 828" filter="url(#aspero-b)"/>
+    <g class="nodo salida" transform="translate(740 892)">
+      <circle r="58" class="trazo" filter="url(#aspero-b)"/>
+      <ellipse rx="60" ry="55" transform="rotate(9)" class="trazo2" filter="url(#aspero-b)"/>
+      <text class="nombre" y="8">Share</text>
+    </g>
+  </g>
+</svg>
+
+<svg class="ciclo capa" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Research cycle: question, search literature, read in depth, hypothesis and analyze data, connected to the data cycle">
+  <defs>
+    <filter id="aspero-c" filterUnits="userSpaceOnUse" x="-1600" y="-900" width="3200" height="1800">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 1 · Pregunta -->
+  <g class="fragment" data-fragment-index="1">
+    <g class="nodo inv" transform="translate(150 655)">
+      <circle r="64" class="trazo" filter="url(#aspero-c)"/>
+      <ellipse rx="66" ry="61" transform="rotate(-12)" class="trazo2" filter="url(#aspero-c)"/>
+      <text class="nombre" y="8">Question</text>
+      <g class="etiqueta humano" transform="translate(0 -94)"><rect/><text y="6">you bring this</text></g>
+    </g>
+  </g>
+
+  <!-- 2 · Buscar literatura -->
+  <g class="fragment" data-fragment-index="2">
+    <path class="flecha" pathLength="1" d="M 218 655 L 392 655" filter="url(#aspero-c)"/>
+    <g class="nodo inv" transform="translate(460 655)">
+      <circle r="64" class="trazo" filter="url(#aspero-c)"/>
+      <ellipse rx="66" ry="62" transform="rotate(9)" class="trazo2" filter="url(#aspero-c)"/>
+      <text class="nombre" y="-4">Search<tspan x="0" dy="28">literature</tspan></text>
+      <g class="etiqueta asta" transform="translate(0 -94)"><rect/><text y="6">Asta · Paper Finder</text></g>
+    </g>
+  </g>
+
+  <!-- 3 · Leer a fondo -->
+  <g class="fragment" data-fragment-index="3">
+    <path class="flecha" pathLength="1" d="M 518 622 Q 615 590 712 622" filter="url(#aspero-c)"/>
+    <g class="nodo inv" transform="translate(770 655)">
+      <circle r="64" class="trazo" filter="url(#aspero-c)"/>
+      <ellipse rx="66" ry="61" transform="rotate(-7)" class="trazo2" filter="url(#aspero-c)"/>
+      <text class="nombre" y="-4">Read<tspan x="0" dy="28">in depth</tspan></text>
+      <g class="etiqueta asta" transform="translate(0 -94)"><rect/><text y="6">Asta · PDF Librarian</text></g>
+    </g>
+  </g>
+
+  <!-- 4 · Hipótesis (solo demostración) -->
+  <g class="fragment" data-fragment-index="4">
+    <path class="flecha" pathLength="1" d="M 828 622 Q 925 590 1022 622" filter="url(#aspero-c)"/>
+    <g class="nodo inv demo" transform="translate(1080 655)">
+      <circle r="64" class="trazo" filter="url(#aspero-c)"/>
+      <text class="nombre" y="8">Hypothesis</text>
+      <g class="etiqueta asta" transform="translate(0 -94)"><rect/><text y="6">Theorizer (demo)</text></g>
+    </g>
+  </g>
+
+  <!-- 5 · si no hay sustento, de vuelta a la literatura -->
+  <g class="fragment" data-fragment-index="5">
+    <path class="flecha vuelta" pathLength="1" d="M 1050 712 Q 770 800 490 712" filter="url(#aspero-c)"/>
+  </g>
+
+  <!-- 6 · Analizar datos -->
+  <g class="fragment" data-fragment-index="6">
+    <path class="flecha" pathLength="1" d="M 1138 622 Q 1270 570 1342 622" filter="url(#aspero-c)"/>
+    <g class="nodo inv" transform="translate(1400 655)">
+      <circle r="64" class="trazo" filter="url(#aspero-c)"/>
+      <ellipse rx="66" ry="62" transform="rotate(11)" class="trazo2" filter="url(#aspero-c)"/>
+      <text class="nombre" y="-4">Analyze<tspan x="0" dy="28">data</tspan></text>
+    </g>
+  </g>
+
+  <!-- 7 · si no sabe por dónde empezar: AutoDiscovery -->
+  <g class="fragment" data-fragment-index="7">
+    <g class="etiqueta asta" transform="translate(1400 750)"><rect/><text y="6">AutoDiscovery</text></g>
+  </g>
+
+  <!-- 7 · los dos viajes se encuentran -->
+  <g class="fragment" data-fragment-index="8">
+    <g class="fragment fade-out" data-fragment-index="10">
+      <rect class="foco-caja" x="1122" y="22" width="466" height="326" rx="16"/>
+    </g>
+    <path class="flecha" pathLength="1" d="M 1400 589 L 1400 352" filter="url(#aspero-c)"/>
+    <text class="nota-flecha" x="1414" y="480">with Mini-Me</text>
+  </g>
+
+  <!-- 8 · los datos pueden obligar a replantear -->
+  <g class="fragment" data-fragment-index="9">
+    <path class="flecha vuelta" pathLength="1" d="M 1352 700 Q 1231 765 1110 712" filter="url(#aspero-c)"/>
+  </g>
+
+  <!-- 9 · es otro ciclo -->
+  <g class="inv fragment" data-fragment-index="10">
+    <rect class="caja" x="30" y="520" width="1540" height="290" rx="24" filter="url(#aspero-c)"/>
+    <text class="rotulo-caja" x="48" y="506">Research</text>
+  </g>
+
+  <!-- 10 · la investigación también se reporta -->
+  <g class="fragment" data-fragment-index="11">
+    <path class="flecha" pathLength="1" d="M 1010 518 Q 1020 420 1079 392" filter="url(#aspero-c)"/>
+  </g>
+
+  <!-- 11 · generación de conocimiento -->
+  <g class="fragment" data-fragment-index="12">
+    <path class="flecha" pathLength="1" d="M 1141 461 L 1182 448" filter="url(#aspero-c)"/>
+    <g class="nodo final" transform="translate(1250 430)">
+      <circle r="66" class="trazo" filter="url(#aspero-c)"/>
+      <ellipse rx="68" ry="63" transform="rotate(-9)" class="trazo2" filter="url(#aspero-c)"/>
+      <text class="nombre chica" y="-4">Knowledge<tspan x="0" dy="26">generation</tspan></text>
+    </g>
+  </g>
+</svg>
+
+<div class="relato arriba r-stack">
+  <div class="paso fragment fade-out" data-fragment-index="1">
+    <span class="kicker k-inv">A new journey</span>
+    To answer, Isabel has to look beyond her own files and into what is already known: the literature.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="1">
+    <span class="kicker k-inv">Ask</span>
+    It all starts with a clear question: why does yield change so much from one location to another?
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="2">
+    <span class="kicker k-inv">Search</span>
+    Paper Finder searches millions of papers for the ones that answer her question, and explains why each one matters.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="3">
+    <span class="kicker k-inv">Read in depth</span>
+    Isabel chooses the most relevant ones. PDF Librarian reads them with her and finds the passages that answer her question.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="4">
+    <span class="kicker k-inv">Propose</span>
+    With that evidence, Theorizer proposes hypotheses: explanations that can be tested.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="5">
+    <span class="kicker k-inv">Read again</span>
+    A hypothesis has no support? Go back to the literature.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="6">
+    <span class="kicker k-inv">Test</span>
+    A good hypothesis is tested with data.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="7">
+    <span class="kicker k-inv">Where do I start?</span>
+    And what if Isabel does not know where to start the analysis? AutoDiscovery explores the data on its own and suggests what is worth looking at.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="8">
+    <span class="kicker k-anal">The journeys meet</span>
+    And here the two paths join: testing a hypothesis means going back to the data cycle we already know, with Mini-Me.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="9">
+    <span class="kicker k-inv">Rethink</span>
+    The data can confirm the hypothesis… or show that it needs to be rethought.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="10">
+    <span class="kicker k-inv">Another cycle</span>
+    Ask, read, propose and test: Isabel repeats the cycle until she has a solid answer.
+  </div>
+  <div class="paso fragment fade-in-then-out" data-fragment-index="11">
+    <span class="kicker k-sal">Report</span>
+    What she learns from the literature also goes into the report, with citations that anyone can check.
+  </div>
+  <div class="paso fragment" data-fragment-index="12">
+    <span class="kicker k-sal">Knowledge</span>
+    When the data and the literature tell the same story, and that story is communicated, knowledge is generated.
+  </div>
+</div>
+```
+
+::: notes
+(~4 min) The data cycle shrinks and stays at the top as a map. One click per step:
+
+1. **Question.** Isabel brings it, not the AI.
+2. **Search literature.** First exercise of the block: Paper Finder, from Asta. Go back to the 224: here they become a handful.
+3. **Read in depth.** Second exercise: PDF Librarian, from Asta, with open-access PDFs, already downloaded.
+4. **Hypothesis.** Theorizer, demonstration only. These are proposals to test, not conclusions.
+5. **Back to the literature.** With no support, search again.
+6. **Analyze data.**
+7. **AutoDiscovery.** For when you do not know where to start: it explores the data and suggests what to look at.
+   Whatever it finds must also be verified.
+8. **The journeys meet.** Point to the highlighted box: the analysis is done by the Mini-Me data cycle.
+9. **Back to the hypothesis.** The data can also correct us.
+10. **"Research" box.** It is a cycle, just like preparing the data.
+11. **Report.** The literature goes into the same report, with citations.
+12. **Knowledge generation.** It is where both journeys end, and it is what participants will deliver in the hands-on session: the Data-Driven Document.
+:::
+
+## {.final}
+
+::: {.recap}
+Today you saw how to do research with AI:
+
+1. **Search**: from thousands of papers to the few that matter.
+2. **Read** in depth, with the evidence in view.
+3. **Propose and test** with data: with Mini-Me or, if you do not know where to start, with AutoDiscovery.
+:::
+
+::: {.cierre .chico-cierre}
+AI searches, reads and proposes.
+[Isabel decides what counts as evidence.]{.segunda}
+:::
+
+::: {.fragment .envivo}
+Now, live: let us search the literature with Asta →
+:::
+
+::: {.fragment .regalo}
+You take home: the search and reading prompts, and the workshop's open-access PDFs to keep practicing.
+:::
+
+::: notes
+(~1 min) Repeat the three stops, the closing sentence, the call to action and what they take home.
+
+**Likely questions**
+
+- *Does it make up citations?* Paper Finder returns real papers indexed in Semantic Scholar, with
+  a link. Even so, you need to open and read what is cited.
+- *Does it read paywalled papers?* It searches the whole index, but it only reads in depth the PDFs you give it
+  or open-access ones.
+- *Are Theorizer's hypotheses reliable?* They are proposals to be tested, not
+  conclusions. That is why the next step is to test them with data.
+- *Can I upload my own PDFs?* Yes, if you have the right to use them. Do not upload confidential documents
+  or unpublished research.
+- *Does it cover literature in other languages, such as Hindi?* [Check before the workshop: coverage of
+  non-English journals in Semantic Scholar.]
+:::
+
+## {.logos}
+
+::: {.alianza}
+:::

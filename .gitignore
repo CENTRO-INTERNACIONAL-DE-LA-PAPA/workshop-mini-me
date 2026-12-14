@@ -31,6 +31,9 @@ presentacion/*.html
 !presentacion/data_lifecycle.html
 !presentacion/taller.html
 !presentacion/investigacion.html
+!presentacion/data_lifecycle-en.html
+!presentacion/taller-en.html
+!presentacion/investigacion-en.html
 presentacion/*_files/
 presentacion/.quarto/
 
