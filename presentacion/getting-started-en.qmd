@@ -1,0 +1,78 @@
+---
+title: "Getting started"
+subtitle: "Set up Mini-Me in two steps"
+author: "Digital & Data · CIP"
+date: 2026-12-15
+date-format: "D MMMM YYYY"
+lang: en
+format:
+  revealjs:
+    theme: [default, estilo.scss]
+    width: 1600
+    height: 900
+    margin: 0.03
+    center: false
+    transition: fade
+    background-transition: fade
+    slide-number: false
+    controls: false
+    progress: true
+    hash: true
+    embed-resources: true
+    include-after-body: [boceto.html, alianza.html, mini-mes.html]
+---
+
+## Step 1 · Connect your AI model
+
+:::: {.columns}
+::: {.column width="58%"}
+![](img/getting-started/models_keys.png){.captura .alta fig-alt="Models & keys screen in Settings, with the providers and the default AI model"}
+:::
+
+::: {.column width="3%"}
+:::
+
+::: {.column width="37%"}
+::: {.subpaso}
+Go to Settings › Models & keys
+:::
+
+::: {.pasos}
+1. Find your provider and add your own **API key**
+2. Under **Defaults**, set the **AI model** you want to use
+:::
+:::
+::::
+
+::: notes
+First the API key in its provider; once that is set up, the AI model. Type the model ID exactly as the
+provider lists it.
+:::
+
+## Step 2 · Connect your accounts
+
+:::: {.columns}
+::: {.column width="58%"}
+![](img/getting-started/accounts.png){.captura .alta fig-alt="Accounts screen in Settings, with the Ai2 account and the Typesafe API key"}
+:::
+
+::: {.column width="3%"}
+:::
+
+::: {.column width="37%"}
+::: {.subpaso}
+Go to Settings › Accounts
+:::
+
+::: {.pasos}
+1. Sign in to **Ai2** to use Asta’s services
+2. Add your **Typesafe** API key, so Mini-Me can choose the right Mini-Me for you
+:::
+:::
+::::
+
+::: notes
+Researcher and Theorist use Asta’s services. Typesafe chooses a Mini-Me when you do not mention one.
+:::
+
+## {.logos .mini-me-final}

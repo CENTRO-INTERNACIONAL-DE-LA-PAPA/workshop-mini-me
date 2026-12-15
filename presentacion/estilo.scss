@@ -112,7 +112,7 @@ $link-color: $cip-azul;
   .por { font-size: 96px; }
 }
 
-// ---------------------------------------------------------------- final del taller (mini-mes.html)
+// ---------------------------------------------------------------- final con los mini-mes (mini-mes.html)
 // Solo el logo mini-me, grande, y los mini-mes cayendo hasta el piso (sin la alianza CIP × Ai2).
 .reveal .slides section.mini-me-final {
   height: 100%;
@@ -740,6 +740,7 @@ svg.ciclo {
   box-shadow: 6px 7px 0 rgba(46, 52, 57, 0.14);
 
   &.angosta { max-width: 42%; }
+  &.alta { max-height: 650px; }
   &.centrada { margin: 18px auto 0; max-height: 600px; }
 }
 .reveal .columns img.captura + img.captura,
@@ -962,7 +963,7 @@ svg.ciclo {
 }
 
 // ---------------------------------------------------------------- qué es Mini-Me
-// Slides de introducción y de visión del taller. Los iconos y fotos están en img/what-is-mini-me; los avatares, en img/mini-mes.
+// Slides de intro-mini-me.qmd. Los iconos y fotos están en img/what-is-mini-me; los avatares, en img/mini-mes.
 
 // Tres ideas en columnas, con su icono.
 .ideas {
@@ -1084,7 +1085,7 @@ svg.ciclo.como {
   }
 }
 
-// Visión: cinco hitos que se alternan arriba y abajo de una línea.
+// Visión: seis hitos que se alternan arriba y abajo de una línea.
 .vision {
   position: relative;
   height: 620px;
@@ -1123,8 +1124,8 @@ svg.ciclo.como {
   &:nth-child(odd)::before { top: 0; }
   &:nth-child(even)::before { bottom: 0; }
 
-  @for $i from 1 through 5 {
-    &:nth-child(#{$i}) { left: ($i - 1) * 290px; }
+  @for $i from 1 through 6 {
+    &:nth-child(#{$i}) { left: ($i - 1) * 236px; }
   }
 }
 .asterisco { color: $cip-tierra; }

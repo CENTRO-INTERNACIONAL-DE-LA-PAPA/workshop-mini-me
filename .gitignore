@@ -35,6 +35,10 @@ presentacion/*.html
 !presentacion/data_lifecycle-en.html
 !presentacion/taller-en.html
 !presentacion/investigacion-en.html
+!presentacion/intro-mini-me.html
+!presentacion/intro-mini-me-en.html
+!presentacion/getting-started.html
+!presentacion/getting-started-en.html
 presentacion/*_files/
 presentacion/.quarto/
 
