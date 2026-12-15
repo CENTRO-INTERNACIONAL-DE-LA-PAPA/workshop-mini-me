@@ -677,6 +677,75 @@ You take home: the search and reading prompts, and the workshop's open-access PD
   non-English journals in Semantic Scholar.]
 :::
 
+## Step 7 · Search the literature (09)
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/taller/researcher.png){.captura fig-alt="Researcher reply with a list of papers: title, authors, journal, year and a quote from each one"}
+
+[Type `@` in the message box to pick the Mini-Me. Researcher and Theorist need your Ai2 sign-in: Settings › Accounts.]{.nota-chica}
+:::
+
+::: {.column width="42%"}
+::: {.prompt-box .numerado .chico-p}
+[09]{.num-p} [@Researcher]{.mm} Potato yield in Junín and Huancavelica in the last 5 years.
+:::
+
+::: {.tarjeta}
+[What Researcher returns]{.kicker-t}
+
+- How many papers it found, and whether any is a **perfect match**
+- For each one: title, authors, journal and year
+- A **quote** from the paper, and the title as a link to open it
+:::
+
+::: {.tarjeta .alerta}
+**Check before you cite.** Open at least two papers and confirm that they say what Mini-Me reports.
+:::
+:::
+::::
+
+::: notes
+Ai2 tools section: Researcher uses Ai2's Paper Finder, with your Ai2 account. In the test run it
+found 15 relevant papers and 50 others, with no perfect match: point out that not every paper is
+about Junín or Huancavelica. Researcher only searches: ask it for new papers, not about earlier
+results.
+:::
+
+## Step 7 · Generate theories (10)
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/taller/theorist.png){.captura fig-alt="Theorist reply: 4 theories formed from 46 papers, with the first theory open in plain language"}
+:::
+
+::: {.column width="42%"}
+::: {.prompt-box .numerado .chico-p}
+[10]{.num-p} [@Theorist]{.mm} What explains the differences in potato yield between locations in
+the highlands of Junín and Huancavelica?
+:::
+
+::: {.tarjeta}
+[What Theorist returns]{.kicker-t}
+
+- Numbered theories, in **Plain language** or **Technical** wording
+- The statements of each theory, with their evidence
+- The numbered references each statement cites
+:::
+
+::: {.tarjeta .alerta}
+The theories are **hypotheses to test**, not results: what data would refute them?
+:::
+:::
+::::
+
+::: notes
+Theorist uses Ai2's Theorizer, with your Ai2 account. In the test run it formed 4 theories from 46
+papers. Read how the first one limits itself: the evidence comes from trials in other regions and
+does not measure the interaction in Junín or Huancavelica. Theorist only searches: it does not see
+the results of your analysis.
+:::
+
 ## {.logos}
 
 ::: {.alianza}
