@@ -1,0 +1,221 @@
+---
+title: "Mini-Me Workshop · Step-by-step guide"
+subtitle: "Cleaning and analyzing a potato trial in three locations"
+date: 2026-12-15
+date-format: "D MMMM YYYY"
+author: "Digital & Data · International Potato Center"
+lang: en
+format:
+  typst:
+    papersize: a4
+    margin:
+      top: 1.3cm
+      bottom: 1.3cm
+      left: 2cm
+      right: 2cm
+    mainfont: "Segoe UI"
+    monofont: "Cascadia Mono"
+    fontsize: 9.5pt
+    keep-typ: true
+    include-in-header:
+      - file: _brand.typ
+---
+
+```{=typst}
+// Guía corta: los títulos de paso ocupan menos que en un manual largo.
+#show heading.where(level: 1): it => block(
+  width: 100%,
+  above: 11pt,
+  below: 6pt,
+  inset: (bottom: 3pt),
+  stroke: (bottom: 1.2pt + cip-azul),
+  text(fill: cip-azul, weight: "bold", size: 11.5pt, it.body),
+)
+#set par(justify: false)
+// Las instrucciones se copian y pegan: sin guiones de corte de palabra.
+#set text(hyphenate: false)
+
+// Etiqueta del Mini-Me al que va la instrucción: se elige escribiendo @ en la barra de mensajes.
+#let mm(nombre) = box(
+  fill: cip-suave,
+  inset: (x: 4pt, y: 1pt),
+  outset: (y: 2pt),
+  radius: 3pt,
+  text(fill: cip-azul, weight: "bold", "@" + nombre),
+)
+
+// Una instrucción: número a la izquierda, texto para copiar a la derecha.
+#let instr(num, titulo, texto, para: none) = block(
+  width: 100%,
+  breakable: false,
+  spacing: 5pt,
+  radius: 4pt,
+  clip: true,
+  stroke: 0.8pt + cip-borde,
+  grid(
+    columns: (1.1cm, 1fr),
+    fill: (x, _) => if x == 0 { cip-azul } else { white },
+    inset: (x: 8pt, y: 5.5pt),
+    align: (center + horizon, left + horizon),
+    text(fill: white, weight: "bold", size: 12.5pt, num),
+    [
+      #text(fill: cip-azul, weight: "bold", size: 7.5pt, upper(titulo))
+      #v(-6.5pt)
+      #text(size: 9.5pt, [#if para != none [#mm(para) #h(2pt)]#texto])
+    ],
+  ),
+)
+
+// Una captura de pantalla con su pie.
+#let captura(ruta, ancho: 100%, pie: none) = block(
+  width: 100%,
+  breakable: false,
+  spacing: 8pt,
+  align(center, [
+    #box(stroke: 0.8pt + cip-borde, radius: 3pt, clip: true, image(ruta, width: ancho))
+    #if pie != none [
+      #v(-6pt)
+      #text(size: 8pt, pie)
+    ]
+  ]),
+)
+
+// Las cajas de _brand.typ llevan la etiqueta en español: aquí van en inglés.
+#let watch(cuerpo) = caja(cip-tierra, "watch out", cuerpo)
+#let know(cuerpo) = caja(cip-azul, "good to know", cuerpo)
+
+#block(width: 100%, fill: cip-suave, stroke: (left: 3pt + cip-azul), inset: 9pt, radius: (right: 4pt))[
+  *How to use this guide.* Copy each instruction into Mini-Me, send it and *wait until it finishes*
+  before sending the next one. If the instruction has a tag such as #mm("Scribe"), first type `@`
+  in the message box and pick that Mini-Me from the list. We work with `mejoramiento_dirty.csv`:
+  30 potato genotypes in 3 locations in Huancavelica and Junín, Peru.
+]
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 18pt,
+  [
+    = Step 1 · Create the project
+    + On *Home*, click *+ New project*.
+    + Type *Workshop* and click *Create*.
+    + Open the Project: you will see *Overview*, *Files* and *Conversations*.
+    + Click *+* next to Conversations: you will do the whole exercise there.
+  ],
+  [
+    = Step 2 · Load the data file
+    + In the message box, click the *paperclip* (or drag the file into the window).
+    + Open *Desktop › Taller Mini-me* and choose `mejoramiento_dirty.csv`.
+    + The file appears in the message box, ready to send with instruction 01.
+  ],
+)
+
+#grid(
+  columns: (1.25fr, 1fr),
+  column-gutter: 18pt,
+  align: horizon,
+  captura("img/taller/nuevo-proyecto.png", pie: [Naming the new Project, on *Home*.]),
+  [
+    #captura("img/taller/barra-mensajes.png")
+    #captura("img/taller/archivo-adjunto.png", ancho: 55%, pie: [The message box and the file once attached.])
+  ],
+)
+
+= Step 3 · Review, clean and standardize the data
+
+#instr("01", "Structure and dimensions", para: "Profiler")[
+  Profile this dataset.
+]
+#instr("02", "Inconsistencies and incomplete data")[
+  Review the inconsistencies and incomplete data: missing values, duplicates, impossible values
+  and unit errors.
+]
+
+#captura("img/taller/perfil.png", ancho: 62%, pie: [Profiler describes the table: 274 rows, 33 columns and 7 duplicate rows. *Show logic* shows what it did.])
+
+#instr("03", "Cleaning recommendations")[
+  Give me data cleaning and standardization recommendations for each problem found.
+]
+#instr("04", "Report", para: "Scribe")[
+  Write a technical report with the diagnosis and the cleaning plan.
+]
+
+#grid(
+  columns: (1fr, 1.45fr),
+  column-gutter: 14pt,
+  align: horizon,
+  captura("img/taller/reporte-scribe.png", pie: [Click *Open* to see the report.]),
+  captura("img/taller/documento.png", pie: [*Export PDF* saves a PDF next to the report, in Files.]),
+)
+
+#instr("05", "Clean and standardize", para: "Curator")[
+  Clean the data, following the recommendations.
+]
+
+#captura("img/taller/limpieza.png", ancho: 62%, pie: [Curator lists the cleaning actions and saves the result as a new file.])
+
+#watch[
+  *Check what is still pending.* Compare the cleaning actions with the recommendations from
+  instruction 03: were the units and the impossible values fixed? If something is missing, ask
+  Curator for it.
+]
+
+= Step 4 · Find your files
+
+Click *Files* in the left panel: the original, the curated dataset and the report are there. In
+each file's *…* menu, *Show in folder* opens its folder (inside *Documents › Mini-Me Data*) and
+*Versions* shows its earlier versions. Check that the original file is unchanged.
+
+= Step 5 · Which analyses can we do?
+
+#instr("06", "First look at the curated dataset", para: "Coder")[
+  Using the curated dataset, which of the genotypes tested yields the most, on average and in each
+  location?
+]
+#instr("07", "Analysis recommendations")[
+  Give me statistical analysis recommendations for this trial.
+]
+
+#captura("img/taller/ranking.png", ancho: 62%, pie: [Example of a reply from Coder in a test run: your figures may differ.])
+
+#know[
+  *Coder writes and runs Python on your computer.* Before running it, it shows the code in a card:
+  read it and click *Run*. If you do not understand it, ask what it does.
+]
+
+= Step 6 · ANOVA for yield
+
+#instr("08", "Combined ANOVA", para: "Coder")[
+  Run a combined ANOVA for adjusted yield (ttya) with the curated dataset: genotype (instn),
+  location (locality) and their interaction, with replicate within each location as the block.
+  Include the Tukey HSD test and a plot of each genotype's yield in the three locations.
+]
+
+= Step 7 · Literature and theories
+
+#instr("09", "Literature search", para: "Researcher")[
+  Potato yield in Junín and Huancavelica in the last 5 years.
+]
+#instr("10", "Theory generation", para: "Theorist")[
+  What explains the differences in potato yield between locations in the highlands of Junín and
+  Huancavelica?
+]
+
+#watch[
+  *Check before you cite.* Open at least two papers and confirm that they say what Mini-Me
+  reports. The theories are hypotheses to test, not results.
+]
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 14pt,
+  know[
+    *If another Mini-Me answers,* type `@`, pick the one on the tag and send the instruction
+    again. If you do not understand a result, open *Show logic* or ask what it means.
+  ],
+  know[
+    *If a Mini-Me does not answer,* check in *Settings* that your API key is saved (Models & keys)
+    and, for Researcher and Theorist, that you are signed in to Ai2 (Accounts). It is normal for
+    your figures to differ a little from those in the presentation.
+  ],
+)
+```

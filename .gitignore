@@ -12,6 +12,7 @@ wheels/
 # Salidas de los PDF (se regeneran con: cd manual && quarto render)
 manual/_output/
 manual/guia_taller.typ
+manual/guia_taller-en.typ
 manual/agenda.typ
 manual/reto_mini_me.typ
 manual/manual.html

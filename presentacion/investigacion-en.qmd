@@ -2,7 +2,7 @@
 title: "From question to knowledge"
 subtitle: "How Ai2 tools help Isabel do research"
 author: "Digital & Data · CIP"
-date: 2026-11-24
+date: 2026-12-15
 date-format: "D MMMM YYYY"
 lang: en
 format:

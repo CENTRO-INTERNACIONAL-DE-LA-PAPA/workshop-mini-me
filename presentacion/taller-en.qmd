@@ -2,7 +2,7 @@
 title: "Mini-Me Workshop"
 subtitle: "Cleaning, curating and analyzing a potato yield trial in three locations"
 author: "Digital & Data · CIP"
-date: 2026-11-24
+date: 2026-12-15
 date-format: "D MMMM YYYY"
 lang: en
 format:
@@ -94,7 +94,7 @@ a statistical analysis, always checking what the AI does.
 :::: {.columns}
 ::: {.column width="56%"}
 ::: {.checklist}
-- **Mini-Me Desktop** installed and signed in
+- **Mini-Me** installed, with your **API key** added in Settings › Models & keys
 - **Taller Mini-me folder** on your Desktop, with `mejoramiento_dirty.csv` and the `datasets` folder
 - **Printed or PDF guide** to follow step by step
 :::
@@ -104,55 +104,91 @@ a statistical analysis, always checking what the AI does.
 ::: {.tarjeta .alerta}
 [Important]{.kicker-t}
 
-Always work from the folder on your **Desktop**.
+For the literature step, sign in to **Ai2** in Settings › Accounts: Researcher and Theorist need
+it.
 
-On institutional laptops, folders in `C:\` may not let you save files
-("read-only" or "no permission").
-:::
-:::
-::::
-
-## Get to know the Mini-Me screen
-
-:::: {.columns}
-::: {.column width="62%"}
-![](img/taller/pantalla-inicial.png){.captura fig-alt="Mini-Me Desktop start screen"}
-:::
-
-::: {.column width="35%"}
-::: {.lista-pantalla}
-- **Left:** Conversations and Projects
-- **Center:** the conversation; type at the bottom (Enter sends)
-- **Right:** Pinboard with the Mission of the work
-- **Shortcuts:** Dataverse, literature and **Clean and profile a file** (the one we will use)
-- Everything it produces is saved in **Documents**
+Reports need **Quarto** installed on your computer.
 :::
 :::
 ::::
 
 ::: notes
-Show the three areas on screen. Stress that the third shortcut, "Clean and profile a file I
-drop here", is the one for the exercise.
+Check with the room that everyone has a key saved: without one, most Mini-Mes cannot answer. The Ai2 sign-in
+opens a page in the browser where you confirm a code. Without Quarto, Mini-Me keeps the report as a
+file but cannot open or export it.
 :::
 
-## Step 1 · Create the Taller_Mini-me project
+## Get to know the Mini-Me screen
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/taller/inicio.png){.captura fig-alt="Mini-Me Home screen, with the list of Projects"}
+:::
+
+::: {.column width="35%"}
+::: {.lista-pantalla}
+- **Left:** Home, the Mini-Mes and Settings
+- **Center:** your Projects and what is waiting on you
+- **+ New project:** each Project keeps its own Conversations and files
+- **Inside a Project:** Overview, Files and Conversations
+- Your work stays on your computer, in **Documents › Mini-Me Data**
+:::
+:::
+::::
+
+::: notes
+Show the three areas on screen. A Project is where the work lives; a Conversation is a chat inside
+a Project, where you ask the Mini-Mes for help.
+:::
+
+## Meet the Mini-Mes
+
+:::: {.columns}
+::: {.column width="56%"}
+![](img/taller/mini-mes.png){.captura fig-alt="Mini-Mes gallery with the built-in Mini-Mes"}
+:::
+
+::: {.column width="41%"}
+::: {.tabla-botones}
+| Mini-Me | What it does today |
+|---|---|
+| **Profiler** | Describes the table: columns, types, missing values, duplicates |
+| **Curator** | Cleans the table and saves a new file |
+| **Scribe** | Writes the report |
+| **Coder** | Writes and runs Python on your files |
+| **Researcher · Theorist** | Find papers and build theories with Ai2 |
+| **Assistant** | Answers everything else |
+:::
+
+::: {.tarjeta}
+Type `@` and pick a Mini-Me from the list. Without `@`, Mini-Me chooses one for you.
+:::
+:::
+::::
+
+::: notes
+There are 20 built-in Mini-Mes in three groups: Thinking, Literature and Data. Each one is defined
+by its Traits (what it can do) and its Workflow (the order it uses them in). Built-in ones can be
+duplicated and customised. In the instructions, a blue tag such as @Scribe means: type @ and pick
+that Mini-Me before writing the text.
+:::
+
+## Step 1 · Create the Workshop project
 
 :::: {.columns}
 ::: {.column width="44%"}
 ::: {.pasos}
-1. Click the **Projects** tab
-2. Click **+ New Project**
-3. Type **Taller_Mini-me** and click **Create**
-4. A new conversation opens: **we will do everything there**
+1. On **Home**, click **+ New project**
+2. Type **Workshop** and click **Create**
+3. Open the Project: you will see **Overview**, **Files** and **Conversations**
+4. Click **+** next to Conversations: **we will do everything there**
 :::
 :::
 
 ::: {.column width="54%"}
-::: {.par-capturas}
-![](img/taller/pestana-projects.png){.captura fig-alt="Projects tab and New Project button"}
+![](img/taller/nuevo-proyecto.png){.captura style="max-height: 300px;" fig-alt="Naming the new Project on the Home screen"}
 
-![](img/taller/proyecto-creado.png){.captura .angosta fig-alt="Taller_Mini-me project created"}
-:::
+![](img/taller/proyecto-creado.png){.captura fig-alt="Workshop Project created, with Overview, Files and Conversations"}
 :::
 ::::
 
@@ -161,48 +197,56 @@ drop here", is the one for the exercise.
 :::: {.columns}
 ::: {.column width="42%"}
 ::: {.pasos}
-1. Click **+** in the message bar (or drag the file in)
-2. Open **Desktop › Taller Mini-me**
-3. Choose **mejoramiento_dirty.csv** and click **Open**
-4. The file appears as a tag above the message bar
+1. Click the **paperclip** in the message box (or drag the file in)
+2. Open **Desktop › Taller Mini-me** and choose **mejoramiento_dirty.csv**
+3. The file appears in the message box, ready to send
+4. Once sent, you will also find it in **Files**
 :::
 :::
 
 ::: {.column width="56%"}
-![](img/taller/archivo-adjunto.png){.captura fig-alt="File attached in the message bar"}
+![](img/taller/barra-mensajes.png){.captura fig-alt="Message box with the buttons to choose a Mini-Me, reference a file and attach a file"}
+
+![](img/taller/archivo-adjunto.png){.captura style="max-height: 150px;" fig-alt="Message sent with mejoramiento_dirty.csv attached"}
 
 ::: {.tarjeta}
 [Where Mini-Me works]{.kicker-t}
 
-Each conversation saves its files in its own folder, inside **Documents › Mini-Me ›
-Taller_Mini-me**.
+Each Project keeps its files in its own folder, inside **Documents › Mini-Me Data**. A Mini-Me can
+only read and write inside that folder.
 :::
 :::
 ::::
 
-## Before continuing · Review and approve commands
+## Before continuing · Check what each Mini-Me did
 
 :::: {.columns}
 ::: {.column width="56%"}
-![](img/taller/aprobar-comandos.png){.captura fig-alt="RUN THIS ON YOUR MACHINE request"}
+![](img/taller/perfil.png){.captura fig-alt="Profiler reply with the table of columns and the Show logic button"}
 :::
 
 ::: {.column width="41%"}
 ::: {.tabla-botones}
-| Button | What it does |
+| On screen | What it is for |
 |---|---|
-| **Approve** | Runs only this command |
-| **Reject** | Does not run it |
-| **Approve the rest of this turn** | Approves the commands in this reply |
-| **Approve everything…** | Approves the whole conversation (only with test data) |
+| **Show logic** | See what the Mini-Me did and what it assumed |
+| **Run** | Lets Coder run the Python it wrote |
+| **Don't run** | Coder does not run it |
+| **Pin** | Features a table or chart on the Project's Overview |
 :::
 
 ::: {.tarjeta .alerta}
-**Good practice:** read the code before approving. If you do not understand it, ask Mini-Me what
-it does.
+**Good practice:** read the logic and the code before you trust a result. If you do not understand
+it, ask Mini-Me what it does.
 :::
 :::
 ::::
+
+::: notes
+Coder shows the Python it wrote in a card and, by default, asks before each run (Settings › General
+› Code runs). The data Mini-Mes compute every number on your computer; the AI model only chooses
+what to run.
+:::
 
 ## Step 3 · Review, clean and standardize the data
 
@@ -220,7 +264,7 @@ it does.
       <rect width="240" height="210" rx="18" class="trazo" filter="url(#aspero-f2)"/>
       <text class="numero" x="120" y="62">01</text>
       <text class="titulo" x="120" y="112">Structure</text>
-      <text class="desc" x="120" y="150">Rows, variables<tspan x="120" dy="26">and types</tspan></text>
+      <text class="desc" x="120" y="150">Rows, columns<tspan x="120" dy="26">and types</tspan></text>
     </g>
   </g>
   <g class="fragment">
@@ -247,7 +291,7 @@ it does.
       <rect width="240" height="210" rx="18" class="trazo" filter="url(#aspero-f2)"/>
       <text class="numero" x="120" y="62">04</text>
       <text class="titulo" x="120" y="112">Report</text>
-      <text class="desc" x="120" y="150">Technical report<tspan x="120" dy="26">in .md and PDF</tspan></text>
+      <text class="desc" x="120" y="150">Technical report<tspan x="120" dy="26">exportable to PDF</tspan></text>
     </g>
   </g>
   <g class="fragment">
@@ -269,7 +313,7 @@ guide.
 
 ::: notes
 Send one instruction at a time and wait until it finishes. The full instructions 01 to 05 are in
-the printed guide.
+the guide. Profiler answers 01, Assistant 02 and 03, Scribe 04 and Curator 05.
 :::
 
 ## What we should find (01–02)
@@ -277,8 +321,7 @@ the printed guide.
 :::: {.columns}
 ::: {.column width="49%"}
 ::: {.prompt-box .numerado .chico-p}
-[01]{.num-p} Review the structure and dimensions of this dataset: how many rows and variables it
-has, what type each variable is and what it represents.
+[01]{.num-p} [@Profiler]{.mm} Profile this dataset.
 :::
 :::
 
@@ -298,12 +341,12 @@ impossible values and unit errors.
 
 ::: {.cifra-bloque .fragment}
 [33]{.cifra .contador data-hasta="33"}
-[variables]{.cifra-label}
+[columns]{.cifra-label}
 :::
 
 ::: {.cifra-bloque .fragment}
 [7]{.cifra .contador data-hasta="7"}
-[duplicate plots]{.cifra-label}
+[duplicate rows]{.cifra-label}
 :::
 
 ::: {.cifra-bloque .fragment}
@@ -321,14 +364,20 @@ impossible values and unit errors.
 :::
 
 ::: notes
-Reference figures, calculated from the log of errors planted in the dataset. Each participant's
-Mini-Me report may count them slightly differently.
+The four figures are what Profiler reports. The list below is the reference, calculated from the
+log of errors planted in the dataset: Mini-Me may not point out all of them, so ask the group which
+ones they can spot in the Min and Max columns of the profile.
 :::
 
-## From recommendations to the curated dataset (03–05)
+## From recommendations to a report (03–04)
 
 :::: {.columns}
-::: {.column width="48%"}
+::: {.column width="45%"}
+::: {.prompt-box .numerado .chico-p}
+[03]{.num-p} Give me data cleaning and standardization recommendations for each problem
+found.
+:::
+
 ::: {.tarjeta}
 [Example recommendation (03)]{.kicker-t}
 
@@ -337,78 +386,108 @@ Mini-Me report may count them slightly differently.
 - Convert weights in pounds back to kg and yields in kg/ha back to t/ha
 :::
 
-![](img/taller/informe-pdf.png){.captura fig-alt="Preview of the generated report"}
+::: {.prompt-box .numerado .chico-p}
+[04]{.num-p} [@Scribe]{.mm} Write a technical report with the diagnosis and the cleaning plan.
+:::
 :::
 
-::: {.column width="49%"}
-::: {.prompt-box .numerado .chico-p}
-[03]{.num-p} Give me data cleaning and standardization recommendations for each problem
-found.
+::: {.column width="52%"}
+![](img/taller/reporte-scribe.png){.captura style="max-height: 250px;" fig-alt="Scribe reply with the card of the report, a Quarto document"}
+
+![](img/taller/documento.png){.captura style="max-height: 350px;" fig-alt="Document view: the source of the report on the left and its pages on the right"}
+
+[Click **Open** to see the report. **Export PDF** saves a PDF next to it in Files.]{.nota-chica}
+:::
+::::
+
+::: notes
+The report is a Quarto document that you can edit in Mini-Me: the source on the left and the pages
+on the right. Render updates the preview after editing.
 :::
 
-::: {.prompt-box .numerado .chico-p}
-[04]{.num-p} Generate a technical report in PDF with the diagnosis and the cleaning plan.
+## The curated dataset (05)
+
+:::: {.columns}
+::: {.column width="52%"}
+![](img/taller/limpieza.png){.captura fig-alt="Curator reply with the table of cleaning actions applied"}
 :::
 
+::: {.column width="45%"}
 ::: {.prompt-box .numerado .chico-p}
-[05]{.num-p} Go ahead with standardizing and cleaning the data, following the
-recommendations. Save the curated dataset as a new file and do not modify the original.
+[05]{.num-p} [@Curator]{.mm} Clean the data, following the recommendations.
 :::
 
 ::: {.tarjeta .bien}
 [Expected result]{.kicker-t}
 
-- **267** unique plots, no duplicates
-- **3 locations** standardized, with their altitude in meters
-- Units corrected and derived variables recalculated
-- The original file **remains unchanged**
+- **267** rows: the 7 duplicates are gone
+- Spaces and upper and lower case standardized in the text columns
+- The curated dataset is a **new file**: the original **remains unchanged**
+:::
+
+::: {.tarjeta .alerta}
+**Check what is still pending.** Compare the cleaning actions with the recommendations (03): were
+the units and the impossible values fixed?
 :::
 :::
 ::::
+
+::: notes
+Screenshot from a test run: Curator applied 9 of 9 actions and the result had 267 rows and 33
+columns. Open Show logic to see why it chose each action. If something from the recommendations is
+missing, ask Curator for it in a follow-up.
+:::
 
 ## Step 4 · Find your files
 
 ::: {.ruta}
-`Documents › Mini-Me › Taller_Mini-me › (folder with the conversation code)`
+`Documents › Mini-Me Data › (the Project's folder) › assets`
 :::
 
 :::: {.columns}
-::: {.column width="58%"}
-![](img/taller/carpeta-resultados.png){.captura fig-alt="Project results folder"}
+::: {.column width="50%"}
+::: {.pasos}
+1. Click **Files** in the left panel
+2. Find the original, the curated dataset and the report
+3. Open a file's **…** menu: **Open**, **Show in folder** or **Versions**
+:::
 :::
 
-::: {.column width="39%"}
-::: {.lista-pantalla}
-- **mejoramiento_dirty.csv:** copy of the original
-- **.md report and reports folder:** technical report in PDF
-- **provenance.json and .authorship.jsonl:** record of what was done (traceability)
+::: {.column width="47%"}
+::: {.tarjeta}
+[What you should see]{.kicker-t}
+
+- **mejoramiento_dirty.csv:** the original, unchanged
+- **The curated dataset:** the new file that Curator saved
+- **The report:** the Quarto document (.qmd) and its PDF
+:::
+
+::: {.tarjeta .bien}
+Every file keeps its **Original** and its earlier versions (traceability).
 :::
 :::
 ::::
 
+::: notes
+Files lists everything the Project holds: what you uploaded and what the Mini-Mes made. Show in
+folder opens the Project's folder on the computer.
+:::
+
 ## Step 5 · Which analyses can we do?
 
 :::: {.columns}
-::: {.column width="58%"}
+::: {.column width="56%"}
 ::: {.prompt-box .numerado .chico-p}
-[06]{.num-p} Using the curated dataset, suggest which analyses can be done. Which of the
-genotypes tested yields the most, on average and in each location?
+[06]{.num-p} [@Coder]{.mm} Using the curated dataset, which of the genotypes tested yields the
+most, on average and in each location?
 :::
 
-::: {.tabla-botones}
-| Rank | Genotype | Variety | Mean ttya (t/ha) |
-|---|---|---|---|
-| 1 | CIP701675 | Tarmeña | 31.7 |
-| 2 | CIP703168 | Puca Pishgush | 31.0 |
-| 3 | CIP705543 | Yana Warmi | 30.0 |
-| 4 | CIP704327 | Color Unckuna | 28.2 |
-| 5 | CIP702363 | Socco Huaccoto | 26.7 |
+![](img/taller/ranking.png){.captura style="max-height: 440px;" fig-alt="Coder reply with the ranking of genotypes by median adjusted yield"}
+
+[Screenshot from a test run: your figures may differ.]{.nota-chica}
 :::
 
-[Reference: mean of the three locations, calculated on the clean dataset.]{.nota-chica}
-:::
-
-::: {.column width="39%"}
+::: {.column width="41%"}
 ::: {.prompt-box .numerado .chico-p}
 [07]{.num-p} Give me statistical analysis recommendations for this trial.
 :::
@@ -425,10 +504,16 @@ genotypes tested yields the most, on average and in each location?
 :::
 ::::
 
+::: notes
+In the test run, Coder ranked by the median because some means were still distorted by values that
+the cleaning had not fixed. Reference on the fully clean dataset, mean ttya of the three locations:
+Tarmeña 31.7 t/ha, Puca Pishgush 31.0, Yana Warmi 30.0, Color Unckuna 28.2 and Socco Huaccoto 26.7.
+:::
+
 ## Step 6 · ANOVA for adjusted yield (ttya)
 
 ::: {.prompt-box .numerado .chico-p}
-[08]{.num-p} Run a combined ANOVA for adjusted yield (ttya) with the curated dataset:
+[08]{.num-p} [@Coder]{.mm} Run a combined ANOVA for adjusted yield (ttya) with the curated dataset:
 genotype (instn), location (locality) and their interaction, with replicate within each location
 as the block. Include the Tukey HSD test and a plot of each genotype's yield in the three
 locations.
@@ -445,7 +530,7 @@ locations.
 | Replicate (location) | 0.31 | The blocks do not differ |
 :::
 
-[Reference calculated on the clean dataset.]{.nota-chica}
+[Reference calculated on the fully clean dataset: your result depends on your cleaning.]{.nota-chica}
 :::
 
 ::: {.column width="37%"}
@@ -464,85 +549,53 @@ locations.
 ::::
 
 ::: notes
-Group discussion: do the top places in the ranking (instruction 06) and in the ANOVA match? If the
-interaction is significant, is it better to recommend one genotype for all three locations or one per
-location? One Puca Pishgush plot reaches 60.7 t/ha in La Victoria, more than twice the mean
-of that location: is it real?
+Coder shows the Python first: read it and click Run. Group discussion: do the top places in the
+ranking (instruction 06) and in the ANOVA match? If the interaction is significant, is it better to
+recommend one genotype for all three locations or one per location? One Puca Pishgush plot reaches
+60.7 t/ha in La Victoria, more than twice the mean of that location: is it real?
 :::
 
-## Step 7 · Literature review
-
-::: {.prompt-box .numerado .chico-p}
-[09]{.num-p} Search for information on potato yield in Junín and Huancavelica in the last 5 years.
-:::
+## Step 7 · Literature and theories
 
 :::: {.columns}
-::: {.column width="52%"}
-![](img/taller/fuentes.png){.captura fig-alt="List of sources returned by Mini-Me, with warnings on citations without an identifier"}
+::: {.column width="49%"}
+::: {.prompt-box .numerado .chico-p}
+[09]{.num-p} [@Researcher]{.mm} Potato yield in Junín and Huancavelica in the last 5 years.
 :::
 
-::: {.column width="45%"}
 ::: {.tarjeta}
-[What you get back]{.kicker-t}
+[What Researcher returns]{.kicker-t}
 
-- A summary with yield figures and their source
-- The list of **sources**, each with its link
-- A warning on each citation **without an identifier** or not found in Crossref
+- A list of papers on the topic, found with Ai2's Paper Finder
+- For each one: title, authors, journal and year
+- A link to open the paper
+:::
 :::
 
-::: {.tarjeta .alerta}
-[Check before you cite]{.kicker-t}
+::: {.column width="49%"}
+::: {.prompt-box .numerado .chico-p}
+[10]{.num-p} [@Theorist]{.mm} What explains the differences in potato yield between locations in
+the highlands of Junín and Huancavelica?
+:::
 
-In this test run, **33 of 79 sources** came from the model and not from a search. Open at
-least two and confirm that they exist.
+::: {.tarjeta}
+[What Theorist returns]{.kicker-t}
+
+- Numbered theories, in **plain language** or **technical** wording
+- The statements of each theory, with their evidence
+- The references each statement cites
 :::
 :::
 ::::
 
-::: notes
-Allen AI tools section. The screenshot is from a test run with a search on
-Junín: the number of sources and the citations change in every run. Show the warning at the bottom of the
-list ("came from the model rather than from a search") and the Crossref warnings.
-:::
-
-## Step 7 · Theory generation
-
-::: {.prompt-box .numerado .chico-p}
-[10]{.num-p} Use the hypothesis_generator subagent to synthesize literature-based theories from
-the sources gathered so far.
-:::
-
-:::: {.columns}
-::: {.column width="31%"}
-![](img/taller/teorias-lista.png){.captura style="max-height: 470px;" fig-alt="List of theories generated in the Pinboard"}
-:::
-
-::: {.column width="27%"}
-![](img/taller/teoria-detalle.png){.captura style="max-height: 470px;" fig-alt="Detail of a theory: laws, predictions and what would refute it"}
-:::
-
-::: {.column width="38%"}
-::: {.tarjeta}
-[What each theory includes]{.kicker-t}
-
-- **Laws:** the mechanism it proposes
-- **Predictions** that have not yet been tested
-- **What would refute it**
-- Papers that support it and those that contradict it
-:::
-
 ::: {.tarjeta .alerta}
-These are **hypotheses to test**, not results. What data would refute them?
+**Check before you cite.** Open at least two papers and confirm that they say what Mini-Me reports.
+The theories are **hypotheses to test**, not results: what data would refute them?
 :::
-
-[Screenshots from a test run with an earlier trial: your theories will be different.]{.nota-chica}
-:::
-::::
 
 ::: notes
-The theories appear in the Pinboard, on the right. Open one with "Show details" and read aloud
-one prediction and what would refute it. The screenshots come from a run with the earlier La
-Victoria trial (clone CIP303826.21), which is not in today's dataset.
+Ai2 tools section: Researcher uses Paper Finder and Theorist uses the Theorizer, both with your Ai2
+account. They only search: ask them for new papers or theories, not about earlier results.
 :::
 
 ## From analysis to a presentation

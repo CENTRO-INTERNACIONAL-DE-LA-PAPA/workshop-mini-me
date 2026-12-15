@@ -135,7 +135,7 @@ La semilla es fija: reproduce los mismos archivos byte por byte.
 cd manual && quarto render
 ```
 
-Salen en `manual/_output/`: `guia_taller.pdf`, `agenda.pdf` y `reto_mini_me.pdf`. Detalles y
+Salen en `manual/_output/`: `guia_taller.pdf`, `guia_taller-en.pdf`, `agenda.pdf` y `reto_mini_me.pdf`. Detalles y
 advertencias en [`manual/README.md`](manual/README.md).
 
 ## Requisitos

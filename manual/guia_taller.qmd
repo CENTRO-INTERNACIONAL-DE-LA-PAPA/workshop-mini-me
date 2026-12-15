@@ -1,7 +1,7 @@
 ---
 title: "Taller Mini-Me · Guía paso a paso"
 subtitle: "Limpieza y análisis de un ensayo de papa en tres localidades"
-date: 2026-11-24
+date: 2026-12-15
 date-format: "D [de] MMMM [de] YYYY"
 author: "Digital & Data · Centro Internacional de la Papa"
 lang: es
@@ -35,8 +35,17 @@ format:
 // Las instrucciones se copian y pegan: sin guiones de corte de palabra.
 #set text(hyphenate: false)
 
+// Etiqueta del Mini-Me al que va la instrucción: se elige escribiendo @ en la barra de mensajes.
+#let mm(nombre) = box(
+  fill: cip-suave,
+  inset: (x: 4pt, y: 1pt),
+  outset: (y: 2pt),
+  radius: 3pt,
+  text(fill: cip-azul, weight: "bold", "@" + nombre),
+)
+
 // Una instrucción: número a la izquierda, texto para copiar a la derecha.
-#let instr(num, titulo, texto) = block(
+#let instr(num, titulo, texto, para: none) = block(
   width: 100%,
   breakable: false,
   spacing: 5pt,
@@ -52,16 +61,30 @@ format:
     [
       #text(fill: cip-azul, weight: "bold", size: 7.5pt, upper(titulo))
       #v(-6.5pt)
-      #text(size: 9.5pt, texto)
+      #text(size: 9.5pt, [#if para != none [#mm(para) #h(2pt)]#texto])
     ],
   ),
 )
 
+// Una captura de pantalla con su pie.
+#let captura(ruta, ancho: 100%, pie: none) = block(
+  width: 100%,
+  breakable: false,
+  spacing: 8pt,
+  align(center, [
+    #box(stroke: 0.8pt + cip-borde, radius: 3pt, clip: true, image(ruta, width: ancho))
+    #if pie != none [
+      #v(-6pt)
+      #text(size: 8pt, pie)
+    ]
+  ]),
+)
+
 #block(width: 100%, fill: cip-suave, stroke: (left: 3pt + cip-azul), inset: 9pt, radius: (right: 4pt))[
   *Cómo usar esta guía.* Copia cada instrucción en Mini-Me, envíala y *espera a que termine* antes
-  de enviar la siguiente. Cuando aparezca la tarjeta *RUN THIS ON YOUR MACHINE*, lee el comando y
-  pulsa *Approve*. Trabajamos con `mejoramiento_dirty.csv`: 30 genotipos de papa en 3 localidades
-  de Huancavelica y Junín.
+  de enviar la siguiente. Si la instrucción lleva una etiqueta como #mm("Scribe"), escribe primero
+  `@` en la barra de mensajes y elige ese Mini-Me de la lista. Trabajamos con
+  `mejoramiento_dirty.csv`: 30 genotipos de papa en 3 localidades de Huancavelica y Junín.
 ]
 
 #grid(
@@ -69,90 +92,127 @@ format:
   column-gutter: 18pt,
   [
     = Paso 1 · Crea el proyecto
-    + En el panel izquierdo, abre la pestaña *Projects*.
-    + Haz clic en *+ New Project*.
-    + Escribe *Taller_Mini-me* y pulsa *Create*.
-    + Se abre una conversación nueva: ahí harás todo el ejercicio.
+    + En *Home*, haz clic en *+ New project*.
+    + Escribe *Workshop* y pulsa *Create*.
+    + Abre el proyecto: verás *Overview*, *Files* y *Conversations*.
+    + Haz clic en *+* junto a Conversations: ahí harás todo el ejercicio.
   ],
   [
     = Paso 2 · Carga el archivo de datos
-    + En la barra de mensajes, haz clic en *+* (o arrastra el archivo a la ventana).
-    + Abre *Escritorio › Taller Mini-me*, elige `mejoramiento_dirty.csv` y pulsa *Open*.
-    + El archivo aparece como una etiqueta sobre la barra de mensajes.
+    + En la barra de mensajes, haz clic en el *clip* (o arrastra el archivo a la ventana).
+    + Abre *Escritorio › Taller Mini-me* y elige `mejoramiento_dirty.csv`.
+    + El archivo aparece en la barra de mensajes, listo para enviar con la instrucción 01.
+  ],
+)
+
+#grid(
+  columns: (1.25fr, 1fr),
+  column-gutter: 18pt,
+  align: horizon,
+  captura("img/taller/nuevo-proyecto.png", pie: [El nombre del proyecto nuevo, en *Home*.]),
+  [
+    #captura("img/taller/barra-mensajes.png")
+    #captura("img/taller/archivo-adjunto.png", ancho: 55%, pie: [La barra de mensajes y el archivo ya adjunto.])
   ],
 )
 
 = Paso 3 · Revisa, limpia y estandariza los datos
 
-#instr("01", "Estructura y dimensiones")[
-  Revisa la estructura y las dimensiones de este dataset: cuántas filas y variables tiene, de qué
-  tipo es cada variable y qué representa.
+#instr("01", "Estructura y dimensiones", para: "Profiler")[
+  Haz un perfil de este dataset.
 ]
 #instr("02", "Inconsistencias y datos incompletos")[
   Revisa las inconsistencias y los datos incompletos: valores faltantes, duplicados, valores
   imposibles y errores de unidades.
 ]
+
+#captura("img/taller/perfil.png", ancho: 62%, pie: [Profiler describe la tabla: 274 filas, 33 columnas y 7 filas duplicadas. *Show logic* muestra qué hizo.])
+
 #instr("03", "Recomendaciones de limpieza")[
   Dame recomendaciones de limpieza y estandarización de datos para cada problema encontrado.
 ]
-#instr("04", "Reporte")[
-  Genera un reporte técnico en PDF con el diagnóstico y el plan de limpieza.
+#instr("04", "Reporte", para: "Scribe")[
+  Escribe un reporte técnico con el diagnóstico y el plan de limpieza.
 ]
-#instr("05", "Limpiar y estandarizar")[
-  Procede con la estandarización y limpieza de los datos, siguiendo las recomendaciones. Guarda el
-  dataset curado como un archivo nuevo y no modifiques el original.
+
+#grid(
+  columns: (1fr, 1.45fr),
+  column-gutter: 14pt,
+  align: horizon,
+  captura("img/taller/reporte-scribe.png", pie: [Pulsa *Open* para ver el reporte.]),
+  captura("img/taller/documento.png", pie: [*Export PDF* guarda un PDF junto al reporte, en Files.]),
+)
+
+#instr("05", "Limpiar y estandarizar", para: "Curator")[
+  Limpia los datos, siguiendo las recomendaciones.
+]
+
+#captura("img/taller/limpieza.png", ancho: 62%, pie: [Curator lista las acciones de limpieza y guarda el resultado como un archivo nuevo.])
+
+#ojo[
+  *Revisa qué falta.* Compara las acciones de limpieza con las recomendaciones de la instrucción
+  03: ¿se corrigieron las unidades y los valores imposibles? Si falta algo, pídeselo a Curator.
 ]
 
 = Paso 4 · Ubica tus archivos
 
-El reporte y el dataset curado quedan en *Documentos › Mini-Me › Taller_Mini-me*, en la carpeta
-con el código de la conversación. Ábrela y comprueba que el archivo original sigue intacto.
+Haz clic en *Files*, en el panel izquierdo: ahí están el original, el dataset curado y el reporte.
+En el menú *…* de cada archivo, *Show in folder* abre su carpeta (dentro de *Documentos › Mini-Me
+Data*) y *Versions* muestra sus versiones anteriores. Comprueba que el archivo original sigue
+intacto.
 
 = Paso 5 · ¿Qué análisis se pueden hacer?
 
-#instr("06", "Primera exploración del dataset curado")[
-  Con el dataset curado, propón qué análisis se pueden hacer. ¿Cuál de los genotipos evaluados
-  rinde más, en promedio y en cada localidad?
+#instr("06", "Primera exploración del dataset curado", para: "Coder")[
+  Con el dataset curado, ¿cuál de los genotipos evaluados rinde más, en promedio y en cada
+  localidad?
 ]
 #instr("07", "Recomendaciones de análisis")[
   Dame recomendaciones de análisis estadístico para este ensayo.
 ]
 
+#captura("img/taller/ranking.png", ancho: 62%, pie: [Ejemplo de respuesta de Coder en una corrida de prueba: tus cifras pueden variar.])
+
+#nota[
+  *Coder escribe y ejecuta Python en tu computadora.* Antes de ejecutarlo, muestra el código en una
+  tarjeta: léelo y pulsa *Run*. Si no lo entiendes, pregúntale qué hace.
+]
+
 = Paso 6 · ANOVA para rendimiento
 
-#instr("08", "ANOVA combinado")[
+#instr("08", "ANOVA combinado", para: "Coder")[
   Realiza un ANOVA combinado para el rendimiento ajustado (ttya) con el dataset curado: genotipo
   (instn), localidad (locality) y su interacción, con la repetición dentro de cada localidad como
   bloque. Incluye la prueba de Tukey HSD y un gráfico del rendimiento de cada genotipo en las tres
   localidades.
 ]
 
-= Paso 7 · Revisión de bibliografía
+= Paso 7 · Bibliografía y teorías
 
-#instr("09", "Búsqueda de bibliografía")[
-  Busca información de rendimiento de papa en Junín y Huancavelica en los últimos 5 años.
+#instr("09", "Búsqueda de bibliografía", para: "Researcher")[
+  Rendimiento de papa en Junín y Huancavelica en los últimos 5 años.
 ]
-#instr("10", "Generación de teorías")[
-  Usa el subagente hypothesis_generator para sintetizar teorías basadas en la literatura a partir
-  de las fuentes reunidas hasta ahora.
+#instr("10", "Generación de teorías", para: "Theorist")[
+  ¿Qué explica las diferencias de rendimiento de papa entre localidades de la sierra de Junín y
+  Huancavelica?
 ]
 
 #ojo[
-  *Verifica antes de citar.* Abre al menos dos fuentes y confirma que existen: Mini-Me avisa cuando
-  una cita no tiene identificador o no aparece en Crossref. Las teorías son hipótesis para poner a
-  prueba, no resultados.
+  *Verifica antes de citar.* Abre al menos dos artículos y confirma que dicen lo que reporta
+  Mini-Me. Las teorías son hipótesis para poner a prueba, no resultados.
 ]
 
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 14pt,
   nota[
-    *Si Mini-Me no avanza,* revisa si hay una tarjeta *RUN THIS ON YOUR MACHINE* esperando tu
-    aprobación. Si no entiendes un comando o un resultado, pregúntale qué hace o qué significa.
+    *Si responde otro Mini-Me,* escribe `@`, elige el que indica la etiqueta y vuelve a enviar la
+    instrucción. Si no entiendes un resultado, abre *Show logic* o pregúntale qué significa.
   ],
   nota[
-    *Si no puedes guardar archivos* ("read-only" o "no permission"), trabaja desde la carpeta del
-    Escritorio, no desde `C:\`. Es normal que tus cifras varíen un poco de las de la presentación.
+    *Si un Mini-Me no responde,* revisa en *Settings* que tu clave de API esté guardada (Models &
+    keys) y, para Researcher y Theorist, que hayas iniciado sesión en Ai2 (Accounts). Es normal que
+    tus cifras varíen un poco de las de la presentación.
   ],
 )
 ```

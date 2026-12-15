@@ -2,7 +2,7 @@
 title: "Taller Mini-Me"
 subtitle: "Limpieza, curación y análisis de un ensayo de rendimiento de papa en tres localidades"
 author: "Digital & Data · CIP"
-date: 2026-11-24
+date: 2026-12-15
 date-format: "D [de] MMMM [de] YYYY"
 lang: es
 format:
@@ -94,7 +94,7 @@ con errores a un análisis estadístico, siempre revisando lo que hace la IA.
 :::: {.columns}
 ::: {.column width="56%"}
 ::: {.checklist}
-- **Mini-Me Desktop** instalado y con la sesión iniciada
+- **Mini-Me** instalado, con tu **clave de API** guardada en Settings › Models & keys
 - **Carpeta Taller Mini-me** en tu Escritorio, con `mejoramiento_dirty.csv` y la carpeta `datasets`
 - **Guía impresa o en PDF** para seguir paso a paso
 :::
@@ -104,55 +104,91 @@ con errores a un análisis estadístico, siempre revisando lo que hace la IA.
 ::: {.tarjeta .alerta}
 [Importante]{.kicker-t}
 
-Trabaja siempre desde la carpeta del **Escritorio**.
+Para el paso de bibliografía, inicia sesión en **Ai2** en Settings › Accounts: Researcher y Theorist
+la necesitan.
 
-En las laptops institucionales, las carpetas en `C:\` pueden impedir que guardes archivos
-("read-only" o "no permission").
-:::
-:::
-::::
-
-## Conoce la pantalla de Mini-Me
-
-:::: {.columns}
-::: {.column width="62%"}
-![](img/taller/pantalla-inicial.png){.captura fig-alt="Pantalla inicial de Mini-Me Desktop"}
-:::
-
-::: {.column width="35%"}
-::: {.lista-pantalla}
-- **Izquierda:** Conversations y Projects
-- **Centro:** la conversación; escribe abajo (Enter envía)
-- **Derecha:** Pinboard con la Mission del trabajo
-- **Atajos:** Dataverse, literatura y **Clean and profile a file** (el que usaremos)
-- Todo lo que produce se guarda en **Documentos**
+Los reportes necesitan **Quarto** instalado en tu computadora.
 :::
 :::
 ::::
 
 ::: notes
-Mostrar en pantalla las tres zonas. Recalcar que el tercer atajo, "Clean and profile a file I
-drop here", es el del ejercicio.
+Confirmar con la sala que todos tienen una clave guardada: sin ella, la mayoría de los Mini-Mes no
+puede responder. El inicio de sesión en Ai2 abre una página en el navegador donde se confirma un
+código. Sin Quarto, Mini-Me guarda el reporte como archivo, pero no puede abrirlo ni exportarlo.
 :::
 
-## Paso 1 · Crea el proyecto Taller_Mini-me
+## Conoce la pantalla de Mini-Me
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/taller/inicio.png){.captura fig-alt="Pantalla Home de Mini-Me, con la lista de proyectos"}
+:::
+
+::: {.column width="35%"}
+::: {.lista-pantalla}
+- **Izquierda:** Home, los Mini-Mes y Settings
+- **Centro:** tus proyectos y lo que espera tu respuesta
+- **+ New project:** cada proyecto guarda sus propias conversaciones y archivos
+- **Dentro de un proyecto:** Overview, Files y Conversations
+- Tu trabajo se queda en tu computadora, en **Documentos › Mini-Me Data**
+:::
+:::
+::::
+
+::: notes
+Mostrar en pantalla las tres zonas. Un proyecto (Project) es donde vive el trabajo; una
+conversación (Conversation) es un chat dentro del proyecto, donde se les pide ayuda a los Mini-Mes.
+:::
+
+## Conoce a los Mini-Mes
+
+:::: {.columns}
+::: {.column width="56%"}
+![](img/taller/mini-mes.png){.captura fig-alt="Galería de Mini-Mes con los que vienen incluidos"}
+:::
+
+::: {.column width="41%"}
+::: {.tabla-botones}
+| Mini-Me | Qué hace hoy |
+|---|---|
+| **Profiler** | Describe la tabla: columnas, tipos, faltantes y duplicados |
+| **Curator** | Limpia la tabla y guarda un archivo nuevo |
+| **Scribe** | Escribe el reporte |
+| **Coder** | Escribe y ejecuta Python sobre tus archivos |
+| **Researcher · Theorist** | Buscan artículos y arman teorías con Ai2 |
+| **Assistant** | Responde todo lo demás |
+:::
+
+::: {.tarjeta}
+Escribe `@` y elige un Mini-Me de la lista. Sin `@`, Mini-Me elige uno por ti.
+:::
+:::
+::::
+
+::: notes
+Hay 20 Mini-Mes incluidos, en tres grupos: Thinking, Literature y Data. Cada uno se define por sus
+Traits (lo que sabe hacer) y su Workflow (el orden en que los usa). Los incluidos se pueden duplicar
+y personalizar. En las instrucciones, una etiqueta azul como @Scribe quiere decir: escribe @ y
+elige ese Mini-Me antes de escribir el texto.
+:::
+
+## Paso 1 · Crea el proyecto Workshop
 
 :::: {.columns}
 ::: {.column width="44%"}
 ::: {.pasos}
-1. Haz clic en la pestaña **Projects**
-2. Haz clic en **+ New Project**
-3. Escribe **Taller_Mini-me** y pulsa **Create**
-4. Se abre una conversación nueva: **ahí haremos todo**
+1. En **Home**, haz clic en **+ New project**
+2. Escribe **Workshop** y pulsa **Create**
+3. Abre el proyecto: verás **Overview**, **Files** y **Conversations**
+4. Haz clic en **+** junto a Conversations: **ahí haremos todo**
 :::
 :::
 
 ::: {.column width="54%"}
-::: {.par-capturas}
-![](img/taller/pestana-projects.png){.captura fig-alt="Pestaña Projects y botón New Project"}
+![](img/taller/nuevo-proyecto.png){.captura style="max-height: 300px;" fig-alt="Nombre del proyecto nuevo en la pantalla Home"}
 
-![](img/taller/proyecto-creado.png){.captura .angosta fig-alt="Proyecto Taller_Mini-me creado"}
-:::
+![](img/taller/proyecto-creado.png){.captura fig-alt="Proyecto Workshop creado, con Overview, Files y Conversations"}
 :::
 ::::
 
@@ -161,48 +197,56 @@ drop here", es el del ejercicio.
 :::: {.columns}
 ::: {.column width="42%"}
 ::: {.pasos}
-1. Haz clic en **+** en la barra de mensajes (o arrastra el archivo)
-2. Abre **Escritorio › Taller Mini-me**
-3. Elige **mejoramiento_dirty.csv** y pulsa **Open**
-4. El archivo aparece como una etiqueta sobre la barra de mensajes
+1. Haz clic en el **clip** de la barra de mensajes (o arrastra el archivo)
+2. Abre **Escritorio › Taller Mini-me** y elige **mejoramiento_dirty.csv**
+3. El archivo aparece en la barra de mensajes, listo para enviar
+4. Al enviarlo, también lo encontrarás en **Files**
 :::
 :::
 
 ::: {.column width="56%"}
-![](img/taller/archivo-adjunto.png){.captura fig-alt="Archivo adjuntado en la barra de mensajes"}
+![](img/taller/barra-mensajes.png){.captura fig-alt="Barra de mensajes con los botones para elegir un Mini-Me, referenciar un archivo y adjuntar un archivo"}
+
+![](img/taller/archivo-adjunto.png){.captura style="max-height: 150px;" fig-alt="Mensaje enviado con mejoramiento_dirty.csv adjunto"}
 
 ::: {.tarjeta}
 [Dónde trabaja Mini-Me]{.kicker-t}
 
-Cada conversación guarda sus archivos en su propia carpeta, dentro de **Documentos › Mini-Me ›
-Taller_Mini-me**.
+Cada proyecto guarda sus archivos en su propia carpeta, dentro de **Documentos › Mini-Me Data**. Un
+Mini-Me solo puede leer y escribir dentro de esa carpeta.
 :::
 :::
 ::::
 
-## Antes de seguir · Revisa y aprueba los comandos
+## Antes de seguir · Revisa lo que hizo cada Mini-Me
 
 :::: {.columns}
 ::: {.column width="56%"}
-![](img/taller/aprobar-comandos.png){.captura fig-alt="Solicitud RUN THIS ON YOUR MACHINE"}
+![](img/taller/perfil.png){.captura fig-alt="Respuesta de Profiler con la tabla de columnas y el botón Show logic"}
 :::
 
 ::: {.column width="41%"}
 ::: {.tabla-botones}
-| Botón | Qué hace |
+| En pantalla | Para qué sirve |
 |---|---|
-| **Approve** | Ejecuta solo este comando |
-| **Reject** | No lo ejecuta |
-| **Approve the rest of this turn** | Aprueba los comandos de esta respuesta |
-| **Approve everything…** | Aprueba toda la conversación (solo con datos de prueba) |
+| **Show logic** | Ver qué hizo el Mini-Me y qué supuso |
+| **Run** | Deja que Coder ejecute el Python que escribió |
+| **Don't run** | Coder no lo ejecuta |
+| **Pin** | Destaca una tabla o un gráfico en el Overview del proyecto |
 :::
 
 ::: {.tarjeta .alerta}
-**Buena práctica:** lee el código antes de aprobar. Si no lo entiendes, pregúntale a Mini-Me qué
-hace.
+**Buena práctica:** lee la lógica y el código antes de confiar en un resultado. Si no lo entiendes,
+pregúntale a Mini-Me qué hace.
 :::
 :::
 ::::
+
+::: notes
+Coder muestra en una tarjeta el Python que escribió y, por defecto, pregunta antes de cada
+ejecución (Settings › General › Code runs). Los Mini-Mes de datos calculan cada cifra en tu
+computadora; el modelo de IA solo elige qué ejecutar.
+:::
 
 ## Paso 3 · Revisa, limpia y estandariza los datos
 
@@ -220,7 +264,7 @@ hace.
       <rect width="240" height="210" rx="18" class="trazo" filter="url(#aspero-f2)"/>
       <text class="numero" x="120" y="62">01</text>
       <text class="titulo" x="120" y="112">Estructura</text>
-      <text class="desc" x="120" y="150">Filas, variables<tspan x="120" dy="26">y tipos</tspan></text>
+      <text class="desc" x="120" y="150">Filas, columnas<tspan x="120" dy="26">y tipos</tspan></text>
     </g>
   </g>
   <g class="fragment">
@@ -247,7 +291,7 @@ hace.
       <rect width="240" height="210" rx="18" class="trazo" filter="url(#aspero-f2)"/>
       <text class="numero" x="120" y="62">04</text>
       <text class="titulo" x="120" y="112">Reporte</text>
-      <text class="desc" x="120" y="150">Informe técnico<tspan x="120" dy="26">en .md y PDF</tspan></text>
+      <text class="desc" x="120" y="150">Informe técnico<tspan x="120" dy="26">exportable a PDF</tspan></text>
     </g>
   </g>
   <g class="fragment">
@@ -269,7 +313,7 @@ guía.
 
 ::: notes
 Enviar una instrucción a la vez y esperar a que termine. Las instrucciones completas 01 a 05 están
-en la guía impresa.
+en la guía. Profiler responde la 01, Assistant la 02 y la 03, Scribe la 04 y Curator la 05.
 :::
 
 ## Qué deberíamos encontrar (01–02)
@@ -277,8 +321,7 @@ en la guía impresa.
 :::: {.columns}
 ::: {.column width="49%"}
 ::: {.prompt-box .numerado .chico-p}
-[01]{.num-p} Revisa la estructura y las dimensiones de este dataset: cuántas filas y variables
-tiene, de qué tipo es cada variable y qué representa.
+[01]{.num-p} [@Profiler]{.mm} Haz un perfil de este dataset.
 :::
 :::
 
@@ -298,12 +341,12 @@ valores imposibles y errores de unidades.
 
 ::: {.cifra-bloque .fragment}
 [33]{.cifra .contador data-hasta="33"}
-[variables]{.cifra-label}
+[columnas]{.cifra-label}
 :::
 
 ::: {.cifra-bloque .fragment}
 [7]{.cifra .contador data-hasta="7"}
-[parcelas duplicadas]{.cifra-label}
+[filas duplicadas]{.cifra-label}
 :::
 
 ::: {.cifra-bloque .fragment}
@@ -321,14 +364,20 @@ valores imposibles y errores de unidades.
 :::
 
 ::: notes
-Cifras de referencia, calculadas a partir del registro de errores sembrados en el dataset. El
-informe de Mini-Me de cada participante puede contarlas de forma ligeramente distinta.
+Las cuatro cifras son las que reporta Profiler. La lista de abajo es la referencia, calculada a
+partir del registro de errores sembrados en el dataset: puede que Mini-Me no los señale todos, así
+que conviene preguntar al grupo cuáles se ven en las columnas Min y Max del perfil.
 :::
 
-## De las recomendaciones al dataset curado (03–05)
+## De las recomendaciones al reporte (03–04)
 
 :::: {.columns}
-::: {.column width="48%"}
+::: {.column width="45%"}
+::: {.prompt-box .numerado .chico-p}
+[03]{.num-p} Dame recomendaciones de limpieza y estandarización de datos para cada problema
+encontrado.
+:::
+
 ::: {.tarjeta}
 [Ejemplo de recomendación (03)]{.kicker-t}
 
@@ -337,78 +386,108 @@ informe de Mini-Me de cada participante puede contarlas de forma ligeramente dis
 - Volver a kg y t/ha los pesos en libras y los rendimientos en kg/ha
 :::
 
-![](img/taller/informe-pdf.png){.captura fig-alt="Vista previa del informe generado"}
+::: {.prompt-box .numerado .chico-p}
+[04]{.num-p} [@Scribe]{.mm} Escribe un reporte técnico con el diagnóstico y el plan de limpieza.
+:::
 :::
 
-::: {.column width="49%"}
-::: {.prompt-box .numerado .chico-p}
-[03]{.num-p} Dame recomendaciones de limpieza y estandarización de datos para cada problema
-encontrado.
+::: {.column width="52%"}
+![](img/taller/reporte-scribe.png){.captura style="max-height: 250px;" fig-alt="Respuesta de Scribe con la tarjeta del reporte, un documento de Quarto"}
+
+![](img/taller/documento.png){.captura style="max-height: 350px;" fig-alt="Vista de documento: el código fuente del reporte a la izquierda y sus páginas a la derecha"}
+
+[Pulsa **Open** para ver el reporte. **Export PDF** guarda un PDF junto a él en Files.]{.nota-chica}
+:::
+::::
+
+::: notes
+El reporte es un documento de Quarto que se puede editar en Mini-Me: el código fuente a la
+izquierda y las páginas a la derecha. Render actualiza la vista previa después de editar.
 :::
 
-::: {.prompt-box .numerado .chico-p}
-[04]{.num-p} Genera un reporte técnico en PDF con el diagnóstico y el plan de limpieza.
+## El dataset curado (05)
+
+:::: {.columns}
+::: {.column width="52%"}
+![](img/taller/limpieza.png){.captura fig-alt="Respuesta de Curator con la tabla de acciones de limpieza aplicadas"}
 :::
 
+::: {.column width="45%"}
 ::: {.prompt-box .numerado .chico-p}
-[05]{.num-p} Procede con la estandarización y limpieza de los datos, siguiendo las
-recomendaciones. Guarda el dataset curado como un archivo nuevo y no modifiques el original.
+[05]{.num-p} [@Curator]{.mm} Limpia los datos, siguiendo las recomendaciones.
 :::
 
 ::: {.tarjeta .bien}
 [Resultado esperado]{.kicker-t}
 
-- **267** parcelas únicas, sin duplicados
-- **3 localidades** estandarizadas, con su altitud en metros
-- Unidades corregidas y variables derivadas recalculadas
-- El archivo original **queda intacto**
+- **267** filas: ya no están los 7 duplicados
+- Espacios y mayúsculas y minúsculas estandarizados en las columnas de texto
+- El dataset curado es un **archivo nuevo**: el original **queda intacto**
+:::
+
+::: {.tarjeta .alerta}
+**Revisa qué falta.** Compara las acciones de limpieza con las recomendaciones (03): ¿se
+corrigieron las unidades y los valores imposibles?
 :::
 :::
 ::::
+
+::: notes
+Captura de una corrida de prueba: Curator aplicó 9 de 9 acciones y el resultado tuvo 267 filas y 33
+columnas. Abrir Show logic para ver por qué eligió cada acción. Si falta algo de las
+recomendaciones, pedírselo a Curator en un mensaje de seguimiento.
+:::
 
 ## Paso 4 · Ubica tus archivos
 
 ::: {.ruta}
-`Documentos › Mini-Me › Taller_Mini-me › (carpeta con código de la conversación)`
+`Documentos › Mini-Me Data › (carpeta del proyecto) › assets`
 :::
 
 :::: {.columns}
-::: {.column width="58%"}
-![](img/taller/carpeta-resultados.png){.captura fig-alt="Carpeta de resultados del proyecto"}
+::: {.column width="50%"}
+::: {.pasos}
+1. Haz clic en **Files** en el panel izquierdo
+2. Ubica el original, el dataset curado y el reporte
+3. Abre el menú **…** de un archivo: **Open**, **Show in folder** o **Versions**
+:::
 :::
 
-::: {.column width="39%"}
-::: {.lista-pantalla}
-- **mejoramiento_dirty.csv:** copia del original
-- **Informe .md y carpeta reports:** informe técnico en PDF
-- **provenance.json y .authorship.jsonl:** registro de lo que se hizo (trazabilidad)
+::: {.column width="47%"}
+::: {.tarjeta}
+[Qué deberías ver]{.kicker-t}
+
+- **mejoramiento_dirty.csv:** el original, intacto
+- **El dataset curado:** el archivo nuevo que guardó Curator
+- **El reporte:** el documento de Quarto (.qmd) y su PDF
+:::
+
+::: {.tarjeta .bien}
+Cada archivo conserva su **Original** y sus versiones anteriores (trazabilidad).
 :::
 :::
 ::::
 
+::: notes
+Files lista todo lo que tiene el proyecto: lo que subiste y lo que hicieron los Mini-Mes. Show in
+folder abre la carpeta del proyecto en la computadora.
+:::
+
 ## Paso 5 · ¿Qué análisis se pueden hacer?
 
 :::: {.columns}
-::: {.column width="58%"}
+::: {.column width="56%"}
 ::: {.prompt-box .numerado .chico-p}
-[06]{.num-p} Con el dataset curado, propón qué análisis se pueden hacer. ¿Cuál de los genotipos
-evaluados rinde más, en promedio y en cada localidad?
+[06]{.num-p} [@Coder]{.mm} Con el dataset curado, ¿cuál de los genotipos evaluados rinde más, en
+promedio y en cada localidad?
 :::
 
-::: {.tabla-botones}
-| Puesto | Genotipo | Variedad | ttya medio (t/ha) |
-|---|---|---|---|
-| 1 | CIP701675 | Tarmeña | 31.7 |
-| 2 | CIP703168 | Puca Pishgush | 31.0 |
-| 3 | CIP705543 | Yana Warmi | 30.0 |
-| 4 | CIP704327 | Color Unckuna | 28.2 |
-| 5 | CIP702363 | Socco Huaccoto | 26.7 |
+![](img/taller/ranking.png){.captura style="max-height: 440px;" fig-alt="Respuesta de Coder con el ranking de genotipos según la mediana del rendimiento ajustado"}
+
+[Captura de una corrida de prueba: tus cifras pueden variar.]{.nota-chica}
 :::
 
-[Referencia: promedio de las tres localidades, calculado sobre el dataset limpio.]{.nota-chica}
-:::
-
-::: {.column width="39%"}
+::: {.column width="41%"}
 ::: {.prompt-box .numerado .chico-p}
 [07]{.num-p} Dame recomendaciones de análisis estadístico para este ensayo.
 :::
@@ -425,13 +504,20 @@ evaluados rinde más, en promedio y en cada localidad?
 :::
 ::::
 
+::: notes
+En la corrida de prueba, Coder ordenó por la mediana porque algunas medias seguían distorsionadas
+por valores que la limpieza no había corregido. Referencia con el dataset totalmente limpio, ttya
+medio de las tres localidades: Tarmeña 31,7 t/ha, Puca Pishgush 31,0, Yana Warmi 30,0, Color
+Unckuna 28,2 y Socco Huaccoto 26,7.
+:::
+
 ## Paso 6 · ANOVA para rendimiento ajustado (ttya)
 
 ::: {.prompt-box .numerado .chico-p}
-[08]{.num-p} Realiza un ANOVA combinado para el rendimiento ajustado (ttya) con el dataset curado:
-genotipo (instn), localidad (locality) y su interacción, con la repetición dentro de cada localidad
-como bloque. Incluye la prueba de Tukey HSD y un gráfico del rendimiento de cada genotipo en las tres
-localidades.
+[08]{.num-p} [@Coder]{.mm} Realiza un ANOVA combinado para el rendimiento ajustado (ttya) con el
+dataset curado: genotipo (instn), localidad (locality) y su interacción, con la repetición dentro
+de cada localidad como bloque. Incluye la prueba de Tukey HSD y un gráfico del rendimiento de cada
+genotipo en las tres localidades.
 :::
 
 :::: {.columns}
@@ -445,7 +531,7 @@ localidades.
 | Repetición (localidad) | 0.31 | Los bloques no difieren |
 :::
 
-[Referencia calculada sobre el dataset limpio.]{.nota-chica}
+[Referencia calculada sobre el dataset totalmente limpio: tu resultado depende de tu limpieza.]{.nota-chica}
 :::
 
 ::: {.column width="37%"}
@@ -464,85 +550,54 @@ localidades.
 ::::
 
 ::: notes
-Discusión en grupo: ¿coinciden los primeros lugares del ranking (instrucción 06) y del ANOVA? Si la
-interacción es significativa, ¿conviene recomendar un genotipo para las tres localidades o uno por
-localidad? Una parcela de Puca Pishgush llega a 60,7 t/ha en La Victoria, más del doble de la media
-de esa localidad: ¿es real?
+Coder muestra primero el Python: leerlo y pulsar Run. Discusión en grupo: ¿coinciden los primeros
+lugares del ranking (instrucción 06) y del ANOVA? Si la interacción es significativa, ¿conviene
+recomendar un genotipo para las tres localidades o uno por localidad? Una parcela de Puca Pishgush
+llega a 60,7 t/ha en La Victoria, más del doble de la media de esa localidad: ¿es real?
 :::
 
-## Paso 7 · Revisión de bibliografía
-
-::: {.prompt-box .numerado .chico-p}
-[09]{.num-p} Busca información de rendimiento de papa en Junín y Huancavelica en los últimos 5 años.
-:::
+## Paso 7 · Bibliografía y teorías
 
 :::: {.columns}
-::: {.column width="52%"}
-![](img/taller/fuentes.png){.captura fig-alt="Lista de fuentes que devuelve Mini-Me, con avisos en las citas sin identificador"}
+::: {.column width="49%"}
+::: {.prompt-box .numerado .chico-p}
+[09]{.num-p} [@Researcher]{.mm} Rendimiento de papa en Junín y Huancavelica en los últimos 5 años.
 :::
 
-::: {.column width="45%"}
 ::: {.tarjeta}
-[Qué te devuelve]{.kicker-t}
+[Qué devuelve Researcher]{.kicker-t}
 
-- Un resumen con cifras de rendimiento y su fuente
-- La lista de **fuentes**, cada una con su enlace
-- Un aviso en cada cita **sin identificador** o que no aparece en Crossref
+- Una lista de artículos sobre el tema, encontrados con Paper Finder de Ai2
+- De cada uno: título, autores, revista y año
+- Un enlace para abrir el artículo
+:::
 :::
 
-::: {.tarjeta .alerta}
-[Verifica antes de citar]{.kicker-t}
+::: {.column width="49%"}
+::: {.prompt-box .numerado .chico-p}
+[10]{.num-p} [@Theorist]{.mm} ¿Qué explica las diferencias de rendimiento de papa entre
+localidades de la sierra de Junín y Huancavelica?
+:::
 
-En esta corrida de prueba, **33 de 79 fuentes** vinieron del modelo y no de una búsqueda. Abre al
-menos dos y confirma que existen.
+::: {.tarjeta}
+[Qué devuelve Theorist]{.kicker-t}
+
+- Teorías numeradas, en **lenguaje sencillo** o **técnico**
+- Los enunciados de cada teoría, con su evidencia
+- Las referencias que cita cada enunciado
 :::
 :::
 ::::
 
-::: notes
-Bloque de herramientas de Allen AI. La captura es de una corrida de prueba con una búsqueda sobre
-Junín: el número de fuentes y las citas cambian en cada corrida. Mostrar el aviso al pie de la
-lista ("came from the model rather than from a search") y los avisos de Crossref.
-:::
-
-## Paso 7 · Generación de teorías
-
-::: {.prompt-box .numerado .chico-p}
-[10]{.num-p} Usa el subagente hypothesis_generator para sintetizar teorías basadas en la literatura a
-partir de las fuentes reunidas hasta ahora.
-:::
-
-:::: {.columns}
-::: {.column width="31%"}
-![](img/taller/teorias-lista.png){.captura style="max-height: 470px;" fig-alt="Lista de teorías generadas en el Pinboard"}
-:::
-
-::: {.column width="27%"}
-![](img/taller/teoria-detalle.png){.captura style="max-height: 470px;" fig-alt="Detalle de una teoría: leyes, predicciones y qué la refutaría"}
-:::
-
-::: {.column width="38%"}
-::: {.tarjeta}
-[Qué trae cada teoría]{.kicker-t}
-
-- **Leyes:** el mecanismo que propone
-- **Predicciones** que todavía no se han probado
-- **Qué la refutaría**
-- Artículos que la respaldan y los que la contradicen
-:::
-
 ::: {.tarjeta .alerta}
-Son **hipótesis para probar**, no resultados. ¿Qué dato las refutaría?
+**Verifica antes de citar.** Abre al menos dos artículos y confirma que dicen lo que reporta
+Mini-Me. Las teorías son **hipótesis para probar**, no resultados: ¿qué dato las refutaría?
 :::
-
-[Capturas de una corrida de prueba con un ensayo anterior: tus teorías serán distintas.]{.nota-chica}
-:::
-::::
 
 ::: notes
-Las teorías aparecen en el Pinboard, a la derecha. Abrir una con "Show details" y leer en voz alta
-una predicción y qué la refutaría. Las capturas vienen de una corrida con el ensayo anterior de La
-Victoria (clon CIP303826.21), que no está en el dataset de hoy.
+Bloque de herramientas de Ai2: Researcher usa Paper Finder y Theorist usa Theorizer, los dos con tu
+cuenta de Ai2. Solo buscan: hay que pedirles artículos o teorías nuevas, no preguntarles por
+resultados anteriores.
 :::
 
 ## Del análisis a una presentación
