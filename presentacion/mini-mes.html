@@ -16,6 +16,27 @@
   <img src="img/mini-mes/avatar8.png" alt="">
   <img src="img/mini-mes/avatar9.png" alt="">
   <img src="img/mini-mes/avatar10.png" alt="">
+  <img src="img/mini-mes/avatar-assistant.png" alt="">
+  <img src="img/mini-mes/avatar-cips-archivist.png" alt="">
+  <img src="img/mini-mes/avatar-coder.png" alt="">
+  <img src="img/mini-mes/avatar-curator.png" alt="">
+  <img src="img/mini-mes/avatar-diagnostic-analytics.png" alt="">
+  <img src="img/mini-mes/avatar-experimenter.png" alt="">
+  <img src="img/mini-mes/avatar-exploratory-data-analysis.png" alt="">
+  <img src="img/mini-mes/avatar-explorer.png" alt="">
+  <img src="img/mini-mes/avatar-inquirer.png" alt="">
+  <img src="img/mini-mes/avatar-investigator.png" alt="">
+  <img src="img/mini-mes/avatar-larry.png" alt="">
+  <img src="img/mini-mes/avatar-linker.png" alt="">
+  <img src="img/mini-mes/avatar-planner.png" alt="">
+  <img src="img/mini-mes/avatar-plotter.png" alt="">
+  <img src="img/mini-mes/avatar-predictive-analytics.png" alt="">
+  <img src="img/mini-mes/avatar-profiler.png" alt="">
+  <img src="img/mini-mes/avatar-researcher.png" alt="">
+  <img src="img/mini-mes/avatar-scribe.png" alt="">
+  <img src="img/mini-mes/avatar-skeptic.png" alt="">
+  <img src="img/mini-mes/avatar-theorist.png" alt="">
+  <img src="img/mini-mes/avatar-validator.png" alt="">
 </template>
 <script>
 (function () {
@@ -35,14 +56,38 @@
 
   const minis = Array.from(lluvia.querySelectorAll("img"));
 
-  // Orden de caída, giro e intensidad distintos en cada visita, para que no parezca una fila.
+  // El montón: filas de abajo hacia arriba, centradas y cada vez más cortas.
+  const PASO = 130;      // distancia entre vecinos de una fila
+  const ALTO_FILA = 104; // cuánto sube cada fila
+  const puestos = [];
+  for (let fila = 0, faltan = minis.length; faltan > 0; fila++) {
+    const n = Math.min(faltan, Math.max(12 - fila, 1));
+    for (let k = 0; k < n; k++) puestos.push({ fila, x: (k - (n - 1) / 2) * PASO });
+    faltan -= n;
+  }
+
+  const mezclar = (lista) => {
+    const a = lista.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  // Puesto, orden de caída, giro e intensidad distintos en cada visita.
+  // Las filas de abajo caen primero, para que las demás aterricen encima.
   function sortear() {
-    const orden = minis.map((_, i) => i).sort(() => Math.random() - 0.5);
-    minis.forEach((img, i) => {
-      img.style.setProperty("--retraso", (0.25 + orden[i] * 0.16).toFixed(2) + "s");
+    const orden = mezclar(puestos).sort((a, b) => a.fila - b.fila);
+    mezclar(minis).forEach((img, i) => {
+      const { fila, x } = orden[i];
+      img.style.setProperty("--x", x + "px");
+      img.style.setProperty("--y", fila * ALTO_FILA + "px");
+      img.style.zIndex = 10 - fila;
+      img.style.setProperty("--retraso", (0.25 + i * 0.09).toFixed(2) + "s");
       img.style.setProperty("--giro", (Math.random() * 50 - 25).toFixed(0) + "deg");
       img.style.setProperty("--giro-final", (Math.random() * 12 - 6).toFixed(0) + "deg");
-      img.style.setProperty("--alto", (0.8 + Math.random() * 0.4).toFixed(2));
+      img.style.setProperty("--alto", ((0.8 + Math.random() * 0.4) / (1 + fila * 0.6)).toFixed(2));
     });
   }
 

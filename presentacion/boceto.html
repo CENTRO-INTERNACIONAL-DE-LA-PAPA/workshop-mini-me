@@ -8,6 +8,15 @@
   const LARGO = 15;
   const APERTURA = 0.45;
 
+  // Imágenes dentro de un SVG: copia la ruta (ya incrustada) desde template.imagenes-svg.
+  document.querySelectorAll("template.imagenes-svg").forEach((plantilla) => {
+    plantilla.content.querySelectorAll("img").forEach((img) => {
+      plantilla.parentNode.querySelectorAll(`image[data-img="${img.dataset.img}"]`).forEach((destino) => {
+        destino.setAttribute("href", img.getAttribute("src"));
+      });
+    });
+  });
+
   function punta(path, desde, hacia) {
     const P = path.getPointAtLength(desde);
     const Q = path.getPointAtLength(hacia);
