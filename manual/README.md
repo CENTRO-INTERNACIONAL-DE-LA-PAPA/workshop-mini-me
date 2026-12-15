@@ -9,7 +9,8 @@ propuesta del Reto Mini-Me.
 quarto render
 ```
 
-Compila los tres documentos en `_output/`: `guia_taller.pdf`, `agenda.pdf` y `reto_mini_me.pdf`.
+Compila los documentos en `_output/`: `guia_taller.pdf`, `guia_taller-en.pdf`, `agenda.pdf` y
+`reto_mini_me.pdf`.
 Para uno solo: `quarto render guia_taller.qmd`. Typst viene incluido con Quarto: no hay que
 instalarlo aparte.
 
@@ -30,7 +31,9 @@ reemplazarlos. Todo el documento sale de ahí, así que es un cambio de seis lí
 
 | Archivo | Qué es |
 |---|---|
-| `guia_taller.qmd` | Guía del ejercicio para los asistentes: una hoja (frente y reverso) con los siete pasos y las instrucciones 01 a 10 para copiar y pegar en Mini-Me. Sigue a `presentacion/taller.qmd`; no lleva capturas, que están en la presentación |
+| `guia_taller.qmd` | Guía del ejercicio para los asistentes: los siete pasos, las instrucciones 01 a 10 para copiar y pegar en Mini-Me y las capturas de la app. Sigue a `presentacion/taller.qmd` |
+| `guia_taller-en.qmd` | La misma guía en inglés. Sigue a `presentacion/taller-en.qmd` |
+| `img/taller/` | Capturas de Mini-Me que usa la guía: copias de las de `presentacion/img/taller/` |
 | `agenda.qmd` | Agenda de una página del 24 de noviembre, con el QR del Mentimeter |
 | `reto_mini_me.qmd` | Propuesta del Reto Mini-Me: preguntas por temática, cronograma, pitch, voto, pistas para facilitadores y hoja del reto |
 | `img/qr-mentimeter-pre.svg`, `img/qr-mentimeter-post.svg` | QR de los Mentimeter pre (menti.com/al2sww8pf7ik) y post (menti.com/alhuo61h2cfn). Se regeneran con `qrencode -t SVG` |
@@ -47,8 +50,10 @@ En un bloque ` ```{=typst} `:
 #prompt("nombre_del_subagente")[ El texto que se copia y se pega. ]
 ```
 
-La guía define además `#instr("01", "Título")[ texto ]`, la tarjeta numerada de cada instrucción.
-Si cambia una instrucción, hay que cambiarla también en `presentacion/taller.qmd`.
+La guía define además `#instr("01", "Título")[ texto ]`, la tarjeta numerada de cada instrucción
+(con `para: "Scribe"` lleva la etiqueta del Mini-Me que se elige con `@`), y
+`#captura("img/taller/archivo.png", pie: [ texto ])`. Si cambia una instrucción, hay que cambiarla en
+las dos guías y en `presentacion/taller.qmd` y `presentacion/taller-en.qmd`.
 
 ## Dos cosas que rompen la compilación
 

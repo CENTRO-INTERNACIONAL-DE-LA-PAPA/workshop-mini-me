@@ -3,5 +3,6 @@ project:
   output-dir: _output
   render:
     - guia_taller.qmd
+    - guia_taller-en.qmd
     - agenda.qmd
     - reto_mini_me.qmd

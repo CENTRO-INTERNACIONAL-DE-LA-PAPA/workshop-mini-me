@@ -2,7 +2,7 @@
 title: "The data journey"
 subtitle: "How Mini-Me supports the data life cycle"
 author: "Digital & Data · CIP"
-date: 2026-11-24
+date: 2026-12-15
 date-format: "D MMMM YYYY"
 lang: en
 format:

@@ -890,6 +890,16 @@ svg.ciclo {
   color: #fff;
   font-weight: 700;
 }
+// Mini-Me al que va dirigida la instrucción: se elige escribiendo @ en la barra de mensajes.
+.mm {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 10px;
+  border-radius: 8px;
+  background: #E4ECF7;
+  color: $cip-azul;
+  font-weight: 700;
+}
 
 .ruta {
   margin-top: 18px;
