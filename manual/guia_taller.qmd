@@ -157,9 +157,11 @@ format:
 = Paso 4 · Ubica tus archivos
 
 Haz clic en *Files*, en el panel izquierdo: ahí están el original, el dataset curado y el reporte.
-En el menú *…* de cada archivo, *Show in folder* abre su carpeta (dentro de *Documentos › Mini-Me
-Data*) y *Versions* muestra sus versiones anteriores. Comprueba que el archivo original sigue
-intacto.
+La columna *Added by* indica quién hizo cada archivo: tú o un Mini-Me. En el menú *…* de cada
+archivo, *Show in folder* abre su carpeta (dentro de *Documentos › Mini-Me Data*) y *Versions*
+muestra sus versiones anteriores. Comprueba que el archivo original sigue intacto.
+
+#captura("img/taller/archivos.png", ancho: 62%, pie: [*Files* al final del ejercicio: los archivos de Coder aparecen después del Paso 5.])
 
 = Paso 5 · ¿Qué análisis se pueden hacer?
 
@@ -171,7 +173,7 @@ intacto.
   Dame recomendaciones de análisis estadístico para este ensayo.
 ]
 
-#captura("img/taller/ranking.png", ancho: 62%, pie: [Ejemplo de respuesta de Coder en una corrida de prueba: tus cifras pueden variar.])
+#captura("img/taller/ranking.png", ancho: 42%, pie: [Ejemplo de respuesta de Coder en una corrida de prueba: tus cifras pueden variar.])
 
 #nota[
   *Coder escribe y ejecuta Python en tu computadora.* Antes de ejecutarlo, muestra el código en una
@@ -196,6 +198,13 @@ intacto.
   ¿Qué explica las diferencias de rendimiento de papa entre localidades de la sierra de Junín y
   Huancavelica?
 ]
+
+#align(center, block(width: 78%, grid(
+  columns: (1fr, 1fr),
+  column-gutter: 14pt,
+  captura("img/taller/researcher.png", pie: [Researcher lista los artículos, con una cita de cada uno.]),
+  captura("img/taller/theorist.png", pie: [Theorist numera las teorías y muestra su evidencia.]),
+)))
 
 #ojo[
   *Verifica antes de citar.* Abre al menos dos artículos y confirma que dicen lo que reporta

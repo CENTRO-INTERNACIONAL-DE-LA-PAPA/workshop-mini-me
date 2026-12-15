@@ -161,9 +161,12 @@ format:
 
 = Step 4 · Find your files
 
-Click *Files* in the left panel: the original, the curated dataset and the report are there. In
-each file's *…* menu, *Show in folder* opens its folder (inside *Documents › Mini-Me Data*) and
-*Versions* shows its earlier versions. Check that the original file is unchanged.
+Click *Files* in the left panel: the original, the curated dataset and the report are there. The
+*Added by* column tells you who made each file: you or a Mini-Me. In each file's *…* menu, *Show in
+folder* opens its folder (inside *Documents › Mini-Me Data*) and *Versions* shows its earlier
+versions. Check that the original file is unchanged.
+
+#captura("img/taller/archivos.png", ancho: 62%, pie: [*Files* at the end of the exercise: Coder's files appear after Step 5.])
 
 = Step 5 · Which analyses can we do?
 
@@ -175,7 +178,7 @@ each file's *…* menu, *Show in folder* opens its folder (inside *Documents ›
   Give me statistical analysis recommendations for this trial.
 ]
 
-#captura("img/taller/ranking.png", ancho: 62%, pie: [Example of a reply from Coder in a test run: your figures may differ.])
+#captura("img/taller/ranking.png", ancho: 42%, pie: [Example of a reply from Coder in a test run: your figures may differ.])
 
 #know[
   *Coder writes and runs Python on your computer.* Before running it, it shows the code in a card:
@@ -199,6 +202,13 @@ each file's *…* menu, *Show in folder* opens its folder (inside *Documents ›
   What explains the differences in potato yield between locations in the highlands of Junín and
   Huancavelica?
 ]
+
+#align(center, block(width: 78%, grid(
+  columns: (1fr, 1fr),
+  column-gutter: 14pt,
+  captura("img/taller/researcher.png", pie: [Researcher lists the papers, with a quote from each one.]),
+  captura("img/taller/theorist.png", pie: [Theorist numbers the theories and shows their evidence.]),
+)))
 
 #watch[
   *Check before you cite.* Open at least two papers and confirm that they say what Mini-Me
