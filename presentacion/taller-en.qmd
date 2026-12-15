@@ -440,37 +440,40 @@ missing, ask Curator for it in a follow-up.
 
 ## Step 4 · Find your files
 
+:::: {.columns}
+::: {.column width="60%"}
+![](img/taller/archivos.png){.captura fig-alt="Files view of the Workshop Project, with the files added by You, Scribe, Curator and Coder"}
+
+[Screenshot taken at the end of the exercise: Coder's files appear after Step 5.]{.nota-chica}
+
 ::: {.ruta}
 `Documents › Mini-Me Data › (the Project's folder) › assets`
 :::
+:::
 
-:::: {.columns}
-::: {.column width="50%"}
+::: {.column width="37%"}
 ::: {.pasos}
 1. Click **Files** in the left panel
-2. Find the original, the curated dataset and the report
+2. Read **Added by**: who made each file, you or a Mini-Me
 3. Open a file's **…** menu: **Open**, **Show in folder** or **Versions**
 :::
-:::
 
-::: {.column width="47%"}
 ::: {.tarjeta}
 [What you should see]{.kicker-t}
 
-- **mejoramiento_dirty.csv:** the original, unchanged
-- **The curated dataset:** the new file that Curator saved
-- **The report:** the Quarto document (.qmd) and its PDF
-:::
-
-::: {.tarjeta .bien}
-Every file keeps its **Original** and its earlier versions (traceability).
+- **mejoramiento_dirty.csv:** the original, added by **You**
+- **The curated dataset**, added by **Curator**
+- **The report** (.qmd) and its references, added by **Scribe**
 :::
 :::
 ::::
 
 ::: notes
-Files lists everything the Project holds: what you uploaded and what the Mini-Mes made. Show in
-folder opens the Project's folder on the computer.
+Files lists everything the Project holds: what you uploaded and what the Mini-Mes made. The tabs
+(Data, Documents, Images, Mini-Me outputs) filter the list, and Used in names the Conversation.
+Show in folder opens the Project's folder on the computer; Versions keeps the Original and the
+earlier versions of a file. In the screenshot the curated dataset is
+mejoramiento_dirty_cleaned.csv: the name may differ in your run.
 :::
 
 ## Step 5 · Which analyses can we do?
@@ -555,10 +558,14 @@ recommend one genotype for all three locations or one per location? One Puca Pis
 60.7 t/ha in La Victoria, more than twice the mean of that location: is it real?
 :::
 
-## Step 7 · Literature and theories
+## Step 7 · Search the literature (09)
 
 :::: {.columns}
-::: {.column width="49%"}
+::: {.column width="55%"}
+![](img/taller/researcher.png){.captura fig-alt="Researcher reply with a list of papers: title, authors, journal, year and a quote from each one"}
+:::
+
+::: {.column width="42%"}
 ::: {.prompt-box .numerado .chico-p}
 [09]{.num-p} [@Researcher]{.mm} Potato yield in Junín and Huancavelica in the last 5 years.
 :::
@@ -566,13 +573,32 @@ recommend one genotype for all three locations or one per location? One Puca Pis
 ::: {.tarjeta}
 [What Researcher returns]{.kicker-t}
 
-- A list of papers on the topic, found with Ai2's Paper Finder
+- How many papers it found, and whether any is a **perfect match**
 - For each one: title, authors, journal and year
-- A link to open the paper
-:::
+- A **quote** from the paper, and the title as a link to open it
 :::
 
-::: {.column width="49%"}
+::: {.tarjeta .alerta}
+**Check before you cite.** Open at least two papers and confirm that they say what Mini-Me reports.
+:::
+:::
+::::
+
+::: notes
+Ai2 tools section: Researcher uses Ai2's Paper Finder, with your Ai2 account. In the test run it
+found 15 relevant papers and 50 others, with no perfect match: point out that not every paper is
+about Junín or Huancavelica. Researcher only searches: ask it for new papers, not about earlier
+results.
+:::
+
+## Step 7 · Generate theories (10)
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/taller/theorist.png){.captura fig-alt="Theorist reply: 4 theories formed from 46 papers, with the first theory open in plain language"}
+:::
+
+::: {.column width="42%"}
 ::: {.prompt-box .numerado .chico-p}
 [10]{.num-p} [@Theorist]{.mm} What explains the differences in potato yield between locations in
 the highlands of Junín and Huancavelica?
@@ -581,63 +607,22 @@ the highlands of Junín and Huancavelica?
 ::: {.tarjeta}
 [What Theorist returns]{.kicker-t}
 
-- Numbered theories, in **plain language** or **technical** wording
+- Numbered theories, in **Plain language** or **Technical** wording
 - The statements of each theory, with their evidence
-- The references each statement cites
+- The numbered references each statement cites
 :::
-:::
-::::
 
 ::: {.tarjeta .alerta}
-**Check before you cite.** Open at least two papers and confirm that they say what Mini-Me reports.
 The theories are **hypotheses to test**, not results: what data would refute them?
 :::
-
-::: notes
-Ai2 tools section: Researcher uses Paper Finder and Theorist uses the Theorizer, both with your Ai2
-account. They only search: ask them for new papers or theories, not about earlier results.
-:::
-
-## From analysis to a presentation
-
-:::: {.columns}
-::: {.column width="62%"}
-::: {.rejilla-ppt}
-![](img/taller/ppt-ejemplo-1.png){.captura fig-alt="Title slide of the example presentation"}
-
-![](img/taller/ppt-ejemplo-2.png){.captura fig-alt="Comparison of the trial with the literature"}
-
-![](img/taller/ppt-ejemplo-3.png){.captura fig-alt="Question that gives rise to the theories"}
-
-![](img/taller/ppt-ejemplo-4.png){.captura fig-alt="Knowledge gaps: what still needs to be measured"}
-:::
-:::
-
-::: {.column width="35%"}
-::: {.tarjeta}
-[An example of the final product]{.kicker-t}
-
-With the analysis, the literature and the theories, Claude built an 11-slide presentation:
-the trial compared with the literature, six theories and what still needs to be measured.
-:::
-
-::: {.tarjeta .bien}
-[What it does well]{.kicker-t}
-
-- States that it is **preliminary** and made with AI
-- Marks which figures are **not from Junín**
-- Flags the **unverified** references
-:::
-
-[Example made with an earlier trial (La Victoria, 2016): its figures are not those of today's dataset.]{.nota-chica}
 :::
 ::::
 
 ::: notes
-Example of the end of the chain: data, literature, theories and a presentation to share. The
-presentation was made with the earlier La Victoria trial (61 clones, 2016), so the mean
-(13.3 t/ha) and the best clone (33.1 t/ha) do not match the three-location dataset. It serves as a
-bridge to the Mini-Me Challenge: each team finishes with a pitch.
+Theorist uses Ai2's Theorizer, with your Ai2 account. In the test run it formed 4 theories from 46
+papers. Read how the first one limits itself: the evidence comes from trials in other regions and
+does not measure the interaction in Junín or Huancavelica. Theorist only searches: it does not see
+the results of your analysis.
 :::
 
 ## {.logos .mini-me-final}

@@ -440,37 +440,40 @@ recomendaciones, pedírselo a Curator en un mensaje de seguimiento.
 
 ## Paso 4 · Ubica tus archivos
 
+:::: {.columns}
+::: {.column width="60%"}
+![](img/taller/archivos.png){.captura fig-alt="Vista Files del proyecto Workshop, con los archivos agregados por You, Scribe, Curator y Coder"}
+
+[Captura tomada al final del ejercicio: los archivos de Coder aparecen después del Paso 5.]{.nota-chica}
+
 ::: {.ruta}
 `Documentos › Mini-Me Data › (carpeta del proyecto) › assets`
 :::
+:::
 
-:::: {.columns}
-::: {.column width="50%"}
+::: {.column width="37%"}
 ::: {.pasos}
 1. Haz clic en **Files** en el panel izquierdo
-2. Ubica el original, el dataset curado y el reporte
+2. Lee **Added by**: quién hizo cada archivo, tú o un Mini-Me
 3. Abre el menú **…** de un archivo: **Open**, **Show in folder** o **Versions**
 :::
-:::
 
-::: {.column width="47%"}
 ::: {.tarjeta}
 [Qué deberías ver]{.kicker-t}
 
-- **mejoramiento_dirty.csv:** el original, intacto
-- **El dataset curado:** el archivo nuevo que guardó Curator
-- **El reporte:** el documento de Quarto (.qmd) y su PDF
-:::
-
-::: {.tarjeta .bien}
-Cada archivo conserva su **Original** y sus versiones anteriores (trazabilidad).
+- **mejoramiento_dirty.csv:** el original, agregado por **You**
+- **El dataset curado**, agregado por **Curator**
+- **El reporte** (.qmd) y sus referencias, agregados por **Scribe**
 :::
 :::
 ::::
 
 ::: notes
-Files lista todo lo que tiene el proyecto: lo que subiste y lo que hicieron los Mini-Mes. Show in
-folder abre la carpeta del proyecto en la computadora.
+Files lista todo lo que tiene el proyecto: lo que subiste y lo que hicieron los Mini-Mes. Las
+pestañas (Data, Documents, Images, Mini-Me outputs) filtran la lista y Used in indica la
+conversación. Show in folder abre la carpeta del proyecto en la computadora; Versions conserva el
+Original y las versiones anteriores de un archivo. En la captura el dataset curado se llama
+mejoramiento_dirty_cleaned.csv: el nombre puede variar en tu corrida.
 :::
 
 ## Paso 5 · ¿Qué análisis se pueden hacer?
@@ -556,10 +559,14 @@ recomendar un genotipo para las tres localidades o uno por localidad? Una parcel
 llega a 60,7 t/ha en La Victoria, más del doble de la media de esa localidad: ¿es real?
 :::
 
-## Paso 7 · Bibliografía y teorías
+## Paso 7 · Busca bibliografía (09)
 
 :::: {.columns}
-::: {.column width="49%"}
+::: {.column width="55%"}
+![](img/taller/researcher.png){.captura fig-alt="Respuesta de Researcher con una lista de artículos: título, autores, revista, año y una cita de cada uno"}
+:::
+
+::: {.column width="42%"}
 ::: {.prompt-box .numerado .chico-p}
 [09]{.num-p} [@Researcher]{.mm} Rendimiento de papa en Junín y Huancavelica en los últimos 5 años.
 :::
@@ -567,13 +574,33 @@ llega a 60,7 t/ha en La Victoria, más del doble de la media de esa localidad: �
 ::: {.tarjeta}
 [Qué devuelve Researcher]{.kicker-t}
 
-- Una lista de artículos sobre el tema, encontrados con Paper Finder de Ai2
+- Cuántos artículos encontró y si alguno es una **coincidencia exacta**
 - De cada uno: título, autores, revista y año
-- Un enlace para abrir el artículo
-:::
+- Una **cita** del artículo, y el título como enlace para abrirlo
 :::
 
-::: {.column width="49%"}
+::: {.tarjeta .alerta}
+**Verifica antes de citar.** Abre al menos dos artículos y confirma que dicen lo que reporta
+Mini-Me.
+:::
+:::
+::::
+
+::: notes
+Bloque de herramientas de Ai2: Researcher usa Paper Finder de Ai2, con tu cuenta de Ai2. En la
+corrida de prueba encontró 15 artículos relevantes y otros 50, sin una coincidencia exacta: hacer
+notar que no todos los artículos tratan de Junín o Huancavelica. Researcher solo busca: hay que
+pedirle artículos nuevos, no preguntarle por resultados anteriores.
+:::
+
+## Paso 7 · Genera teorías (10)
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/taller/theorist.png){.captura fig-alt="Respuesta de Theorist: 4 teorías formadas a partir de 46 artículos, con la primera teoría abierta en lenguaje sencillo"}
+:::
+
+::: {.column width="42%"}
 ::: {.prompt-box .numerado .chico-p}
 [10]{.num-p} [@Theorist]{.mm} ¿Qué explica las diferencias de rendimiento de papa entre
 localidades de la sierra de Junín y Huancavelica?
@@ -582,64 +609,22 @@ localidades de la sierra de Junín y Huancavelica?
 ::: {.tarjeta}
 [Qué devuelve Theorist]{.kicker-t}
 
-- Teorías numeradas, en **lenguaje sencillo** o **técnico**
+- Teorías numeradas, en lenguaje sencillo (**Plain language**) o técnico (**Technical**)
 - Los enunciados de cada teoría, con su evidencia
-- Las referencias que cita cada enunciado
+- Las referencias numeradas que cita cada enunciado
 :::
-:::
-::::
 
 ::: {.tarjeta .alerta}
-**Verifica antes de citar.** Abre al menos dos artículos y confirma que dicen lo que reporta
-Mini-Me. Las teorías son **hipótesis para probar**, no resultados: ¿qué dato las refutaría?
+Las teorías son **hipótesis para probar**, no resultados: ¿qué dato las refutaría?
 :::
-
-::: notes
-Bloque de herramientas de Ai2: Researcher usa Paper Finder y Theorist usa Theorizer, los dos con tu
-cuenta de Ai2. Solo buscan: hay que pedirles artículos o teorías nuevas, no preguntarles por
-resultados anteriores.
-:::
-
-## Del análisis a una presentación
-
-:::: {.columns}
-::: {.column width="62%"}
-::: {.rejilla-ppt}
-![](img/taller/ppt-ejemplo-1.png){.captura fig-alt="Portada de la presentación de ejemplo"}
-
-![](img/taller/ppt-ejemplo-2.png){.captura fig-alt="Comparación del ensayo con la literatura"}
-
-![](img/taller/ppt-ejemplo-3.png){.captura fig-alt="Pregunta que da origen a las teorías"}
-
-![](img/taller/ppt-ejemplo-4.png){.captura fig-alt="Vacíos de conocimiento: qué falta medir"}
-:::
-:::
-
-::: {.column width="35%"}
-::: {.tarjeta}
-[Un ejemplo del producto final]{.kicker-t}
-
-Con el análisis, la bibliografía y las teorías, Claude armó una presentación de 11 diapositivas:
-el ensayo frente a la literatura, seis teorías y qué falta medir.
-:::
-
-::: {.tarjeta .bien}
-[Lo que hace bien]{.kicker-t}
-
-- Dice que es **preliminar** y hecha con IA
-- Marca qué cifras **no son de Junín**
-- Señala las referencias **sin verificar**
-:::
-
-[Ejemplo hecho con un ensayo anterior (La Victoria, 2016): sus cifras no son las del dataset de hoy.]{.nota-chica}
 :::
 ::::
 
 ::: notes
-Ejemplo de cierre de la cadena: datos, literatura, teorías y una presentación para compartir. La
-presentación se hizo con el ensayo anterior de La Victoria (61 clones, 2016), por eso el promedio
-(13,3 t/ha) y el mejor clon (33,1 t/ha) no coinciden con el dataset de tres localidades. Sirve de
-puente al Reto Mini-Me: cada equipo termina con un pitch.
+Theorist usa Theorizer de Ai2, con tu cuenta de Ai2. En la corrida de prueba formó 4 teorías a
+partir de 46 artículos. Leer cómo se limita la primera: la evidencia viene de ensayos en otras
+regiones y no mide la interacción en Junín ni en Huancavelica. Theorist solo busca: no ve los
+resultados de tu análisis.
 :::
 
 ## {.logos .mini-me-final}
