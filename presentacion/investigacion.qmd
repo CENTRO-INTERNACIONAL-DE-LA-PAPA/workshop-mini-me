@@ -677,6 +677,76 @@ Te llevas: los prompts de búsqueda y lectura, y los PDFs abiertos del taller pa
   en Semantic Scholar.]
 :::
 
+## Paso 7 · Busca bibliografía (09)
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/taller/researcher.png){.captura fig-alt="Respuesta de Researcher con una lista de artículos: título, autores, revista, año y una cita de cada uno"}
+
+[Escribe `@` en la barra de mensajes para elegir el Mini-Me. Researcher y Theorist necesitan tu sesión de Ai2: Settings › Accounts.]{.nota-chica}
+:::
+
+::: {.column width="42%"}
+::: {.prompt-box .numerado .chico-p}
+[09]{.num-p} [@Researcher]{.mm} Rendimiento de papa en Junín y Huancavelica en los últimos 5 años.
+:::
+
+::: {.tarjeta}
+[Qué devuelve Researcher]{.kicker-t}
+
+- Cuántos artículos encontró y si alguno es una **coincidencia exacta**
+- De cada uno: título, autores, revista y año
+- Una **cita** del artículo, y el título como enlace para abrirlo
+:::
+
+::: {.tarjeta .alerta}
+**Verifica antes de citar.** Abre al menos dos artículos y confirma que dicen lo que reporta
+Mini-Me.
+:::
+:::
+::::
+
+::: notes
+Bloque de herramientas de Ai2: Researcher usa Paper Finder de Ai2, con tu cuenta de Ai2. En la
+corrida de prueba encontró 15 artículos relevantes y otros 50, sin una coincidencia exacta: hacer
+notar que no todos los artículos tratan de Junín o Huancavelica. Researcher solo busca: hay que
+pedirle artículos nuevos, no preguntarle por resultados anteriores.
+:::
+
+## Paso 7 · Genera teorías (10)
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/taller/theorist.png){.captura fig-alt="Respuesta de Theorist: 4 teorías formadas a partir de 46 artículos, con la primera teoría abierta en lenguaje sencillo"}
+:::
+
+::: {.column width="42%"}
+::: {.prompt-box .numerado .chico-p}
+[10]{.num-p} [@Theorist]{.mm} ¿Qué explica las diferencias de rendimiento de papa entre
+localidades de la sierra de Junín y Huancavelica?
+:::
+
+::: {.tarjeta}
+[Qué devuelve Theorist]{.kicker-t}
+
+- Teorías numeradas, en lenguaje sencillo (**Plain language**) o técnico (**Technical**)
+- Los enunciados de cada teoría, con su evidencia
+- Las referencias numeradas que cita cada enunciado
+:::
+
+::: {.tarjeta .alerta}
+Las teorías son **hipótesis para probar**, no resultados: ¿qué dato las refutaría?
+:::
+:::
+::::
+
+::: notes
+Theorist usa Theorizer de Ai2, con tu cuenta de Ai2. En la corrida de prueba formó 4 teorías a
+partir de 46 artículos. Leer cómo se limita la primera: la evidencia viene de ensayos en otras
+regiones y no mide la interacción en Junín ni en Huancavelica. Theorist solo busca: no ve los
+resultados de tu análisis.
+:::
+
 ## {.logos}
 
 ::: {.alianza}
