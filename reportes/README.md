@@ -14,6 +14,41 @@ quarto render
 PDFs go to `_output/`. For a single report:
 `quarto render mini-me-workshop-2026/mini-me-workshop-report.qmd`.
 
+## Word version
+
+`_word/build_report.py` lays a report out in the Word template for technical reports of the
+CGIAR Accelerator on Digital Transformation ("Draft template for technical reports V1"). The
+template is not in this repository: pass the path to your copy of the `.dotx`.
+
+```bash
+python3 _word/build_report.py mini-me-2026/mini-me-report.qmd /path/to/template.dotx
+```
+
+The `.docx` goes to `_output/<report folder>/`. The script needs PyYAML and Pillow, and it is
+tied to that version of the template (its headers, footers and styles).
+
+| Report | Formats |
+|---|---|
+| `mini-me-workshop-2026/` | PDF (Quarto) and Word |
+| `ask-the-data-2026/` | Word only |
+| `mini-me-2026/` | Word only |
+
+The script reads the same front matter as the PDF format, the `var`, `meta` and `include`
+shortcodes, headings, paragraphs, lists, pipe tables with a labeled caption, and the
+` ```{=typst} ` blocks of the workshop report. The Word-only reports use plain Markdown instead:
+
+```markdown
+![Caption.](img/figure.png){#fig-name .wide}          <!-- .wide: across both columns; .frame: thin border -->
+: Caption {#tbl-name widths="20,50,30"}               <!-- optional column widths, in % -->
+See @fig-name and @tbl-name.
+```
+
+A table with a caption takes the full width; text before and after it flows in two columns.
+The closing block is the AI disclosure followed by the template's own notice, not the
+`disclaimer` variable. The figures of the Word-only reports are drawn by `fig_*.py` next to
+each report (they need matplotlib). After building, open the file in Word or render it with
+LibreOffice to check the page breaks.
+
 ## Start a new report
 
 1. Create a folder, for example `my-event-2027/`, and copy `template.qmd` into it.

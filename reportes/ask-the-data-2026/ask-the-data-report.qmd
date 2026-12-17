@@ -1,0 +1,218 @@
+---
+title: "Ask the Data: A Cloud-Hosted Multi-Agent Workbench for Research Data"
+report-type: "Technical report"
+author:
+  - name: "Piero Palacios"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Henry Juarez"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Leroy Mwanzia"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+date: 2026-12-17
+lang: en
+keywords: ["Artificial intelligence", "Multi-agent systems", "Model Context Protocol", "Cloud architecture", "Research data"]
+
+# This report is produced only as Word, with _word/build_report.py and the Accelerator's
+# technical-report template (see "Word version" in ../README.md). It is not in the Quarto
+# render list.
+
+info:
+  - label: Area of Work
+    value: "Area of Work 3 (AoW3)"
+  - label: Report type
+    value: "Year-end technical report, 2026 Package of Deliverables"
+  - label: Period
+    value: "May to November 2026"
+  - label: Status
+    value: "Pilot concluded; succeeded by Mini-Me Desktop"
+  - label: Developed by
+    value: "{{< var cip.unit >}} unit, {{< var cip.acronym >}}"
+  - label: Built with
+    value: "Deep Agents and LangGraph, LangSmith, Ai2's Asta, WorkOS, Amazon S3 and CloudFront"
+
+abstract: |
+  Ask the Data, the web version of Mini-Me, was a pilot built by CIP's {{< var cip.unit >}} unit
+  between May and November 2026. It tested whether a team of AI agents could support a
+  researcher across the data life cycle: finding literature and datasets, cleaning and analyzing
+  data, and writing a referenced report. A coordinator agent delegated work to 11 specialist
+  subagents. They drew on 12 skills (written procedures with scripts) and on four Model Context
+  Protocol (MCP) servers that connected them to the scientific literature, agricultural
+  vocabularies and CIP's Dataverse. The application ran entirely on managed cloud services:
+  LangSmith hosted the agent server, recorded every run and provided an isolated sandbox per
+  conversation, where the agents ran the code they wrote. This report describes those components,
+  the cloud architecture and what the team wanted from a managed service. The pilot delivered a
+  working end-to-end workflow in which the researcher approves each step. It also exposed the
+  limits of the hosted model, and CIP has continued the work as a desktop application, described
+  in a companion report.
+
+ai-disclosure: "{{< var ai.base >}} This report was drafted with Claude (Anthropic) from the application's source code, its internal design notes and the team's answers about the project's aims. It was reviewed by {{< var ai.reviewer >}}."
+---
+
+# Background
+
+Before research data can be analyzed it has to be found, cleaned and understood, and the result
+has to be placed in the context of the literature. This work repeats in almost every CIP program
+and is often done by domain scientists without formal training in data science. In May 2026 the
+{{< var cip.unit >}} unit started a pilot to test whether a team of AI agents could take on the
+routine part of that work while the researcher stays in charge of every decision.
+
+The pilot was called Ask the Data and later Mini-Me (web). It was a web application, open to
+`cgiar.org` accounts, that ran from 8 May to 25 November 2026 (176 commits and 50 merged pull
+requests). This report documents what was built: the agents and their skills, the MCP servers
+that connected them to external sources, the cloud architecture, and the sandboxes in which the
+agents ran code.
+
+# How Ask the Data works
+
+## A coordinator and its specialists
+
+The researcher writes a request in plain language. A coordinator agent, built with LangChain's
+Deep Agents library on LangGraph, plans the work and hands each part to a specialist subagent
+(@tbl-specialists). Each specialist has its own instructions and tools and returns a structured
+result, which the interface shows as cards: sources, datasets, theories, analyses, figures, files
+and the final report. A provenance graph links every output to the inputs it came from.
+
+Several safeguards keep the researcher in control. Nothing runs unattended: a suggested plan is
+executed one confirmed step at a time, and the diagnostic specialist stops to ask for context
+before it interprets a result. Gates force a real search before an agent cites a paper or
+recommends a dataset, to prevent invented references. Personal data such as e-mail addresses are
+redacted, and each run is capped at 60 model calls and 150 tool calls. Researchers use their own
+key for the language model (OpenAI, Anthropic, Google, Mistral or a compatible endpoint), so the
+model cost is theirs and CIP does not hold a shared key.
+
+| Specialist | What it does | Main skill |
+|---|---|---|
+| Research planner | Writes a step-by-step plan for a question, without doing the work | (none) |
+| Academic researcher | Finds papers and summarizes them with references | research |
+| PDF librarian | Indexes the researcher's PDFs so they can be searched by meaning | pdf_library |
+| Dataverse explorer | Finds and recommends CIP Dataverse datasets (optional) | dataverse |
+| Data cleaning | Profiles, validates and cleans tables, and harmonizes terms | data_cleaning |
+| Exploratory data analysis | Describes what happened in the data | eda |
+| Diagnostic analytics | Tests why it happened: group comparisons, regression, confounding | diagnostic_analytics |
+| Predictive analytics | Chooses and fits models, from linear models to Bayesian ones | predictive_analytics |
+| Hypothesis generator | Builds theories grounded in the literature (Asta Theorizer) | hypothesis_generation |
+| Data Voyager | Tests hypotheses against the researcher's dataset (Asta DataVoyager) | data_voyager |
+| Report writer | Assembles the results into a referenced report, exported as PDF | report_writing |
+
+: Specialist subagents and the skill each one mainly draws on {#tbl-specialists widths="24,56,20"}
+
+## Skills
+
+A skill is a folder with a written procedure and, where needed, scripts, reference notes and
+templates. Ask the Data had 12: one for each specialist in @tbl-specialists except the planner,
+and two shared by all, for visualization and code review. The data cleaning skill, for example,
+ships scripts that profile a table, validate it and check joins; the diagnostic skill ships scripts for group comparisons,
+driver regression and confounding checks. Skills are kept in the agent server's store and copied
+into the sandbox when a conversation starts, so the agents can read the procedure and run its
+scripts but cannot change them.
+
+Skills keep domain knowledge out of the agents' prompts. A procedure can be read and corrected
+by a domain scientist without touching the agent code, and the same skill can be reused by
+another agent or another application.
+
+## MCP servers
+
+The Model Context Protocol (MCP) is an open standard for connecting AI agents to external tools
+and data. Ask the Data used four remote MCP servers over HTTP (@tbl-mcp), and each specialist
+received only the tools of the servers it needed.
+
+| Server | What it gives the agents | Used by |
+|---|---|---|
+| Asta (Allen Institute for AI) | Search of the scientific literature: papers, snippets and citations | Academic researcher |
+| AGROVOC | FAO's agricultural vocabulary, to harmonize terms | Data cleaning |
+| Crop Ontology | Standard names for crop traits and variables | Data cleaning |
+| CIP Dataverse | Search of CIP's published datasets and their files | Dataverse explorer |
+
+: MCP servers used by Ask the Data {#tbl-mcp widths="26,52,22"}
+
+Three more Asta services (Paper Finder, Theorizer and DataVoyager) were reached through Asta's
+command-line tool installed in the sandbox. These jobs run on Ai2's hosted service with the
+researcher's own Asta account and can take from 5 to 15 minutes.
+
+Running MCP servers in production taught the team three things. Large responses overflow the
+model's context, so they are saved to a file in the sandbox and the agent receives a short
+preview. External tools fail, so each call is retried and returns a readable error. A server the
+application does not control can stop it: when the Dataverse server began to require
+authentication in November 2026, the whole agent failed to start, and the server was made
+optional.
+
+# Cloud architecture
+
+The application ran on three managed services, with no server operated by CIP
+(@fig-architecture).
+
+The web client is a React application served as static files from Amazon S3 and CloudFront, and
+a GitHub workflow publishes it on every change. The agent server runs on LangSmith Deployment
+(LangGraph Platform), which builds it directly from the GitHub repository. It holds the
+conversation state, the skills, each researcher's memory and their projects in the platform's
+managed store, and adds routes to upload and download files and to render the report as PDF.
+
+Sign-in uses WorkOS AuthKit and is limited to `cgiar.org` accounts. Every conversation and
+stored item is tagged with its owner, so researchers see only their own work. Model keys are
+kept in the WorkOS vault or in the researcher's browser and are never written to the traces.
+
+![Cloud architecture of Ask the Data. LangSmith hosts the agent server, the traces and the sandboxes; the agent server checks each request against WorkOS before it runs.](img/architecture.png){#fig-architecture .wide}
+
+# Why LangSmith as a managed service
+
+The team chose LangSmith for four reasons:
+
+- **No infrastructure to operate.** A small team could deploy from GitHub without managing
+  servers, queues or a database.
+- **Traceability per researcher.** Every run is recorded with its steps, tool calls and errors,
+  and tagged with the researcher who started it. In July 2026 a review of the traces showed that
+  about 23% of the runs that waited for a theory ended in an error, which led to a redesign of
+  that step.
+- **Managed sandboxes.** The code the agents write runs in an isolated machine, without the
+  team building that isolation itself.
+- **One provider.** Deployment, sandboxes, traces and the Studio debugging tool are part of one
+  platform that is integrated with the agent framework.
+
+The pilot did not use LangSmith's evaluation datasets or its prompt hub.
+
+# Sandboxes for running code
+
+The specialists answer many requests by writing and running Python. That code needs a machine
+that is isolated from other researchers and from the agent server. Ask the Data gave each
+conversation its own LangSmith Sandbox, created only when the conversation first needed it.
+
+The sandbox starts from a prepared image with the Python data stack (pandas, scikit-learn,
+statsmodels, PyMC and others), the report tools and Asta's command-line tool. This image cut the
+start time from about 3 minutes to about 5 seconds. Files the researcher uploads (up to 50 MB
+each) go into the sandbox, and files the agents produce are listed after each step and can be
+downloaded. A sandbox stops after 10 minutes without activity and is deleted 14 days later, and
+a single command times out after 5 minutes by default. It runs Python and shell commands; R was
+not installed.
+
+The first version used a different sandbox provider (Daytona). One week later it was replaced
+by LangSmith Sandbox behind an adapter, so the agents did not change.
+
+# Lessons
+
+Three choices worked well. Splitting knowledge into skills (how to do a task) and MCP servers
+(where to get data) kept the agents small and made both parts reusable. The managed service let
+a small team deploy a multi-agent application, with sign-in, in under three weeks. The traces
+made problems visible that would otherwise have been reported only as "it did not work".
+
+The hosted model also had limits:
+
+- **Cost grows with use.** Every active conversation keeps a paid sandbox and server time
+  running, and CIP has no way to recover that cost from its users.
+- **Work expires.** When a sandbox is deleted, the files generated in it are lost unless they
+  were downloaded.
+- **Files leave the researcher's computer.** Data must be uploaded to a machine operated by a
+  third party.
+- **Tokens expire.** The Asta token lasts about a week and the hosted server cannot renew it, so
+  each researcher had to paste a new one.
+- **The browser sets a ceiling.** Reloading the page lost the live view of a run, and local
+  files and long background jobs were awkward to handle.
+
+# Status and next steps
+
+The pilot concluded in November 2026. Its agent design, its 12 skills and its connections to
+Asta, AGROVOC, Crop Ontology and CIP Dataverse were carried into
+[Mini-Me Desktop](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-desktop), which runs
+on the researcher's own computer. The decision to move away from the hosted model was taken on
+30 July 2026. The companion report, *Mini-Me: From a Cloud Workbench to a Desktop Application
+That Adapts to the Scientist*, explains that decision, estimates what the hosted model would
+cost at the scale of 1,000 scientists and describes the two desktop versions that followed.
