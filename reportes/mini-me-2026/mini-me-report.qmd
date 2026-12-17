@@ -1,0 +1,259 @@
+---
+title: "Mini-Me: From a Cloud Workbench to a Desktop Application That Adapts to the Scientist"
+report-type: "Technical report"
+author:
+  - name: "Piero Palacios"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Luciano Aguirre"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Henry Juarez"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Vilma Hualla"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Victor Suarez"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Christian Velasquez"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+  - name: "Leroy Mwanzia"
+    affiliations: "{{< var cip.name >}}, {{< var cip.location >}}"
+date: 2026-12-17
+lang: en
+keywords: ["Artificial intelligence", "Desktop application", "Local-first software", "Cost of cloud services", "Research workflows", "Mini-Me"]
+
+# This report is produced only as Word, with _word/build_report.py and the Accelerator's
+# technical-report template (see "Word version" in ../README.md). It is not in the Quarto
+# render list.
+
+info:
+  - label: Area of Work
+    value: "Area of Work 3 (AoW3)"
+  - label: Report type
+    value: "Year-end technical report, 2026 Package of Deliverables"
+  - label: Period
+    value: "May to December 2026"
+  - label: Status
+    value: "Mini-Me v2 in active development (version 0.8)"
+  - label: Developed by
+    value: "{{< var cip.unit >}} unit, {{< var cip.acronym >}}"
+  - label: Source code
+    value: "[Mini-Me v2](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-v2) and [Mini-Me Desktop v1](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-desktop), open source"
+
+abstract: |
+  In 2026 CIP's {{< var cip.unit >}} unit built three generations of Mini-Me, an AI workbench
+  for research data. The first, Ask the Data, was a web application on managed cloud services.
+  It worked, but its cost model does not fit a non-profit research center: every active
+  conversation uses paid cloud sandboxes and server time, and the tool brings in no revenue to
+  pay for them. For 1,000 scientists we estimate the infrastructure alone at US$17,000 to
+  US$278,000 a year, depending on use. In July 2026 the team decided to move the work to the
+  scientist's own computer. Mini-Me Desktop v1, written in Rust with the GPUI framework, showed
+  that the agents can run locally with no hosted service. Its interface, however, was slow to
+  build and hard for the team to extend, so development moved to Mini-Me v2, built with Rust,
+  Tauri and React. Version 2 also changes the idea of the product. Instead of a fixed team of
+  agents, scientists build Mini-Mes: small versions of themselves that follow their own steps
+  and stop where they want to check. This report tells that story, compares the approach with
+  general AI assistants, and separates what is built from what is planned.
+
+ai-disclosure: "{{< var ai.base >}} This report was drafted with Claude (Anthropic) from the source code and design notes of the three applications, the team's presentation of the Mini-Me vision, public pricing and product pages, and the team's answers about its decisions. Because Claude is one of the products compared in Table 3, that table relies only on the vendors' public pages. The report was reviewed by {{< var ai.reviewer >}}."
+---
+
+# Three generations in one year
+
+Mini-Me helps researchers find literature and datasets, clean and analyze data, and write up
+results, with the researcher approving each step. During 2026 the {{< var cip.unit >}} unit
+built it three times (@fig-timeline). Each version kept what worked in the previous one and
+changed what did not: first where the application runs, then how its interface is built, and
+finally what the scientist works with.
+
+# Ask the Data: what the cloud gave us and why it did not fit
+
+## A managed cloud service
+
+Ask the Data, described in a companion report, was a web application in which a coordinator
+agent delegated work to 11 specialist agents. It ran entirely on managed services. LangSmith
+hosted the agent server, recorded every run and gave each conversation an isolated sandbox, a
+small cloud machine where the agents ran the code they wrote. This let a small team publish a
+working application quickly, without operating any infrastructure.
+
+## A cost with no payback
+
+CIP is a non-profit research center. Mini-Me is free for its users and open source, so it
+brings in no revenue. A hosted service therefore has no payback: it is a bill that grows with
+every new user and every hour of use, and it has to be funded again each year from project
+budgets that end.
+
+@tbl-cost gives an indicative estimate for 1,000 scientists. It uses the list prices that
+LangChain published on 17 December 2026, which match the rates on the team's own invoice from
+the pilot: US$0.0576 per processor-hour and US$0.01845 per gigabyte-hour of memory for
+sandboxes, billed per second. The total adds the smallest always-on agent server (US$0.5335 an hour)
+and three developer seats, US$6,100 a year together. It leaves out the language model, which each scientist pays with
+their own key in every version of Mini-Me, as well as trace storage, sign-in, web hosting and
+staff time.
+
+| Scenario | Sandbox time per scientist | Sandbox size | Sandboxes per year | Total per year |
+|---|---|---|---:|---:|
+| Light | 5 hours a month | 2 processors, 4 GB | US$11,300 | US$17,000 |
+| Typical | 20 hours a month | 2 processors, 4 GB | US$45,400 | US$51,000 |
+| Heavy | 60 hours a month | 4 processors, 8 GB | US$272,200 | US$278,000 |
+
+: Indicative yearly infrastructure cost of the hosted model for 1,000 scientists {#tbl-cost widths="14,27,25,17,17"}
+
+Per scientist the amounts are modest: about US$50 a year in the typical scenario. The problem
+is their shape. The cost follows use, the spread between scenarios is wide, and heavy
+statistical work, such as Bayesian models that run for hours, is exactly the heavy scenario.
+The agent server is counted at its minimum size, so the real figure would be higher. And the
+bill never ends, while a desktop application adds no infrastructure cost for each new user.
+
+The team's design notes of 30 July 2026 record other reasons. A cloud sandbox needs a provider
+key, and CIP cannot ship its own key inside an application, so every scientist would have had to
+open an account. The researcher's files travel to a machine operated by a third party. The token for Ai2's Asta tools expires every
+week and a hosted server cannot renew it. During the year the provider also replaced its pricing
+model (on 1 October 2026), a reminder that the price of a hosted service is outside CIP's
+control. The notes conclude: "The web app is the thing we are leaving behind, so the desktop app
+should shed its infrastructure rather than reproduce it."
+
+![The three generations of Mini-Me in 2026. Dots mark the milestones named in the text.](img/timeline.png){#fig-timeline .wide}
+
+# Mini-Me Desktop v1: the agents move to the scientist's computer
+
+Version 1 changed where Mini-Me runs and nothing else. It kept the agent system of Ask the Data
+(LangChain's Deep Agents library, the specialists and their skills) and ran it as a local Python
+process, a *sidecar*, next to a native application written in Rust with GPUI, the interface
+framework of the Zed code editor. Code ran on the scientist's computer after an approval for
+each command, and keys were stored in the operating system's keychain. It targeted Windows,
+which about 98% of CIP's users have, and ran the sidecar inside WSL2, Windows' Linux layer.
+
+The first public release came on 21 August 2026 and the last of 58 tagged versions on
+3 November. It proved the main point: Mini-Me needs no hosted service, and a new user costs CIP nothing in
+infrastructure. On 24 November CIP trained 33 staff with it, and 21 of the 23 who answered that
+question said they would use it in their work.
+
+The interface was the weak part. GPUI is fast and native, but it is a young framework with few
+ready-made parts. The team had to build its own text input, Markdown display, tables, drop-down
+menus, scroll bars and text selection, and the chat could not show mathematical notation. There
+is no live preview during development. The application grew to about 53,000 lines of Rust, and
+changes to the interface were hard for most of the team to make. Time spent on the interface was
+time not spent on the agents, and WSL2 made installation harder for scientists who do not code.
+
+In September 2026 an experiment replaced the GPUI interface with web technology and cut the Rust
+code by about 40%. That experiment pointed the way to version 2.
+
+# Mini-Me v2: Rust, Tauri and React
+
+Version 2 started on 13 October 2026 and has three parts. A core written in Rust with Tauri
+owns everything that must be trusted: files, permissions, secrets and a record of every event,
+kept in a local database for each project. The interface is written in React and brings
+ready-made components for charts, mathematical notation, document editing and a visual workflow
+editor. A Python sidecar runs the AI and analysis libraries. Version 2 needs no WSL2, installs
+on Windows, macOS and Linux, updates itself, and is released under the GPL-3.0 license.
+
+Both desktop versions keep a Python sidecar, because the AI libraries and the scientific and
+machine-learning libraries (pandas, scikit-learn, statsmodels) are written for Python. In
+version 1 the sidecar is the whole agent system. In version 2 it is smaller: it runs the
+Traits, remembers nothing, and reaches files only through the Rust core.
+
+The agent approach also changed. Ask the Data and version 1 used Deep Agents, where a
+coordinating model decides in each conversation which specialist to call and in what order.
+Version 2 does not use Deep Agents. Each Mini-Me has a *Workflow*: a stored sequence of steps
+with approvals, conditions, loops and parallel branches, which the LangGraph library runs. Each
+step uses a *Trait*, one capability such as Find Papers or Clean Data, and within a step a small
+tool loop written by the team calls the model. Version 2 ships 28 Traits and 20 Mini-Mes. It
+needs no MCP servers: it calls Asta and CIP's Dataverse directly.
+
+Data is handled with care. For the fixed data Traits, the model never sees the rows of a table:
+it chooses from a list of checks, cleanups or charts, and pandas computes the result. When a
+Mini-Me writes Python, the code runs after approval in a separate, restricted process on the
+scientist's computer. This guard stops careless code, not hostile code, and a stronger sandbox
+is still to be built.
+
+The workshop materials were updated for version 2 on 15 December 2026. @tbl-generations
+summarizes the three generations.
+
+| | Ask the Data (web) | Mini-Me Desktop v1 | Mini-Me v2 |
+|---|---|---|---|
+| Period in 2026 | May to November | July to November | October onward |
+| Where it runs | Managed cloud services | The scientist's Windows PC, with WSL2 | The scientist's computer: Windows, macOS or Linux |
+| Interface | React web application | Rust with GPUI | React inside a Rust and Tauri core |
+| Agent approach | Deep Agents: a coordinator and 11 specialists | The same Deep Agents system, run locally | Workflows on LangGraph, with the team's own tool loop |
+| What the scientist works with | A chat with fixed specialists | A chat with fixed specialists | Mini-Mes they can build: Traits and a Workflow |
+| Where code runs | A cloud sandbox per conversation | The PC, with approval for each command | The computer, in a restricted process, with approval |
+| Python sidecar | None (the server runs Python) | The whole agent system | Runs the Traits and the analysis libraries |
+| Infrastructure cost for a new user | Grows with use | None | None |
+
+: The three generations of Mini-Me compared {#tbl-generations widths="19,25,26,30"}
+
+# A Mini-Me is a mini you
+
+The team's presentation of version 2 names three problems behind the product: research tasks
+take too long, scientists do not trust conclusions made entirely by AI, and every task needs a
+different tool with its own learning curve. Version 2 answers: "You don't change your ways: you build small versions of yourself that
+work just like you."
+
+Three things are built today:
+
+- **It works your way.** A Mini-Me follows the scientist's steps, in their order, and stops
+  where they want to check.
+- **Anyone can build one.** Mini-Mes and Traits are made in a visual editor, without code. A
+  new kind of Trait can be programmed when it is needed.
+- **You stay in control.** Files stay on the scientist's computer, and the scientist chooses
+  the model: a commercial provider or a model that runs locally.
+
+Other parts of the vision are not built yet. Mini-Me does not learn a scientist's habits and
+preferences on its own; the team's presentation marks this as future work. A first internal
+test in December 2026 added a persona and memory files to the data Mini-Mes: the answers were
+no better and cost more, and the full evaluation is pending. The model is also not yet told the
+scientist's role and field.
+
+# How this differs from general AI assistants
+
+In 2026 Anthropic, OpenAI and Google each launched offers for scientists (@tbl-compare). The
+comparison below is qualitative. It draws on the vendors' public pages on 17 December 2026 and
+is not a financial analysis.
+
+| Product | Offer for scientists in 2026 | How the scientist shapes it | Where the work runs | Cost model |
+|---|---|---|---|---|
+| Claude (Anthropic) | Claude Science: a coordinating agent with more than 60 skills and connectors for the life sciences | Skills, connectors and plugins; a pipeline can be saved as a reusable skill | The scientist's computer, the vendor's cloud or the lab's own cluster | Paid plans per seat, with a discounted plan for academic and non-profit research |
+| ChatGPT (OpenAI) | Prism: a free cloud workspace for writing papers, to be shut down on 1 January 2027 | Plugins with reusable instructions, files and connected apps, replacing custom GPTs | The vendor's cloud | Prism is free; more features on paid plans per seat |
+| Gemini (Google) | Gemini for Science: hypothesis generation, computational discovery, literature insights and skills for life-science databases | The scientist defines the research challenge and reviews the proposal; skills replace Gems | The vendor's cloud | Not published; opened gradually, with a private preview for enterprises |
+| Mini-Me v2 (CIP) | 20 ready Mini-Mes for literature, data cleaning, analysis and writing, with CIP's Dataverse and Ai2's Asta | The scientist builds Mini-Mes in a visual editor: Traits and a Workflow with approval points | The scientist's computer; requests go straight to the chosen model provider | Open source; the scientist's own model key; no infrastructure cost for CIP |
+
+: Mini-Me v2 and the science offers of three general AI assistants {#tbl-compare widths="13,26,24,19,18"}
+
+These products are broader, better funded and far stronger in the life sciences than anything
+CIP can build, and Mini-Me depends on the same language models. They can also be customized:
+all three now let users add reusable instructions as skills or plugins. In the team's view, the
+difference lies in what the scientist shapes. In a general assistant, a skill is guidance for an
+assistant that still decides, in each session, what to do and in what order: the same harness
+for everyone, with the scientist adapting to it. In Mini-Me the scientist sets the procedure
+itself (the steps, their order and the points where work stops for approval) and can see and
+edit it without writing code.
+
+Two more differences matter for CIP. Mini-Me is open source, runs on the scientist's computer
+with any model provider and has no fee per seat, which is what the cost reasoning above
+requires. And it is built around agricultural research data, where the commercial offers
+concentrate on biomedicine. The gap may narrow: Claude Science already lets a scientist save a
+pipeline as a skill and run it on local hardware.
+
+# Lessons and next steps
+
+- **A managed cloud suits a pilot, not a free tool at scale.** Its cost follows use, and CIP
+  has no revenue from the tool to cover it.
+- **Running locally removes the bill and moves the effort.** The work shifts to installation,
+  updates and support on each scientist's computer.
+- **The interface technology decides who can contribute.** React opened the interface to more
+  of the team and to a large stock of ready-made components.
+- **Scientists should own the procedure.** In the team's view, a Workflow with approval points
+  answers the trust problem more directly than a team of agents that decides its own steps.
+
+Next, the team will run the full evaluation of the data Mini-Mes, tell the model who the
+scientist is and what field they work in, strengthen the isolation of the code Mini-Me runs,
+and test whether a Mini-Me can learn a scientist's habits from their use.
+
+Sources for @tbl-cost and @tbl-compare, read on 17 December 2026:
+[LangSmith pricing](https://www.langchain.com/pricing) and
+[billing](https://docs.langchain.com/langsmith/billing);
+[Claude Science](https://www.anthropic.com/news/claude-science-ai-workbench);
+[Prism](https://openai.com/index/introducing-prism/) and
+[custom GPTs](https://help.openai.com/en/articles/8554397-creating-and-editing-gpts);
+[Gemini for Science](https://blog.google/innovation-and-ai/technology/research/gemini-for-science-io-2026/),
+[Co-Scientist](https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/)
+and [Gems](https://techcrunch.com/2026/09/28/google-is-killing-off-geminis-gems-in-favor-of-skills/).
