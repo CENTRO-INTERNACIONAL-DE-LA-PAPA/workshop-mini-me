@@ -45,8 +45,9 @@ See @fig-name and @tbl-name.
 
 A table with a caption takes the full width; text before and after it flows in two columns.
 The closing block is the AI disclosure followed by the template's own notice, not the
-`disclaimer` variable. The figures of the Word-only reports are drawn by `fig_*.py` next to
-each report (they need matplotlib). After building, open the file in Word or render it with
+`disclaimer` variable. The figures of the Word-only reports are built by `fig_*.py` next to
+each report (they need matplotlib; `fig_comparison.py` needs Pillow and reads screenshots kept
+elsewhere in this repository). After building, open the file in Word or render it with
 LibreOffice to check the page breaks.
 
 ## Start a new report
