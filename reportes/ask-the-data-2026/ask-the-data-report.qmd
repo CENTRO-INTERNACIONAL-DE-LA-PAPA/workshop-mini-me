@@ -68,9 +68,11 @@ agents ran code.
 
 The researcher writes a request in plain language. A coordinator agent, built with LangChain's
 Deep Agents library on LangGraph, plans the work and hands each part to a specialist subagent
-(@tbl-specialists). Each specialist has its own instructions and tools and returns a structured
-result, which the interface shows as cards: sources, datasets, theories, analyses, figures, files
+(@fig-agents and @tbl-specialists). Each specialist has its own instructions and tools and returns a structured
+result, which the interface (@fig-workbench) shows as cards: sources, datasets, theories, analyses, figures, files
 and the final report. A provenance graph links every output to the inputs it came from.
+
+![The Ask the Data workbench on 17 December 2026: conversations (left), the request box with the specialists that can be called directly (center), and the project with its outputs (right).](img/workbench.png){#fig-workbench .wide .frame}
 
 Several safeguards keep the researcher in control. Nothing runs unattended: a suggested plan is
 executed one confirmed step at a time, and the diagnostic specialist stops to ask for context
@@ -79,6 +81,8 @@ recommends a dataset, to prevent invented references. Personal data such as e-ma
 redacted, and each run is capped at 60 model calls and 150 tool calls. Researchers use their own
 key for the language model (OpenAI, Anthropic, Google, Mistral or a compatible endpoint), so the
 model cost is theirs and CIP does not hold a shared key.
+
+![The agent team of Ask the Data. The coordinator delegates each part of a request to one of 11 specialists, which draw on skills, MCP servers and a sandbox.](img/agents.png){#fig-agents .wide}
 
 | Specialist | What it does | Main skill |
 |---|---|---|
@@ -141,6 +145,8 @@ optional.
 The application ran on three managed services, with no server operated by CIP
 (@fig-architecture).
 
+![Cloud architecture of Ask the Data. LangSmith hosts the agent server, the traces and the sandboxes; the agent server checks each request against WorkOS before it runs.](img/architecture.png){#fig-architecture .wide}
+
 The web client is a React application served as static files from Amazon S3 and CloudFront, and
 a GitHub workflow publishes it on every change. The agent server runs on LangSmith Deployment
 (LangGraph Platform), which builds it directly from the GitHub repository. It holds the
@@ -150,8 +156,6 @@ managed store, and adds routes to upload and download files and to render the re
 Sign-in uses WorkOS AuthKit and is limited to `cgiar.org` accounts. Every conversation and
 stored item is tagged with its owner, so researchers see only their own work. Model keys are
 kept in the WorkOS vault or in the researcher's browser and are never written to the traces.
-
-![Cloud architecture of Ask the Data. LangSmith hosts the agent server, the traces and the sandboxes; the agent server checks each request against WorkOS before it runs.](img/architecture.png){#fig-architecture .wide}
 
 # Why LangSmith as a managed service
 
@@ -174,7 +178,8 @@ The pilot did not use LangSmith's evaluation datasets or its prompt hub.
 
 The specialists answer many requests by writing and running Python. That code needs a machine
 that is isolated from other researchers and from the agent server. Ask the Data gave each
-conversation its own LangSmith Sandbox, created only when the conversation first needed it.
+conversation its own LangSmith Sandbox, created only when the conversation first needed it
+(@fig-sandbox).
 
 The sandbox starts from a prepared image with the Python data stack (pandas, scikit-learn,
 statsmodels, PyMC and others), the report tools and Asta's command-line tool. This image cut the
@@ -183,6 +188,8 @@ each) go into the sandbox, and files the agents produce are listed after each st
 downloaded. A sandbox stops after 10 minutes without activity and is deleted 14 days later, and
 a single command times out after 5 minutes by default. It runs Python and shell commands; R was
 not installed.
+
+![Life cycle of a sandbox in Ask the Data.](img/sandbox.png){#fig-sandbox .wide}
 
 The first version used a different sandbox provider (Daytona). One week later it was replaced
 by LangSmith Sandbox behind an adapter, so the agents did not change.

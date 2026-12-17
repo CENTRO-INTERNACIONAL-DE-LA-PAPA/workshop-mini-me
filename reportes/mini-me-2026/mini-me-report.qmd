@@ -66,15 +66,10 @@ finally what the scientist works with.
 
 # Ask the Data: what the cloud gave us and why it did not fit
 
-## A managed cloud service
-
-Ask the Data, described in a companion report, was a web application in which a coordinator
-agent delegated work to 11 specialist agents. It ran entirely on managed services. LangSmith
-hosted the agent server, recorded every run and gave each conversation an isolated sandbox, a
-small cloud machine where the agents ran the code they wrote. This let a small team publish a
-working application quickly, without operating any infrastructure.
-
-## A cost with no payback
+Ask the Data, described in a companion report, ran entirely on managed cloud services.
+LangSmith hosted the agent server, recorded every run and gave each conversation an isolated
+sandbox, a small cloud machine where the agents ran the code they wrote. This let a small team
+publish a working application quickly, without operating any infrastructure.
 
 CIP is a non-profit research center. Mini-Me is free for its users and open source, so it
 brings in no revenue. A hosted service therefore has no payback: it is a bill that grows with
@@ -111,7 +106,7 @@ model (on 1 October 2026), a reminder that the price of a hosted service is outs
 control. The notes conclude: "The web app is the thing we are leaving behind, so the desktop app
 should shed its infrastructure rather than reproduce it."
 
-![The three generations of Mini-Me in 2026. Dots mark the milestones named in the text.](img/timeline.png){#fig-timeline .wide}
+![The three generations of Mini-Me in 2026 and their main milestones.](img/timeline.png){#fig-timeline .wide}
 
 # Mini-Me Desktop v1: the agents move to the scientist's computer
 
@@ -131,8 +126,8 @@ The interface was the weak part. GPUI is fast and native, but it is a young fram
 ready-made parts. The team had to build its own text input, Markdown display, tables, drop-down
 menus, scroll bars and text selection, and the chat could not show mathematical notation. There
 is no live preview during development. The application grew to about 53,000 lines of Rust, and
-changes to the interface were hard for most of the team to make. Time spent on the interface was
-time not spent on the agents, and WSL2 made installation harder for scientists who do not code.
+changes to the interface were hard for most of the team to make. WSL2 also made installation
+harder for scientists who do not code.
 
 In September 2026 an experiment replaced the GPUI interface with web technology and cut the Rust
 code by about 40%. That experiment pointed the way to version 2.
@@ -156,8 +151,8 @@ coordinating model decides in each conversation which specialist to call and in 
 Version 2 does not use Deep Agents. Each Mini-Me has a *Workflow*: a stored sequence of steps
 with approvals, conditions, loops and parallel branches, which the LangGraph library runs. Each
 step uses a *Trait*, one capability such as Find Papers or Clean Data, and within a step a small
-tool loop written by the team calls the model. Version 2 ships 28 Traits and 20 Mini-Mes. It
-needs no MCP servers: it calls Asta and CIP's Dataverse directly.
+tool loop written by the team calls the model. Version 2 ships 20 Mini-Mes built from more
+than 25 Traits. It needs no MCP servers: it calls Asta and CIP's Dataverse directly.
 
 Data is handled with care. For the fixed data Traits, the model never sees the rows of a table:
 it chooses from a list of checks, cleanups or charts, and pandas computes the result. When a
@@ -165,14 +160,14 @@ Mini-Me writes Python, the code runs after approval in a separate, restricted pr
 scientist's computer. This guard stops careless code, not hostile code, and a stronger sandbox
 is still to be built.
 
-The workshop materials were updated for version 2 on 15 December 2026. @tbl-generations
-summarizes the three generations.
+@fig-compare shows the two desktop versions side by side, and @tbl-generations summarizes the
+three generations.
+
+![Mini-Me Desktop v1 (left) and Mini-Me v2 (right): main window (top) and theory generation (bottom). Screens from the v1 user manual and the v2 workshop materials.](img/v1-vs-v2.png){#fig-compare .wide}
 
 | | Ask the Data (web) | Mini-Me Desktop v1 | Mini-Me v2 |
 |---|---|---|---|
-| Period in 2026 | May to November | July to November | October onward |
 | Where it runs | Managed cloud services | The scientist's Windows PC, with WSL2 | The scientist's computer: Windows, macOS or Linux |
-| Interface | React web application | Rust with GPUI | React inside a Rust and Tauri core |
 | Agent approach | Deep Agents: a coordinator and 11 specialists | The same Deep Agents system, run locally | Workflows on LangGraph, with the team's own tool loop |
 | What the scientist works with | A chat with fixed specialists | A chat with fixed specialists | Mini-Mes they can build: Traits and a Workflow |
 | Where code runs | A cloud sandbox per conversation | The PC, with approval for each command | The computer, in a restricted process, with approval |
@@ -205,18 +200,9 @@ scientist's role and field.
 
 # How this differs from general AI assistants
 
-In 2026 Anthropic, OpenAI and Google each launched offers for scientists (@tbl-compare). The
-comparison below is qualitative. It draws on the vendors' public pages on 17 December 2026 and
-is not a financial analysis.
-
-| Product | Offer for scientists in 2026 | How the scientist shapes it | Where the work runs | Cost model |
-|---|---|---|---|---|
-| Claude (Anthropic) | Claude Science: a coordinating agent with more than 60 skills and connectors for the life sciences | Skills, connectors and plugins; a pipeline can be saved as a reusable skill | The scientist's computer, the vendor's cloud or the lab's own cluster | Paid plans per seat, with a discounted plan for academic and non-profit research |
-| ChatGPT (OpenAI) | Prism: a free cloud workspace for writing papers, to be shut down on 1 January 2027 | Plugins with reusable instructions, files and connected apps, replacing custom GPTs | The vendor's cloud | Prism is free; more features on paid plans per seat |
-| Gemini (Google) | Gemini for Science: hypothesis generation, computational discovery, literature insights and skills for life-science databases | The scientist defines the research challenge and reviews the proposal; skills replace Gems | The vendor's cloud | Not published; opened gradually, with a private preview for enterprises |
-| Mini-Me v2 (CIP) | 20 ready Mini-Mes for literature, data cleaning, analysis and writing, with CIP's Dataverse and Ai2's Asta | The scientist builds Mini-Mes in a visual editor: Traits and a Workflow with approval points | The scientist's computer; requests go straight to the chosen model provider | Open source; the scientist's own model key; no infrastructure cost for CIP |
-
-: Mini-Me v2 and the science offers of three general AI assistants {#tbl-compare widths="13,26,24,19,18"}
+In 2026 Anthropic, OpenAI and Google each launched offers for scientists. @tbl-compare compares
+them with Mini-Me. The comparison is qualitative: it draws on the vendors' public pages on
+17 December 2026 and is not a financial analysis.
 
 These products are broader, better funded and far stronger in the life sciences than anything
 CIP can build, and Mini-Me depends on the same language models. They can also be customized:
@@ -232,6 +218,15 @@ with any model provider and has no fee per seat, which is what the cost reasonin
 requires. And it is built around agricultural research data, where the commercial offers
 concentrate on biomedicine. The gap may narrow: Claude Science already lets a scientist save a
 pipeline as a skill and run it on local hardware.
+
+| Product | Offer for scientists in 2026 | How the scientist shapes it | Where the work runs | Cost model |
+|---|---|---|---|---|
+| Claude (Anthropic) | Claude Science: a coordinating agent with more than 60 skills and connectors for the life sciences | Skills, connectors and plugins; a pipeline can be saved as a reusable skill | The scientist's computer, the vendor's cloud or the lab's own cluster | Paid plans per seat, with a discounted plan for academic and non-profit research |
+| ChatGPT (OpenAI) | Prism: a free cloud workspace for writing papers, to be shut down on 1 January 2027 | Plugins with reusable instructions, files and connected apps, replacing custom GPTs | The vendor's cloud | Prism is free; more features on paid plans per seat |
+| Gemini (Google) | Gemini for Science: hypothesis generation, computational discovery, literature insights and skills for life-science databases | The scientist defines the research challenge and reviews the proposal; skills replace Gems | The vendor's cloud | Not published; opened gradually, with a private preview for enterprises |
+| Mini-Me v2 (CIP) | 20 ready Mini-Mes for literature, data cleaning, analysis and writing, with CIP's Dataverse and Ai2's Asta | The scientist builds Mini-Mes in a visual editor: Traits and a Workflow with approval points | The scientist's computer; requests go straight to the chosen model provider | Open source; the scientist's own model key; no infrastructure cost for CIP |
+
+: Mini-Me v2 and the science offers of three general AI assistants {#tbl-compare widths="13,26,24,19,18"}
 
 # Lessons and next steps
 

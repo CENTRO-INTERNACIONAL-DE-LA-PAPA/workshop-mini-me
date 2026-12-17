@@ -13,7 +13,7 @@ import matplotlib.dates as mdates
 
 GREEN, GREY, TXT = "#033529", "#8C8C8C", "#1A1A1A"
 plt.rcParams["font.family"] = ["Liberation Sans", "DejaVu Sans"]
-fig, ax = plt.subplots(figsize=(7.46, 1.9), dpi=300)
+fig, ax = plt.subplots(figsize=(7.46, 1.7), dpi=300)
 
 rows = [
     ("Ask the Data (web)", "Managed cloud services", date(2026, 5, 8), date(2026, 11, 25),
